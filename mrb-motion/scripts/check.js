@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+// Verifies out/video.mp4: it exists, has video + audio, right size and length.
+const fs = require("fs");
+const path = require("path");
+const { ROOT, probe } = require("./lib");
+
+const file = path.resolve(ROOT, process.argv[2] || "out/video.mp4");
+const propsFile = path.resolve(ROOT, process.argv[3] || "public/generated/props.json");
+
+let ok = true;
+const line = (pass, msg) => {
+  console.log(`        ${pass ? "✔" : "✘"} ${msg}`);
+  if (!pass) ok = false;
+};
+
+if (!fs.existsSync(file)) {
+  line(false, `File not found: ${file}`);
+  process.exit(1);
+}
+const info = probe(file);
+if (!info) {
+  line(false, "could not read the video file");
+  process.exit(1);
+}
+
+const v = info.streams.find((s) => s.codec_type === "video");
+const a = info.streams.find((s) => s.codec_type === "audio");
+const dur = parseFloat(info.format.duration);
+
+line(!!v, v ? `video ${v.width}x${v.height}` : "no video stream");
+line(!!a, a ? "audio track present" : "no audio track");
+
+if (fs.existsSync(propsFile)) {
+  const p = JSON.parse(fs.readFileSync(propsFile, "utf8"));
+  const expected = p.scenes.reduce((s, x) => s + x.durationInFrames, 0) / p.fps;
+  const [w, h] = p.aspect === "16:9" ? [1920, 1080] : [1080, 1920];
+  if (v) line(v.width === w && v.height === h, `size matches ${p.aspect}`);
+  line(Math.abs(dur - expected) < 0.5, `length ${dur.toFixed(1)}s (expected ${expected.toFixed(1)}s)`);
+} else {
+  line(dur > 1, `length ${dur.toFixed(1)}s`);
+}
+
+process.exit(ok ? 0 : 1);

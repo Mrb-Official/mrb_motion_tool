@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run video:*)",
+      "Bash(npm install)",
+      "Bash(npm run setup)"
+    ]
+  }
+}

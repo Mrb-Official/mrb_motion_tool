@@ -1,0 +1,38 @@
+{
+  "aspect": "16:9",
+  "voice": "en-IN-NeerjaNeural",
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "Motion graphics demo",
+      "title": "Words and shapes that move",
+      "subtitle": "A quick look at what motion graphics are and why they work.",
+      "narration": "Motion graphics are words, shapes and ideas that move. Here is a quick look at why they work so well."
+    },
+    {
+      "type": "bullets",
+      "title": "What are motion graphics?",
+      "bullets": ["Animated text and shapes", "Clear ideas in a few seconds", "Design that tells a story"],
+      "narration": "Motion graphics are animated text and shapes. They explain a clear idea in just a few seconds, and they turn design into a story."
+    },
+    {
+      "type": "bullets",
+      "title": "Where you see them",
+      "bullets": ["Ads and promos", "Explainer videos", "App demos", "Social media reels"],
+      "narration": "You see them everywhere. In ads and promos, in explainer videos, in app demos, and in the reels you scroll every day."
+    },
+    {
+      "type": "bullets",
+      "title": "Why they work",
+      "bullets": ["Movement catches the eye", "Less text, more meaning", "Easy to remember"],
+      "narration": "They work because movement catches the eye. You say more with less text, and people remember what they saw."
+    },
+    {
+      "type": "cta",
+      "title": "Made with one line",
+      "subtitle": "This whole video came from a single command.",
+      "button": "Try MRB Motion",
+      "narration": "This whole video came from a single command. Type your idea, and watch it move."
+    }
+  ]
+}

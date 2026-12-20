@@ -1,0 +1,30 @@
+{
+  "aspect": "16:9",
+  "voice": "en-IN-NeerjaNeural",
+  "scenes": [
+    {
+      "type": "title",
+      "kicker": "MRB Motion",
+      "title": "Why Remotion beats screen recording",
+      "subtitle": "Videos made from code stay sharp, editable and fast to update.",
+      "narration": "Why Remotion beats screen recording. Videos made from code stay sharp, editable and fast to update."
+    },
+    {
+      "type": "bullets",
+      "title": "Three reasons",
+      "bullets": [
+        "Always crisp at any resolution",
+        "Change a word, re-render in seconds",
+        "Reuse one design for every video"
+      ],
+      "narration": "Here are three reasons. It is always crisp at any resolution. You change a word and render again in seconds. And you reuse one design for every video."
+    },
+    {
+      "type": "cta",
+      "title": "Make your next video with one line",
+      "subtitle": "Type your topic and let the system do the rest.",
+      "button": "Try MRB Motion",
+      "narration": "Make your next video with one line. Type your topic and let the system do the rest."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "mrb-motion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MRB Motion v1 - one line, one video. A Remotion system your AI coding tool runs.",
+  "scripts": {
+    "setup": "node setup.js",
+    "video": "node scripts/build.js",
+    "studio": "remotion studio src/index.ts",
+    "check": "node scripts/check.js"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

@@ -1,0 +1,7 @@
+---
+description: MRB Motion video system
+alwaysApply: true
+---
+
+When the user asks for a video (for example "/video <topic>"), read `AGENTS.md` in the project root and
+follow it exactly. Do everything yourself and never ask questions.
