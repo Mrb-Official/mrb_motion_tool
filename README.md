@@ -1,2 +1,135 @@
-# mrb_motion_tool
-# mrb_motion_tool
+# MRB Motion: project plan
+
+> **AI agents: read this whole file before you do anything.** The rules in section 4 are strict.
+
+## 1. Our goal
+
+MRB Motion is **not a template pack**. Templates are the starting point. The goal is a product that
+creators, freelancers and agencies use every week because it saves real time and money:
+
+> Type one line in your AI tool. Get a finished, on-brand video, in every format and language you need,
+> ready to post.
+
+## 2. The two folders
+
+| Folder | What it is | Who changes it |
+|---|---|---|
+| `mrb-motion/` | **The real product** (currently v1.1). Frozen. | Only when the owner says so, in plain words |
+| `preview/` | A safe test area. New templates and files are imported here and viewed in the browser. | The owner drops new files in. The agent may start and test it |
+
+Everything new is built and judged in `preview/` first. Nothing reaches `mrb-motion/` until the owner approves it.
+
+## 3. How we work
+
+1. **Claude (in the chat) creates** new templates and files. This is not the agent's job.
+2. The owner **drops them into `preview/`**.
+3. The agent **starts the preview** and tests it (see section 4). The owner looks at it in the browser.
+4. The owner **decides**: approve, change, or reject.
+5. Only after "approved, merge it", the file is moved into `mrb-motion/`, and the version number goes up.
+
+## 4. Rules for the AI agent
+
+**Never touch `mrb-motion/`.** Do not edit, add, delete, rename, reformat or "fix" anything inside it,
+not even a typo, unless the owner has written an explicit instruction naming what to change.
+"Fix it", "continue" and "go on" are **not** permission.
+
+**Do nothing without approval.** If a step is not listed here and was not asked for, do not do it.
+When in doubt, stop and ask one short question.
+
+**Your job here is small and clear:**
+- Install what `preview/` needs and **start the browser preview**.
+- **Test**: check that every imported template renders, plays and has no errors.
+- **Report** in plain words: what works, what is broken, the exact error, and what you suggest.
+
+**You do not:**
+- create or redesign templates, scenes, themes, logos or the website (Claude does that in the chat)
+- change the content or look of files the owner imported
+- delete anything, or overwrite files without asking
+- push, publish or upload anything
+- add features, "improve" things, or clean up on your own
+
+If a template is broken, **report it and wait**. Do not repair it yourself.
+
+## 5. Product rule: more than templates
+
+Every feature we add must pass this check. If it fails, we do not build it.
+
+- [ ] **Real-life useful:** a freelancer, creator or agency would pay for it, because it saves hours or earns money.
+- [ ] **One command:** the user types one line, the agent does the rest. No manual steps.
+- [ ] **Works for India first:** Hindi and Hinglish, vertical reels, WhatsApp and Instagram sizes, low-cost tools.
+- [ ] **Honest:** it does what the page says. Anything untested is labeled "planned".
+- [ ] **Beyond a template:** it gives something a plain template download cannot.
+
+## 6. What we have today (`mrb-motion` v1.1)
+
+- One command: `/video` or `/reel`. The AI writes `script.json`, and the scripts do the rest.
+- 3 scene types: title, bullets, call to action. One theme (warm white and terracotta).
+- Voice with word-timed captions, background music, loudness balancing, final quality check.
+- Everything installs itself on the first run. The video opens when it is done.
+- Mo the mascot, a finished brand and the website design (`website-design-final.html`).
+- Examples: `demo.json`, `hello.json`, `hindi.json`.
+
+**Not yet:** more templates, a template preview gallery, a brand kit, batch videos, license key,
+real music library, Windows and Mac testing, and the voice test on a real machine.
+
+## 7. Next: a small template set (needs owner approval)
+
+Small on purpose. Six scene types is enough to cover most videos:
+
+| Scene | Used for |
+|---|---|
+| `stat` | one big number ("10,000 users") |
+| `quote` | testimonial or quote |
+| `steps` | numbered how-to steps |
+| `compare` | A versus B |
+| `chart` | simple bar chart |
+| `code` | code or terminal walkthrough |
+
+These get built and viewed in `preview/` first.
+
+## 8. What we need next to the templates
+
+These are the features that make the product more than a template pack. All are **proposals**. The owner chooses and orders them.
+
+| Feature | Why it matters in real life |
+|---|---|
+| **Brand kit** (`brand.json`: logo, colors, fonts) | An agency makes every client video on-brand with one file |
+| **One script, every format** (16:9, 9:16, 1:1) | Post to YouTube, Reels and LinkedIn from one command |
+| **Multi-language** (English, Hindi, Hinglish) | One topic becomes three videos for different audiences |
+| **Batch mode** (a list of topics becomes many videos) | A month of content in one run |
+| **Paste a link, get a video** (blog post, doc, product page) | Turn existing content into video, no writing |
+| **Upload pack** (thumbnail, title, description, hashtags) | The video is ready to post, not just ready to watch |
+| **Template preview gallery** (the `preview/` idea, shipped to customers) | Buyers see every template before choosing |
+| **Quality guard** (text fits, safe zones, audio levels) | No broken videos going to clients |
+| **License key and updates** | Protects the product and gives buyers a reason to stay |
+
+## 9. Roadmap
+
+**Now**
+- [x] v1.1 starter: one command, 3 scenes, auto setup
+- [x] Brand: Mo mascot, website design
+- [ ] Owner tests v1.1 and reports what broke
+
+**Next** (after the owner approves each item)
+- [ ] Set up `preview/` and view all templates in the browser
+- [ ] Small template set (section 7)
+- [ ] First "beyond templates" feature, chosen by the owner (section 8)
+
+**Later**
+- [ ] License key and updates
+- [ ] Landing page live, payments, first buyers
+- [ ] Hosted version (SaaS), only if downloads sell
+
+## 10. Decisions made
+
+- Name: **MRB Motion**. Mascot: **Mo**. Look: warm white, terracotta, terminal feel.
+- Sell a downloadable system first. A hosted version comes later.
+- Voice uses `edge-tts`. Music is a placeholder until we have tracks we may use.
+- Supported AI tools are **planned**, not promised: Claude Code, Antigravity, Gemini CLI, Cursor.
+- The website design and the Mo mascot are final.
+
+## 11. Open questions for the owner
+
+1. Which "beyond templates" feature comes first?
+2. Is the small template set in section 7 the right one?
+3. What price are we aiming for?
