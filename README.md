@@ -132,4 +132,4 @@ These are the features that make the product more than a template pack. All are 
 
 1. Which "beyond templates" feature comes first?
 2. Is the small template set in section 7 the right one?
-3. What price are we aiming for?
+3. What price are we aiming for? : 299

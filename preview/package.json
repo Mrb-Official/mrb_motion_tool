@@ -1,11 +1,17 @@
 {
   "name": "mrb-motion-preview",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Outside sandbox: imports the MRB Motion visuals and adds a v2 UI layer.",
+  "description": "MRB Motion V2 preview gallery, Phone UI, brand kits, multi-format tools, and quality guard.",
   "scripts": {
     "still": "remotion still index.ts Preview",
-    "studio": "remotion studio index.ts"
+    "studio": "remotion studio index.ts",
+    "typecheck": "tsc --noEmit",
+    "guard": "node scripts/quality-guard.js",
+    "build:props": "node scripts/build-preview.js",
+    "pack": "node scripts/upload-pack.js",
+    "from-link": "node scripts/from-link.js",
+    "batch": "node scripts/batch.js"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",

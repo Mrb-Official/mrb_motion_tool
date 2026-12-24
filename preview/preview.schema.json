@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MRB Motion V2 Preview Script",
+  "type": "object",
+  "required": ["scenes"],
+  "properties": {
+    "aspect": { "enum": ["16:9", "9:16", "1:1"], "default": "16:9" },
+    "language": { "enum": ["en", "hi", "hinglish"], "default": "en" },
+    "voice": { "type": "string", "default": "en-IN-NeerjaNeural" },
+    "rate": { "type": "string", "default": "+0%" },
+    "captions": { "type": "boolean", "default": true },
+    "music": { "description": "false for no music, or path inside preview/public/" },
+    "brand": { "type": "string", "description": "Optional path to a brand.json file" },
+    "showOverlay": { "type": "boolean", "default": true },
+    "showSafeZones": { "type": "boolean", "default": false },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["type", "title"],
+        "properties": {
+          "type": {
+            "enum": ["title", "bullets", "cta", "stat", "stats", "quote", "steps", "compare", "chart", "code", "phone"]
+          },
+          "title": { "type": "string" },
+          "narration": { "type": "string" },
+          "kicker": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "badge": { "type": "string" },
+          "commandBar": { "type": "string" },
+          "sfx": { "type": "string" },
+          "durationInFrames": { "type": "integer", "minimum": 30 },
+          "lowerThird": {
+            "type": "object",
+            "required": ["title"],
+            "properties": {
+              "title": { "type": "string" },
+              "subtitle": { "type": "string" }
+            }
+          },
+          "bullets": { "type": "array", "items": { "type": "string" } },
+          "button": { "type": "string" },
+          "value": { "type": "string" },
+          "label": { "type": "string" },
+          "delta": { "type": "string" },
+          "caption": { "type": "string" },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["value", "label"],
+              "properties": {
+                "value": { "type": "string" },
+                "label": { "type": "string" }
+              }
+            }
+          },
+          "quote": { "type": "string" },
+          "by": { "type": "string" },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title"],
+              "properties": {
+                "title": { "type": "string" },
+                "detail": { "type": "string" }
+              }
+            }
+          },
+          "left": { "type": "object" },
+          "right": { "type": "object" },
+          "unit": { "type": "string" },
+          "layout": { "enum": ["vertical", "horizontal"] },
+          "bars": { "type": "array" },
+          "note": { "type": "string" },
+          "filename": { "type": "string" },
+          "mode": { "enum": ["terminal", "code"] },
+          "lines": { "type": "array" },
+          "highlightLine": { "type": "integer" },
+          "output": { "type": "string" },
+          "highlights": { "type": "array", "items": { "type": "string" } },
+          "phone": {
+            "type": "object",
+            "properties": {
+              "frameStyle": { "enum": ["realistic", "playstore"] },
+              "variant": { "enum": ["reel", "chat", "app"] }
+            }
+          }
+        }
+      }
+    }
+  }
+}
