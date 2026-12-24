@@ -5,16 +5,18 @@ import { BrowserWindow } from "../components/BrowserWindow";
 import { HighlightedText } from "../components/TextHighlighter";
 import { SceneHeader } from "../components/VideoElements";
 import { resolveTheme, sizes } from "../theme";
-import type { Aspect, BrandConfig, BrowserScene as BrowserSceneData } from "../types";
+import type { Aspect, BrandConfig, BrowserScene as BrowserSceneData, HighlightStyle } from "../types";
 
-const GeneratedViewportContent: React.FC<{
-  scene: BrowserSceneData;
+export const BrowserMockContent: React.FC<{
+  title: string;
+  bullets?: string[];
+  cta?: string;
+  highlight?: HighlightStyle;
   compact?: boolean;
   brand?: BrandConfig;
-}> = ({ scene, compact, brand }) => {
+}> = ({ title, bullets: customBullets, cta, highlight, compact, brand }) => {
   const t = resolveTheme(brand);
-  const headline = scene.browserTitle || scene.title;
-  const bullets = scene.browserBullets || ["1440×900 native", "Fast stop motion", "Clean white UI"];
+  const bullets = customBullets?.length ? customBullets : ["1440×900 native", "Fast stop motion", "Clean white UI"];
 
   return (
     <div
@@ -44,7 +46,7 @@ const GeneratedViewportContent: React.FC<{
             borderRadius: 12,
           }}
         >
-          {scene.browserCta || "Try Now"}
+          {cta || "Try Now"}
         </div>
       </div>
 
@@ -59,7 +61,7 @@ const GeneratedViewportContent: React.FC<{
             color: t.text,
           }}
         >
-          <HighlightedText text={headline} variant={scene.highlight || "marker"} delay={12} brand={brand} />
+          <HighlightedText text={title} variant={highlight || "marker"} delay={12} brand={brand} />
         </div>
       </div>
 
@@ -100,7 +102,14 @@ export const BrowserScene: React.FC<{
       style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
     />
   ) : (
-    <GeneratedViewportContent scene={scene} compact={viewport === "mobile" || vertical} brand={brand} />
+    <BrowserMockContent
+      title={scene.browserTitle || scene.title}
+      bullets={scene.browserBullets}
+      cta={scene.browserCta}
+      highlight={scene.highlight}
+      compact={viewport === "mobile" || vertical}
+      brand={brand}
+    />
   );
 
   return (
@@ -154,7 +163,14 @@ export const BrowserScene: React.FC<{
                   style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
                 />
               ) : (
-                <GeneratedViewportContent scene={scene} compact brand={brand} />
+                <BrowserMockContent
+                  title={scene.browserTitle || scene.title}
+                  bullets={scene.browserBullets}
+                  cta={scene.browserCta}
+                  highlight={scene.highlight}
+                  compact
+                  brand={brand}
+                />
               )}
             </BrowserWindow>
           </div>

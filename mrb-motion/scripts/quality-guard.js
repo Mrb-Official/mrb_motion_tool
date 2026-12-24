@@ -82,7 +82,7 @@ function runQualityGuard(doc, opts = {}) {
     if (s.sfx && !resolveSfxPath(s.sfx)) {
       errors.push(`Missing SFX asset for ${at}.sfx: ${s.sfx}`);
     }
-    if (s.type === "browser" && s.screenshot && !resolveImageRef(s.screenshot)) {
+    if ((s.type === "browser" || s.type === "spotlight") && s.screenshot && !resolveImageRef(s.screenshot)) {
       errors.push(`Missing screenshot for ${at}: ${s.screenshot}`);
     }
     if (s.type === "assets" && Array.isArray(s.items)) {
@@ -101,6 +101,12 @@ function runQualityGuard(doc, opts = {}) {
     }
     if (s.type === "steps" && aspect === "9:16" && (s.steps || []).length > 3) {
       warnings.push(`${at}: >3 steps in 9:16 may feel tight`);
+    }
+    if (s.type === "alerts" && aspect === "9:16" && (s.toasts || []).length > 3) {
+      warnings.push(`${at}: >3 toasts in 9:16 may feel crowded`);
+    }
+    if (s.type === "prompt" && String(s.query || "").length > 46) {
+      warnings.push(`${at}: prompt query exceeds 46 chars and may clip in compact widths`);
     }
     if (s.type === "chart" && (s.bars || []).some((b) => String(b.label).length > 16)) {
       warnings.push(`${at}: long chart bar label (>16 chars) may wrap`);

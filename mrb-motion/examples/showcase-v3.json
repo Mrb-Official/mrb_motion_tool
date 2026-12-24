@@ -1,0 +1,80 @@
+{
+  "aspect": "16:9",
+  "language": "en",
+  "voice": "en-IN-NeerjaNeural",
+  "captions": false,
+  "music": "ambient-tech",
+  "scenes": [
+    {
+      "type": "spotlight",
+      "title": "Cursor Click & Zoom Spotlight",
+      "viewport": "desktop",
+      "url": "https://mrb.motion",
+      "browserTitle": "Type one line. {{Ship everywhere.}}",
+      "browserBullets": ["16:9 YouTube", "9:16 Reels", "1:1 Feed"],
+      "browserCta": "Generate Video",
+      "highlight": "marker",
+      "sfx": "tap-pop",
+      "narration": "Spotlight key actions with animated cursor clicks and smooth focus zoom."
+    },
+    {
+      "type": "prompt",
+      "title": "Search Input & Before/After Wipe",
+      "transition": "slash",
+      "query": "/video launch product demo",
+      "buttonLabel": "Create",
+      "before": { "title": "BEFORE: Raw Text", "subtitle": "Plain script with zero motion" },
+      "after": { "title": "AFTER: Finished Video", "subtitle": "Voice + Captions + MP4" },
+      "sfx": "key-tap",
+      "narration": "Type a prompt and reveal before-and-after results with a fast wipe."
+    },
+    {
+      "type": "alerts",
+      "title": "Toast Alerts & Speech Bubbles",
+      "toasts": [
+        { "title": "Payment received", "tag": "+₹24,000", "kind": "money" },
+        { "title": "100K Views hit", "tag": "VIRAL", "kind": "info" },
+        { "title": "Video build ready", "tag": "DONE", "kind": "success" }
+      ],
+      "bubbles": [
+        { "speaker": "user", "side": "right", "text": "Need 3 reels today!" },
+        { "speaker": "mo", "side": "left", "text": "All 3 formats ready!" }
+      ],
+      "sfx": "ping",
+      "narration": "Pop in floating notifications and crisp speech bubbles over a clean white canvas."
+    },
+    {
+      "type": "offer",
+      "title": "Flip Counter, Stars & Stamps",
+      "steps": ["₹4,999", "₹1,999", "₹999"],
+      "stamps": ["SAVE 80%", "APPROVED"],
+      "rating": { "score": "4.9", "label": "Verified Creators", "stars": 5 },
+      "sfx": "thud",
+      "narration": "Combine rolling counters, rotating stamp seals, and verified trust ratings."
+    },
+    {
+      "type": "roadmap",
+      "title": "Milestone Line & Callout Arrows",
+      "transition": "shutters",
+      "milestones": [
+        { "tag": "Q1", "title": "Core V1" },
+        { "tag": "Q2", "title": "Templates" },
+        { "tag": "Q3", "title": "Brand Kits" },
+        { "tag": "Q4", "title": "Scale Fast" }
+      ],
+      "callout": "curved-arrow",
+      "calloutLabel": "Next Launch!",
+      "sfx": "whoosh",
+      "narration": "Map quarterly milestones along a continuous progress path with callout arrows."
+    },
+    {
+      "type": "voice",
+      "title": "Voice Wave & New SFX Pack",
+      "transition": "iris",
+      "badgeLabel": "LIVE AUDIO PACK",
+      "tags": ["key-tap", "shutter", "thud", "ping"],
+      "sfx": "shutter",
+      "narration": "Pair live animated waveforms with studio SFX cues and finish your export."
+    }
+  ]
+}

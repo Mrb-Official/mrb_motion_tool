@@ -6,9 +6,14 @@ const DEFAULT_BRAND_PATH = path.join(ROOT, "brand.json");
 
 const ASPECTS = ["16:9", "9:16", "1:1"];
 const MOTION_PRESETS = ["whip-up", "drop-slam", "whip-left", "whip-right", "punch-scale", "shutter-wipe"];
+const TRANSITION_PRESETS = ["slash", "shutters", "iris", "whip"];
 const HIGHLIGHT_STYLES = ["marker", "underline", "pill", "box", "strike", "bracket"];
 const TEXT_MOTION_PRESETS = ["mask-reveal", "snap-up", "word-pop", "typewriter", "split-slide", "flip-drop"];
+const CALLOUT_PRESETS = ["curved-arrow", "loop-circle", "underline-swoosh", "straight-arrow"];
 const BROWSER_VIEWPORTS = ["desktop", "laptop", "fullhd", "mobile"];
+const SFX_SHORTHANDS = ["whoosh", "tap-pop", "level-up", "pop", "chime", "key-tap", "shutter", "thud", "ping"];
+const MUSIC_SHORTHANDS = ["lofi-groove", "upbeat-pulse", "calm-pad", "warm-pad", "ambient-tech", "hype-bass"];
+
 const SCENE_TYPES = [
   "title",
   "bullets",
@@ -24,6 +29,12 @@ const SCENE_TYPES = [
   "browser",
   "kinetic",
   "assets",
+  "spotlight",
+  "prompt",
+  "alerts",
+  "offer",
+  "roadmap",
+  "voice",
 ];
 
 const SHORTHAND_IMAGES = {
@@ -134,6 +145,9 @@ function validateScript(script) {
     if (s.motion && !MOTION_PRESETS.includes(s.motion)) {
       errors.push(`${at}.motion must be one of ${MOTION_PRESETS.join(", ")}`);
     }
+    if (s.transition && !TRANSITION_PRESETS.includes(s.transition)) {
+      errors.push(`${at}.transition must be one of ${TRANSITION_PRESETS.join(", ")}`);
+    }
     if (s.highlight && !HIGHLIGHT_STYLES.includes(s.highlight)) {
       errors.push(`${at}.highlight must be one of ${HIGHLIGHT_STYLES.join(", ")}`);
     }
@@ -177,11 +191,32 @@ function validateScript(script) {
         errors.push(`${at}.phone.frameStyle must be "realistic" or "playstore"`);
       }
     }
-    if (s.type === "browser" && s.viewport && !BROWSER_VIEWPORTS.includes(s.viewport)) {
+    if ((s.type === "browser" || s.type === "spotlight") && s.viewport && !BROWSER_VIEWPORTS.includes(s.viewport)) {
       errors.push(`${at}.viewport must be one of ${BROWSER_VIEWPORTS.join(", ")}`);
     }
     if (s.type === "assets" && (!Array.isArray(s.items) || !s.items.length)) {
       errors.push(`${at}.items must be a non-empty array of { label, image }`);
+    }
+    if (s.type === "prompt" && (typeof s.query !== "string" || !s.query.trim())) {
+      errors.push(`${at}.query is required`);
+    }
+    if (s.type === "alerts") {
+      const hasToasts = Array.isArray(s.toasts) && s.toasts.length > 0;
+      const hasBubbles = Array.isArray(s.bubbles) && s.bubbles.length > 0;
+      if (!hasToasts && !hasBubbles) {
+        errors.push(`${at} requires non-empty toasts and/or bubbles`);
+      }
+    }
+    if (s.type === "offer" && (!Array.isArray(s.steps) || !s.steps.length || s.steps.length > 6)) {
+      errors.push(`${at}.steps must have 1 to 6 string entries`);
+    }
+    if (s.type === "roadmap") {
+      if (!Array.isArray(s.milestones) || s.milestones.length < 2 || s.milestones.length > 5) {
+        errors.push(`${at}.milestones must have 2 to 5 { tag, title } items`);
+      }
+      if (s.callout && !CALLOUT_PRESETS.includes(s.callout)) {
+        errors.push(`${at}.callout must be one of ${CALLOUT_PRESETS.join(", ")}`);
+      }
     }
   });
 
@@ -193,9 +228,13 @@ module.exports = {
   DEFAULT_BRAND_PATH,
   ASPECTS,
   MOTION_PRESETS,
+  TRANSITION_PRESETS,
   HIGHLIGHT_STYLES,
   TEXT_MOTION_PRESETS,
+  CALLOUT_PRESETS,
   BROWSER_VIEWPORTS,
+  SFX_SHORTHANDS,
+  MUSIC_SHORTHANDS,
   SCENE_TYPES,
   SHORTHAND_IMAGES,
   LANG_PRESETS,

@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "MRB Motion v2.1 script",
+  "title": "MRB Motion v3.0 script",
   "type": "object",
   "required": ["scenes"],
   "properties": {
@@ -9,7 +9,7 @@
     "voice": { "type": "string", "default": "en-IN-NeerjaNeural", "description": "An edge-tts voice name" },
     "rate": { "type": "string", "default": "+0%", "description": "Speaking speed, e.g. -10% or +10%" },
     "captions": { "type": "boolean", "default": false },
-    "music": { "description": "false for no music, shorthand ('lofi-groove', 'upbeat-pulse', 'calm-pad', 'warm-pad'), or filename in assets/music" },
+    "music": { "description": "false for no music, shorthand ('lofi-groove', 'upbeat-pulse', 'calm-pad', 'warm-pad', 'ambient-tech', 'hype-bass'), or filename in assets/music" },
     "brand": { "type": "string", "description": "Path to brand JSON (default: brand.json, e.g. brands/nova-labs.json)" },
     "showOverlay": { "type": "boolean", "default": true, "description": "Top-left brand watermark" },
     "showSafeZones": { "type": "boolean", "default": false, "description": "Debug safe-zone guide overlay" },
@@ -24,14 +24,16 @@
           "type": {
             "enum": [
               "title", "bullets", "cta", "stat", "stats", "quote", "steps",
-              "compare", "chart", "code", "phone", "browser", "kinetic", "assets"
+              "compare", "chart", "code", "phone", "browser", "kinetic", "assets",
+              "spotlight", "prompt", "alerts", "offer", "roadmap", "voice"
             ]
           },
           "title": { "type": "string", "description": "Big on-screen headline; wrap words in {{...}} to apply highlight" },
           "narration": { "type": "string", "description": "What the voice says for this scene (1-3 natural sentences)" },
           "durationInFrames": { "type": "integer", "minimum": 30 },
-          "sfx": { "type": "string", "description": "SFX shorthand ('whoosh', 'tap-pop', 'level-up', 'pop', 'chime') or path" },
+          "sfx": { "type": "string", "description": "SFX shorthand ('whoosh', 'tap-pop', 'level-up', 'pop', 'chime', 'key-tap', 'shutter', 'thud', 'ping') or path" },
           "motion": { "enum": ["whip-up", "drop-slam", "whip-left", "whip-right", "punch-scale", "shutter-wipe"] },
+          "transition": { "enum": ["slash", "shutters", "iris", "whip"] },
           "highlight": { "enum": ["marker", "underline", "pill", "box", "strike", "bracket"] },
           "textMotion": { "enum": ["mask-reveal", "snap-up", "word-pop", "typewriter", "split-slide", "flip-drop"] },
           "commandBar": { "type": "string" },
@@ -74,7 +76,23 @@
           "chrome": { "enum": ["standard", "minimal", "viewport-only"] },
           "browserTitle": { "type": "string" },
           "browserBullets": { "type": "array", "items": { "type": "string" } },
-          "browserCta": { "type": "string" }
+          "browserCta": { "type": "string" },
+          "cursor": { "type": "boolean" },
+          "zoom": { "type": "boolean" },
+          "zoomScale": { "type": "number" },
+          "query": { "type": "string" },
+          "buttonLabel": { "type": "string" },
+          "before": { "type": "object" },
+          "after": { "type": "object" },
+          "toasts": { "type": "array" },
+          "bubbles": { "type": "array" },
+          "stamps": { "type": "array", "items": { "type": "string" } },
+          "rating": { "type": "object" },
+          "milestones": { "type": "array" },
+          "callout": { "enum": ["curved-arrow", "loop-circle", "underline-swoosh", "straight-arrow"] },
+          "calloutLabel": { "type": "string" },
+          "badgeLabel": { "type": "string" },
+          "tags": { "type": "array", "items": { "type": "string" } }
         }
       }
     }

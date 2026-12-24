@@ -1,4 +1,11 @@
+import type { CalloutPointerVariant } from "./components/CalloutPointers";
+import type { RoadmapMilestone } from "./components/RoadmapTrack";
+import type { SpeechBubbleItem } from "./components/SpeechBubbles";
+import type { ToastItem } from "./components/ToastStack";
+import type { TransitionWipeVariant } from "./components/TransitionWipe";
 import type { SnapPreset } from "./motion";
+
+export type { CalloutPointerVariant, RoadmapMilestone, SpeechBubbleItem, ToastItem, TransitionWipeVariant };
 
 export type Aspect = "16:9" | "9:16" | "1:1";
 
@@ -58,6 +65,8 @@ type Base = {
   sfx?: string | null;
   /** optional fast-in/direct-stop motion preset */
   motion?: SnapPreset;
+  /** optional geometric scene transition wipe */
+  transition?: TransitionWipeVariant;
   /** optional inline highlight style for {{phrase}} markers */
   highlight?: HighlightStyle;
   /** optional kinetic text preset for title */
@@ -233,6 +242,71 @@ export type AssetsScene = Base & {
   items: AssetCard[];
 };
 
+/** Cursor click + Zoom spotlight over BrowserWindow UI or live website. */
+export type SpotlightScene = Base & {
+  type: "spotlight";
+  title: string;
+  viewport?: BrowserViewportPreset;
+  url?: string;
+  liveUrl?: string;
+  screenshot?: string | null;
+  browserTitle?: string;
+  browserBullets?: string[];
+  browserCta?: string;
+  cursor?: boolean;
+  zoom?: boolean;
+  zoomScale?: number;
+};
+
+/** Animated search / AI prompt bar + optional Before/After SplitWipe comparison. */
+export type PromptScene = Base & {
+  type: "prompt";
+  title: string;
+  query: string;
+  buttonLabel?: string;
+  before?: { title: string; subtitle?: string };
+  after?: { title: string; subtitle?: string };
+};
+
+/** Floating toast notifications and/or standalone speech bubbles. */
+export type AlertsScene = Base & {
+  type: "alerts";
+  title: string;
+  toasts?: ToastItem[];
+  bubbles?: SpeechBubbleItem[];
+};
+
+/** Flipping metric/price counter + slam stamp seals + star rating trust badge. */
+export type OfferScene = Base & {
+  type: "offer";
+  title: string;
+  steps: string[];
+  stamps?: string[];
+  rating?: {
+    score: string;
+    label: string;
+    stars?: number;
+  };
+};
+
+/** Milestone roadmap track + optional SVG callout pointer. */
+export type RoadmapScene = Base & {
+  type: "roadmap";
+  title: string;
+  milestones: RoadmapMilestone[];
+  callout?: CalloutPointerVariant;
+  calloutLabel?: string;
+};
+
+/** Animated multi-bar audio/voice waveform + optional seal & sound/topic tags. */
+export type VoiceScene = Base & {
+  type: "voice";
+  title: string;
+  badgeLabel?: string;
+  bars?: number;
+  tags?: string[];
+};
+
 export type Scene =
   | TitleScene
   | BulletsScene
@@ -247,7 +321,19 @@ export type Scene =
   | PhoneScene
   | BrowserScene
   | KineticScene
-  | AssetsScene;
+  | AssetsScene
+  | SpotlightScene
+  | PromptScene
+  | AlertsScene
+  | OfferScene
+  | RoadmapScene
+  | VoiceScene;
+
+export type MusicSegment = {
+  from: number;
+  durationInFrames: number;
+  src: string;
+};
 
 export type VideoProps = {
   aspect: Aspect;
@@ -255,6 +341,7 @@ export type VideoProps = {
   captions: boolean;
   /** path inside /public, or null for no music */
   music: string | null;
+  musicSegments?: MusicSegment[];
   brand?: BrandConfig;
   showOverlay?: boolean;
   showSafeZones?: boolean;

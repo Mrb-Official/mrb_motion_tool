@@ -1,4 +1,8 @@
 node_modules/
+.venv/
+script.json
 out/*.mp4
+out/batch/
+out/upload-pack/
 public/generated/
 __pycache__/

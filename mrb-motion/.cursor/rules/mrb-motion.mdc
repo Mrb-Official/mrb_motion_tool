@@ -1,6 +1,6 @@
 ---
-description: MRB Motion v2.1 video system
+description: MRB Motion v3.0 video system
 alwaysApply: true
 ---
 
-When the user asks for a video, reel, website demo, square post, link-to-video, or batch (e.g. "/video <topic>" or "/reel <topic>"), read `AGENTS.md` in the project root and follow it exactly. Use `npm run quick` for 1-command generation or write `script.json` with the 14 V2.1 scenes (`browser`, `kinetic`, `assets`, `phone`, `stat`, `steps`, `compare`, `chart`, `code`, `quote`, `title`, `bullets`, `cta`), `motion` fast-stop presets, and `{{highlight}}` without asking the user questions.
+When the user asks for a video, AI demo, launch video, offer reel, website demo, link-to-video, or batch (e.g. "/video <topic>" or "/reel <topic>"), read `AGENTS.md` in the project root and follow it exactly. Run `npm run quick -- --topic "..." --style <product|reel|website|tutorial|promo|ai|offer|launch|v3> --build` or write `script.json` directly using the 20 v3.0 scene types (`spotlight`, `prompt`, `alerts`, `offer`, `roadmap`, `voice`, `browser`, `kinetic`, `assets`, `phone`, `stat`, `steps`, `compare`, `chart`, `code`, `quote`, `title`, `bullets`, `cta`) with `transition`, `motion`, and `{{highlight}}` without asking questions.

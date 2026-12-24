@@ -19,7 +19,7 @@ const bar = (pct, width = 20) => {
 const banner = () => {
   const lines = [
     "  ╭──────────────────────────────────────╮",
-    "  │   ▞▚▞▚▞▚▞▚   MRB MOTION v2           │",
+    "  │   ▞▚▞▚▞▚▞▚   MRB MOTION v3           │",
     "  │   ▌ ▐  ▌ ▐   one line, every format  │",
     "  │   ▚▞▚▞▚▞▚▞                           │",
     "  ╰──────────────────────────────────────╯",
@@ -42,6 +42,12 @@ const ICONS = {
   browser: "🌐",
   kinetic: "⚡",
   assets: "🎨",
+  spotlight: "🖱 ",
+  prompt: "🔍",
+  alerts: "🔔",
+  offer: "🏷 ",
+  roadmap: "🗺 ",
+  voice: "🎙 ",
 };
 
 const storyboard = (scenes) => {
@@ -50,7 +56,7 @@ const storyboard = (scenes) => {
     const icon = ICONS[s.type] || "🎞 ";
     const cleanTitle = String(s.title || "").replace(/\{\{|\}\}/g, "");
     const title = cleanTitle.length > 46 ? cleanTitle.slice(0, 45) + "…" : cleanTitle;
-    console.log(`  ${icon} ${String(i + 1).padStart(2)}. ${s.type.padEnd(7)} ${title}`);
+    console.log(`  ${icon} ${String(i + 1).padStart(2)}. ${s.type.padEnd(9)} ${title}`);
   });
   console.log("");
 };

@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
  * Quick Agent Helper (`npm run quick`): generates a complete, Quality-Guard-ready
- * V2 script.json from a topic or URL in one command (and optionally runs `build.js`).
+ * v3 script.json from a topic or URL in one command (and optionally runs `build.js`).
  *
  * Usage:
  *   npm run quick -- --list
- *   npm run quick -- --topic "Launch MRB Motion V2" --style product --out script.json
+ *   npm run quick -- --topic "Launch MRB Motion" --style product --build
+ *   npm run quick -- --topic "AI Video Tool" --style ai --transition slash --build
+ *   npm run quick -- --topic "Diwali Sale" --style offer --music hype-bass --build
  *   npm run quick -- --url https://example.com --style website --viewport desktop --build
  *   npm run quick -- --topic "3 AI Video Tips" --style reel --aspect 9:16 --lang hinglish --build
  */
@@ -16,24 +18,38 @@ const {
   ROOT,
   ASPECTS,
   BROWSER_VIEWPORTS,
+  CALLOUT_PRESETS,
   HIGHLIGHT_STYLES,
   LANG_PRESETS,
   MOTION_PRESETS,
+  MUSIC_SHORTHANDS,
   SCENE_TYPES,
+  SFX_SHORTHANDS,
   SHORTHAND_IMAGES,
   TEXT_MOTION_PRESETS,
+  TRANSITION_PRESETS,
 } = require("./schema");
 const { runQualityGuard } = require("./quality-guard");
 
+const QUICK_STYLES = ["product", "reel", "website", "tutorial", "promo", "ai", "offer", "launch", "v3"];
+
 function printInventory() {
   console.log(`
-🎬 MRB Motion Quick Reference (for AI agents)
+🎬 MRB Motion v3.0 Agent Quick Reference
 
   Scene Types (${SCENE_TYPES.length}):
-    ${SCENE_TYPES.join(", ")}
+    Core & Motion : title, bullets, cta, kinetic, assets
+    Data & Code   : stat, stats, steps, compare, chart, code, quote
+    Screens       : browser, phone (realistic | playstore), spotlight (cursor + zoom)
+    V3 Workflows  : prompt (search + before/after), alerts (toasts + chat),
+                    offer (flip counter + stamp + rating), roadmap (timeline + arrow),
+                    voice (live waveform + cues)
 
   Fast-Stop Motion Presets (scene.motion):
     ${MOTION_PRESETS.join(", ")}
+
+  Scene Transition Wipes (scene.transition):
+    ${TRANSITION_PRESETS.join(", ")}
 
   Text Highlight Styles (scene.highlight + inline {{word}}):
     ${HIGHLIGHT_STYLES.join(", ")}
@@ -41,35 +57,52 @@ function printInventory() {
   Text Coming & Going Presets (scene.textMotion):
     ${TEXT_MOTION_PRESETS.join(", ")}
 
-  Browser Viewports (type: "browser" -> scene.viewport):
+  SVG Callout Arrows (roadmap -> scene.callout):
+    ${CALLOUT_PRESETS.join(", ")}
+
+  Browser Viewports (browser / spotlight -> scene.viewport):
     desktop (1440x900), laptop (1280x720), fullhd (1920x1080), mobile (390x844)
 
   Phone UI (type: "phone" -> phone.frameStyle / phone.variant):
     frameStyle: realistic | playstore   variant: reel | chat | app
 
-  SFX Shorthands (scene.sfx):
-    whoosh, tap-pop, level-up, pop, chime
+  SFX Shorthands (${SFX_SHORTHANDS.length} -> scene.sfx):
+    ${SFX_SHORTHANDS.join(", ")}
 
-  Music Shorthands (script.music):
-    lofi-groove, upbeat-pulse, calm-pad, warm-pad
+  Music Shorthands (${MUSIC_SHORTHANDS.length} -> script.music):
+    ${MUSIC_SHORTHANDS.join(", ")}
 
-  Image/Sticker Shorthands (type: "assets" -> items[].image):
+  Image/Sticker Shorthands (assets -> items[].image):
     ${Object.keys(SHORTHAND_IMAGES).join(", ")}
 
   Quick Generator Styles (--style):
-    product | reel | website | tutorial | promo
+    ${QUICK_STYLES.join(" | ")}
 `);
 }
 
 function makeQuickScript(opts) {
-  const topic = opts.topic || "MRB Motion V2";
-  const style = opts.style || (opts.aspect === "9:16" ? "reel" : opts.url ? "website" : "product");
+  const topic = opts.topic || "MRB Motion V3";
+  const style = QUICK_STYLES.includes(opts.style)
+    ? opts.style
+    : opts.aspect === "9:16"
+      ? "reel"
+      : opts.url
+        ? "website"
+        : "product";
   const aspect = ASPECTS.includes(opts.aspect) ? opts.aspect : style === "reel" ? "9:16" : "16:9";
   const lang = LANG_PRESETS[opts.lang] ? opts.lang : "en";
   const preset = LANG_PRESETS[lang];
   const motion = MOTION_PRESETS.includes(opts.motion) ? opts.motion : "whip-up";
+  const transition = TRANSITION_PRESETS.includes(opts.transition) ? opts.transition : undefined;
   const highlight = HIGHLIGHT_STYLES.includes(opts.highlight) ? opts.highlight : "marker";
   const viewport = BROWSER_VIEWPORTS.includes(opts.viewport) ? opts.viewport : "desktop";
+  const music = MUSIC_SHORTHANDS.includes(opts.music)
+    ? opts.music
+    : style === "reel" || style === "promo" || style === "offer"
+      ? "hype-bass"
+      : style === "ai" || style === "v3"
+        ? "ambient-tech"
+        : "lofi-groove";
 
   let scenes;
 
@@ -85,17 +118,18 @@ function makeQuickScript(opts) {
         narration: `Meet ${topic}. Here is a quick walkthrough of how it works.`,
       },
       {
-        type: "browser",
-        title: "Desktop view",
+        type: "spotlight",
+        title: "Click & Focus Spotlight",
         viewport,
         url,
         liveUrl: opts.liveUrl || undefined,
         motion,
         highlight,
         browserTitle: `${topic} in a {{real viewport}}`,
-        browserBullets: ["Fast loading UI", "Clean layout", "Ready on web"],
+        browserBullets: ["Fast loading UI", "Cursor spotlight", "Ready on web"],
+        browserCta: "Try Live",
         sfx: "tap-pop",
-        narration: `First, take a look at the full ${viewport} browser experience.`,
+        narration: `Take a look at ${topic} inside a crisp ${viewport} browser spotlight.`,
       },
       {
         type: "browser",
@@ -103,7 +137,8 @@ function makeQuickScript(opts) {
         mode: "compare-viewports",
         url,
         liveUrl: opts.liveUrl || undefined,
-        sfx: "tap-pop",
+        transition,
+        sfx: "shutter",
         narration: "It adapts cleanly across laptop and mobile screen sizes.",
       },
       {
@@ -112,6 +147,212 @@ function makeQuickScript(opts) {
         button: "Visit site",
         sfx: "level-up",
         narration: `Try ${topic} today and see it in action.`,
+      },
+    ];
+  } else if (style === "ai") {
+    scenes = [
+      {
+        type: "kinetic",
+        title: `{{${topic}}} with AI`,
+        textMotion: "mask-reveal",
+        highlight,
+        sfx: "whoosh",
+        narration: `${topic}, automated in seconds with one prompt.`,
+      },
+      {
+        type: "prompt",
+        title: "Prompt to Finished Output",
+        transition: transition || "slash",
+        query: `/video ${topic.toLowerCase()}`,
+        buttonLabel: "Generate",
+        before: { title: "BEFORE: Manual work", subtitle: "Hours of timeline editing" },
+        after: { title: `AFTER: ${topic}`, subtitle: "Ready in 1 click" },
+        sfx: "key-tap",
+        narration: "Type a single prompt and turn raw text into a polished production.",
+      },
+      {
+        type: "alerts",
+        title: "Live Alerts & AI Chat",
+        toasts: [
+          { title: `${topic} ready`, tag: "DONE", kind: "success" },
+          { title: "All 3 sizes built", tag: "16:9 • 9:16", kind: "info" },
+        ],
+        bubbles: [
+          { speaker: "user", side: "right", text: `Generate ${topic}!` },
+          { speaker: "mo", side: "left", text: "Done and verified!" },
+        ],
+        sfx: "ping",
+        narration: "Get instant completion alerts across desktop and mobile formats.",
+      },
+      {
+        type: "voice",
+        title: "Studio Voice & Audio",
+        badgeLabel: "AUTO VOICE SYNC",
+        tags: ["English", "Hindi", "Hinglish", "SFX Mix"],
+        sfx: "shutter",
+        narration: "Includes multi-language voiceover, captions, and balanced sound effects.",
+      },
+      {
+        type: "cta",
+        title: "Run it in one line",
+        button: "Build Now",
+        sfx: "level-up",
+        narration: "Run one command and ship faster today.",
+      },
+    ];
+  } else if (style === "offer") {
+    scenes = [
+      {
+        type: "kinetic",
+        title: `{{${topic}}}`,
+        textMotion: "word-pop",
+        highlight,
+        sfx: "whoosh",
+        narration: `Don't miss this offer on ${topic}.`,
+      },
+      {
+        type: "offer",
+        title: "Limited Launch Pricing",
+        steps: ["₹4,999", "₹1,999", "₹999"],
+        stamps: ["SAVE 80%", "VERIFIED"],
+        rating: { score: "4.9", label: "Trusted by Creators", stars: 5 },
+        sfx: "thud",
+        narration: "Lock in special launch pricing backed by a 4.9 star creator rating.",
+      },
+      {
+        type: "alerts",
+        title: "Creators Love It",
+        toasts: [
+          { title: "New client closed", tag: "+₹24,000", kind: "money" },
+          { title: "Order confirmed", tag: "INSTANT", kind: "success" },
+        ],
+        sfx: "ping",
+        narration: "Join creators saving hours on every video delivery.",
+      },
+      {
+        type: "cta",
+        title: `Claim ${topic}`,
+        button: "Get Access",
+        sfx: "level-up",
+        narration: "Grab access today and ship your first video in minutes.",
+      },
+    ];
+  } else if (style === "launch") {
+    scenes = [
+      {
+        type: "title",
+        title: `Launching {{${topic}}}`,
+        motion,
+        highlight,
+        sfx: "whoosh",
+        narration: `Introducing ${topic}, built for speed and scale.`,
+      },
+      {
+        type: "spotlight",
+        title: "Clean Interactive UI",
+        viewport,
+        url: opts.url || "https://mrb.motion",
+        browserTitle: `${topic} in {{one click}}`,
+        browserBullets: ["Fast workflow", "Plain white UI", "Zero bloat"],
+        browserCta: "Launch",
+        sfx: "tap-pop",
+        narration: "Zoom straight into key product actions with crisp cursor spotlights.",
+      },
+      {
+        type: "roadmap",
+        title: "Launch Roadmap",
+        transition: transition || "shutters",
+        milestones: [
+          { tag: "01", title: "Draft" },
+          { tag: "02", title: "Voice" },
+          { tag: "03", title: "Guard" },
+          { tag: "04", title: "Ship" },
+        ],
+        callout: "curved-arrow",
+        calloutLabel: "Live Now!",
+        sfx: "whoosh",
+        narration: "Go from idea to published assets in four automated stages.",
+      },
+      {
+        type: "cta",
+        title: "Ship faster today",
+        button: "Try Now",
+        sfx: "level-up",
+        narration: `Launch with ${topic} today.`,
+      },
+    ];
+  } else if (style === "v3") {
+    scenes = [
+      {
+        type: "spotlight",
+        title: "Cursor Click & Zoom Spotlight",
+        viewport: "desktop",
+        url: opts.url || "https://mrb.motion",
+        browserTitle: "Type one line. {{Ship everywhere.}}",
+        browserBullets: ["16:9 YouTube", "9:16 Reels", "1:1 Feed"],
+        browserCta: "Generate Video",
+        highlight,
+        sfx: "tap-pop",
+        narration: "Highlight any app or website with cursor actions and smooth zoom spotlights.",
+      },
+      {
+        type: "prompt",
+        title: "Search Input & Before/After Wipe",
+        transition: "slash",
+        query: `/video ${topic.toLowerCase()}`,
+        buttonLabel: "Create",
+        before: { title: "BEFORE: Raw Text", subtitle: "Plain script with zero motion" },
+        after: { title: "AFTER: Finished Video", subtitle: "Voice + Captions + MP4" },
+        sfx: "key-tap",
+        narration: "Animate prompt typing and instant before-and-after wipe comparisons.",
+      },
+      {
+        type: "alerts",
+        title: "Toast Alerts & Speech Bubbles",
+        toasts: [
+          { title: "Payment received", tag: "+₹24,000", kind: "money" },
+          { title: "100K Views hit", tag: "VIRAL", kind: "info" },
+          { title: "Video build ready", tag: "DONE", kind: "success" },
+        ],
+        bubbles: [
+          { speaker: "user", side: "right", text: "Need 3 reels today!" },
+          { speaker: "mo", side: "left", text: "All 3 formats ready!" },
+        ],
+        sfx: "ping",
+        narration: "Drop notification stacks and crisp dialogue bubbles right on canvas.",
+      },
+      {
+        type: "offer",
+        title: "Flip Counter, Stars & Stamps",
+        steps: ["₹4,999", "₹1,999", "₹999"],
+        stamps: ["SAVE 80%", "APPROVED"],
+        rating: { score: "4.9", label: "Verified Creators", stars: 5 },
+        sfx: "thud",
+        narration: "Showcase price drops, rotating stamp seals, and verified ratings.",
+      },
+      {
+        type: "roadmap",
+        title: "Milestone Line & Callout Arrows",
+        transition: "shutters",
+        milestones: [
+          { tag: "Q1", title: "Core V1" },
+          { tag: "Q2", title: "Templates" },
+          { tag: "Q3", title: "Brand Kits" },
+          { tag: "Q4", title: "Scale Fast" },
+        ],
+        callout: "curved-arrow",
+        calloutLabel: "Next Launch!",
+        sfx: "whoosh",
+        narration: "Animate continuous roadmap timelines and self-drawing SVG callout arrows.",
+      },
+      {
+        type: "voice",
+        title: "Voice Wave & New SFX Pack",
+        transition: "iris",
+        badgeLabel: "LIVE AUDIO PACK",
+        tags: ["key-tap", "shutter", "thud", "ping"],
+        sfx: "shutter",
+        narration: "Pair live animated waveforms with crisp keyboard, shutter, thud, and ping SFX.",
       },
     ];
   } else if (style === "reel") {
@@ -154,7 +395,7 @@ function makeQuickScript(opts) {
           metricLabel: "READY",
           ctaLabel: "Save Reel",
         },
-        sfx: "tap-pop",
+        sfx: "ping",
         narration: "Formatted cleanly for Instagram Reels, Shorts, and WhatsApp.",
       },
       {
@@ -192,7 +433,7 @@ function makeQuickScript(opts) {
           { text: "Quality Guard passed", kind: "ok" },
           { text: "Saved out/video.mp4", kind: "ok" },
         ],
-        sfx: "tap-pop",
+        sfx: "key-tap",
         narration: "Run npm run video and your MP4 renders automatically.",
       },
       {
@@ -246,7 +487,7 @@ function makeQuickScript(opts) {
           captionLine: "Ship every format",
           ctaLabel: "Export MP4",
         },
-        sfx: "tap-pop",
+        sfx: "shutter",
         narration: "Every scene adapts cleanly across desktop and mobile screens.",
       },
       {
@@ -278,7 +519,7 @@ function makeQuickScript(opts) {
         narration: "Ship videos ten times faster without touching a manual timeline.",
       },
       {
-        type: "browser",
+        type: "spotlight",
         title: "Web & Studio Ready",
         viewport,
         url: opts.url || "https://mrb.motion",
@@ -286,15 +527,17 @@ function makeQuickScript(opts) {
         highlight,
         browserTitle: `${topic} in {{every format}}`,
         browserBullets: ["16:9 YouTube", "9:16 Reels", "1:1 LinkedIn"],
+        browserCta: "Export All",
         sfx: "tap-pop",
         narration: "Preview your workspace and render YouTube, Reels, and LinkedIn together.",
       },
       {
         type: "compare",
         title: "Old way vs New way",
+        transition,
         left: { label: "Manual", points: ["Hours of editing", "Manual captions", "Slow resizing"] },
         right: { label: topic, highlight: true, points: ["1 command", "Auto voice + sync", "All 3 formats"] },
-        sfx: "tap-pop",
+        sfx: "thud",
         narration: "Replace hours of manual editing with one automated command.",
       },
       {
@@ -312,7 +555,7 @@ function makeQuickScript(opts) {
     language: lang,
     voice: preset.voice,
     captions: false,
-    music: style === "reel" || style === "promo" ? "upbeat-pulse" : "lofi-groove",
+    music,
     brand: opts.brand || undefined,
     scenes,
   };
@@ -324,13 +567,38 @@ if (require.main === module) {
     printInventory();
     process.exit(0);
   }
+  const flagWithValue = new Set([
+    "--topic",
+    "--style",
+    "--aspect",
+    "--lang",
+    "--url",
+    "--live-url",
+    "--viewport",
+    "--brand",
+    "--motion",
+    "--transition",
+    "--highlight",
+    "--music",
+    "--out",
+  ]);
   const getFlag = (name) => {
     const idx = args.indexOf(name);
     return idx !== -1 ? args[idx + 1] : null;
   };
+  let positionalTopic = null;
+  for (let i = 0; i < args.length; i++) {
+    if (flagWithValue.has(args[i])) {
+      i++;
+      continue;
+    }
+    if (!args[i].startsWith("--") && !positionalTopic) {
+      positionalTopic = args[i];
+    }
+  }
 
   const script = makeQuickScript({
-    topic: getFlag("--topic") || args.find((a) => !a.startsWith("--")),
+    topic: getFlag("--topic") || positionalTopic,
     style: getFlag("--style"),
     aspect: getFlag("--aspect"),
     lang: getFlag("--lang"),
@@ -339,7 +607,9 @@ if (require.main === module) {
     viewport: getFlag("--viewport"),
     brand: getFlag("--brand"),
     motion: getFlag("--motion"),
+    transition: getFlag("--transition"),
     highlight: getFlag("--highlight"),
+    music: getFlag("--music"),
   });
 
   const guard = runQualityGuard(script);
@@ -365,4 +635,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { makeQuickScript };
+module.exports = { makeQuickScript, QUICK_STYLES };

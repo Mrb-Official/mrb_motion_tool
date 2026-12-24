@@ -1,51 +1,59 @@
-# MRB Motion v2.1
+# MRB Motion v3.0
 
-Type one line, get a finished video and upload pack. MRB Motion is a Remotion system that your AI coding tool runs on your own computer: quick script generator, Quality Guard, voice, reusable motion primitives (`BrowserWindow`, `TextHighlighter`, `KineticText`, `SnapBox`), Phone UI, captions, music, SFX, and render in `16:9`, `9:16`, and `1:1`.
+Type one line in your AI coding tool (`Claude Code`, `Antigravity`, `Gemini CLI`, `Cursor`) or terminal, and get finished, on-brand videos (`16:9`, `9:16`, `1:1`) plus a ready-to-post Upload Pack.
 
-## 1. What you need
+This `mrb-motion/` folder is **100% self-contained**: copy/paste this folder alone anywhere and run it as a standalone product.
 
-Only **Node.js 18+** and **Python 3.10+**. Everything else installs itself on the first run.
+## 1. Requirements & First-Time Setup
 
-## 2. Make a video in one command
-
-In your AI coding tool (`Claude Code`, `Antigravity`, `Gemini CLI`, `Cursor`), type `/video <topic>` or `/reel <topic>`.
-
-Or run directly in terminal:
+Only **Node.js 18+** and **Python 3.10+** are needed on the machine. Everything else (Remotion, bundled ffmpeg fallback, and Python `edge-tts` inside `.venv/`) installs automatically on the first `npm run video`, or upfront with:
 
 ```bash
-# Quick generator + build in one step:
-npm run quick -- --topic "Launch MRB Motion" --style product --build
-
-# Website demo in true browser viewports (1440x900 desktop & 390x844 mobile):
-npm run quick -- --topic "My App" --style website --url https://example.com --build
-
-# See every scene type, motion preset, highlight style, viewport & shorthand:
-npm run quick -- --list
+npm run setup
 ```
 
-## 3. CLI commands
+## 2. Fastest Way to Show & Run
+
+```bash
+# 1. Print all 20 scene types, motion/transition presets, SFX, music & styles:
+npm run quick -- --list
+
+# 2. Generate script.json AND render MP4 + Upload Pack in one command:
+npm run quick -- --topic "Launch MRB Motion" --style product --build
+npm run quick -- --topic "AI Workflow" --style ai --transition slash --build
+npm run quick -- --topic "Founder Deal" --style offer --music hype-bass --build
+npm run quick -- --topic "My Website" --style website --url https://example.com --build
+
+# 3. Render the built-in 6-scene V3 showcase MP4:
+npm run showcase
+
+# 4. Open Remotion Studio in your browser (shows Video, Showcase-V3*, Gallery-*):
+npm run studio
+```
+
+## 3. CLI Reference
 
 | Command | What it does |
 |---|---|
-| `npm run quick -- --topic "..." --style <product\|reel\|website\|tutorial\|promo> --build` | Generate a complete V2.1 `script.json` and build immediately |
-| `npm run quick -- --list` | Show all 14 scenes, motion/highlight/text presets, viewports & shorthands |
-| `npm run video -- examples/showcase-v2.json` | Full build: voice + MP4 + loudness + check + Upload Pack |
-| `npm run video -- script.json --all-formats` | Render `16:9`, `9:16`, and `1:1` in one run |
-| `npm run video -- script.json --brand brands/nova-labs.json` | Switch client colors, logo, and fonts with one file |
-| `npm run video -- script.json --no-voice` | Silent test video, works offline |
-| `npm run from-link -- --file examples/sample-article.md --out script.json` | Turn a link (`--url`) or file into a V2 `script.json` |
-| `npm run batch -- examples/topics-batch.json` | Generate scripts + Upload Packs across topics, languages & formats |
-| `npm run guard -- script.json` | Quality Guard: text fit, safe zones, assets & optional `--media` loudness |
-| `npm run pack -- script.json` | Generate `out/upload-pack/<slug>/` standalone |
-| `npm run studio` | Open Remotion Studio & `Gallery-*` template preview |
+| `npm run setup` | Optional upfront install of npm + `.venv` voice dependencies |
+| `npm run quick -- --list` | Print all 20 scenes, 9 styles, presets, 9 SFX & 6 music tracks |
+| `npm run quick -- --topic "..." --style <style> --build` | Fast 1-command script generation + build |
+| `npm run showcase` | Build `examples/showcase-v3.json` (all V3 capabilities) |
+| `npm run video -- script.json [--all-formats]` | Full pipeline: Quality Guard -> Voice -> Render (`16:9`/`9:16`/`1:1`) -> `-16 LUFS` -> Check -> Upload Pack |
+| `npm run video -- script.json --brand brands/nova-labs.json` | Apply client colors, logo, and fonts |
+| `npm run video -- script.json --no-voice` | Offline silent render test |
+| `npm run from-link -- --file examples/sample-article.md --out script.json` | Convert a URL (`--url`) or file into `script.json` |
+| `npm run batch -- examples/topics-batch.json` | Multi-topic, multi-language (`en`, `hi`, `hinglish`), multi-format batch |
+| `npm run guard -- script.json [--media out/video.mp4]` | Validate copy length, safe zones, assets & audio peaks |
+| `npm run pack -- script.json` | Create thumbnail SVG, titles, chapters & hashtags |
+| `npm run studio` | Open visual gallery & timeline preview in browser |
 
-## General motion assets & scenes in v2.1
+## 4. Built-in v3.0 Assets & 20 Scene Types
 
-Pure plain white (`#FFFFFF`) canvas with zero gradients and fast-in / direct-stop motion (`whip-up`, `drop-slam`, `whip-left`, `whip-right`, `punch-scale`, `shutter-wipe`):
+Pure `#FFFFFF` canvas, zero gradient bloat, bold titles, fast-in / direct-stop motion (`whip-up`, `drop-slam`, `whip-left`, `whip-right`, `punch-scale`, `shutter-wipe`) and wipe transitions (`slash`, `shutters`, `iris`, `whip`):
 
-- **Browser Viewport (`browser`):** Renders any website (`liveUrl` IFrame, `screenshot`, or clean UI) inside real running viewport sizes (`desktop` `1440×900`, `laptop` `1280×720`, `fullhd` `1920×1080`, `mobile` `390×844`) and `compare-viewports` mode.
-- **Kinetic Typography & Highlights (`kinetic` + `{{phrase}}`):** `mask-reveal`, `snap-up`, `word-pop`, `typewriter`, `split-slide`, `flip-drop` + inline highlight styles (`marker`, `underline`, `pill`, `box`, `strike`, `bracket`).
-- **Assets Grid (`assets`):** Animated sticker/logo cards (`mo-celebrate`, `mo-idea`, `mo-rocket`, `play-badge`, `waveform`, `mrb-lockup`, `nova-brand`).
-- **Phone UI (`phone`):** `realistic` hardware phone & `playstore` Duolingo-style frameless cards (`reel`, `chat`, `app`).
-- **Core & Data:** `title`, `bullets`, `cta`, `stat`, `stats`, `chart`, `compare`, `steps`, `quote`, `code`.
-- **Music & SFX:** `lofi-groove`, `upbeat-pulse`, `warm-pad`, `calm-pad` + `whoosh`, `tap-pop`, `level-up`, `pop`, `chime`.
+- **Interactive & Spotlight:** `spotlight` (animated `CursorAction` + `ZoomSpotlight` + `BrowserWindow`), `browser` (`desktop` `1440×900`, `laptop` `1280×720`, `fullhd` `1920×1080`, `mobile` `390×844`, `compare-viewports`), `phone` (`realistic` + `playstore` Duolingo cards).
+- **AI & Motion Widgets:** `prompt` (`SearchBarAnim` + Before/After `SplitWipe`), `alerts` (`ToastStack` + `SpeechBubbles`), `offer` (`FlipCounter` + `StampSeal` + `RatingBadge`), `roadmap` (`RoadmapTrack` + `CalloutPointer` SVG arrows), `voice` (`VoiceWave` + cues).
+- **Kinetic & Visuals:** `kinetic` (`mask-reveal`, `snap-up`, `word-pop`, `typewriter`, `split-slide`, `flip-drop`), `assets` (Mo mascot poses & brand SVGs), `TextHighlighter` (`marker`, `underline`, `pill`, `box`, `strike`, `bracket` via `{{word}}`).
+- **Core & Data:** `title`, `bullets`, `cta`, `stat`, `stats`, `compare`, `chart`, `steps`, `quote`, `code`.
+- **Audio Library (`assets/music/` & `assets/sfx/`):** 6 music tracks (`ambient-tech`, `hype-bass`, `lofi-groove`, `upbeat-pulse`, `warm-pad`, `calm-pad`) + 9 SFX (`key-tap`, `shutter`, `thud`, `ping`, `whoosh`, `tap-pop`, `level-up`, `pop`, `chime`).

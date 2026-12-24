@@ -14,7 +14,7 @@ creators, freelancers and agencies use every week because it saves real time and
 
 | Folder | What it is | Who changes it |
 |---|---|---|
-| `mrb-motion/` | **The real product** (currently v2.1). Frozen unless approved. | Only when the owner says so, in plain words |
+| `mrb-motion/` | **The real product** (currently v3.0). Frozen unless approved. | Only when the owner says so, in plain words |
 | `preview/` | A safe test area. New templates and files are imported here and viewed in the browser. | The owner drops new files in. The agent may start and test it |
 
 Everything new is built and judged in `preview/` first. Nothing reaches `mrb-motion/` until the owner approves it.
@@ -60,12 +60,12 @@ Every feature we add must pass this check. If it fails, we do not build it.
 - [ ] **Honest:** it does what the page says. Anything untested is labeled "planned".
 - [ ] **Beyond a template:** it gives something a plain template download cannot.
 
-## 6. What we have today (`mrb-motion` v2.1)
+## 6. What we have today (`mrb-motion` v3.0)
 
-- One command: `/video`, `/reel`, or `npm run quick -- --topic "..." --style <product|reel|website|tutorial|promo> --build` (plus `--all-formats` for `16:9`, `9:16`, `1:1`).
-- 14 scene types on a plain `#FFFFFF` canvas: `title`, `bullets`, `cta`, `stat`, `stats`, `quote`, `steps`, `compare`, `chart`, `code`, `phone` (`realistic` + `playstore`), `browser` (real running `1440×900` / `1280×720` / `1920×1080` / `390×844` viewports), `kinetic`, and `assets`.
-- General motion primitives: `SnapBox` fast-in/direct-stop motion (`whip-up`, `drop-slam`, `whip-left`, `whip-right`, `punch-scale`, `shutter-wipe`), `TextHighlighter` (`marker`, `underline`, `pill`, `box`, `strike`, `bracket` + `{{inline}}`), `KineticText` (`mask-reveal`, `snap-up`, `word-pop`, `typewriter`, `split-slide`, `flip-drop`), and `BrowserWindow`.
-- Brand kits (`brand.json`, `brands/nova-labs.json`, `brands/acme-studio.json`), stickers & brand SVGs, synthesized SFX (`whoosh`, `tap-pop`, `level-up`, `pop`, `chime`) and music (`lofi-groove`, `upbeat-pulse`, `calm-pad`, `warm-pad`), Quality Guard (`guard`), Upload Pack (`pack`), Paste-a-link (`from-link`), Batch & Multi-language (`batch`), and Studio `Gallery-*` compositions.
+- One command: `/video`, `/reel`, `npm run quick -- --topic "..." --style <product|reel|website|tutorial|promo|ai|offer|launch|v3> --build`, or `npm run showcase` (plus `--all-formats` for `16:9`, `9:16`, `1:1`).
+- 20 scene types on a plain `#FFFFFF` canvas: `title`, `bullets`, `cta`, `stat`, `stats`, `quote`, `steps`, `compare`, `chart`, `code`, `phone` (`realistic` + `playstore`), `browser` (`1440×900` / `1280×720` / `1920×1080` / `390×844`), `kinetic`, `assets`, **`spotlight`** (`CursorAction` + `ZoomSpotlight`), **`prompt`** (`SearchBarAnim` + `SplitWipe`), **`alerts`** (`ToastStack` + `SpeechBubbles`), **`offer`** (`FlipCounter` + `StampSeal` + `RatingBadge`), **`roadmap`** (`RoadmapTrack` + `CalloutPointer`), and **`voice`** (`VoiceWave` + cues).
+- Global scene transitions (`scene.transition`: `slash`, `shutters`, `iris`, `whip`), fast-in/direct-stop motion (`whip-up`, `drop-slam`, `whip-left`, `whip-right`, `punch-scale`, `shutter-wipe`), `TextHighlighter` (`{{phrase}}`), `KineticText`, and `BrowserWindow`.
+- Brand kits (`brand.json`, `brands/nova-labs.json`, `brands/acme-studio.json`), stickers & brand SVGs, 9 SFX (`key-tap`, `shutter`, `thud`, `ping`, `whoosh`, `tap-pop`, `level-up`, `pop`, `chime`) & 6 music tracks (`ambient-tech`, `hype-bass`, `lofi-groove`, `upbeat-pulse`, `calm-pad`, `warm-pad`), Quality Guard (`guard`), Upload Pack (`pack`), Paste-a-link (`from-link`), Batch (`batch`), `Showcase-V3*` and `Gallery-*` Studio compositions.
 - Voice (`edge-tts`) with word-timed captions, loudness balancing, and output check.
 - Mo the mascot, finished brand, and website design (`website-design-final.html`).
 - Examples: `showcase-v2.json`, `phone-reel.json`, `topics-batch.json`, `sample-article.md`, `demo.json`, `hello.json`, `hindi.json`.
