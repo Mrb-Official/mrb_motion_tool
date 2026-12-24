@@ -14,7 +14,7 @@ creators, freelancers and agencies use every week because it saves real time and
 
 | Folder | What it is | Who changes it |
 |---|---|---|
-| `mrb-motion/` | **The real product** (currently v1.1). Frozen. | Only when the owner says so, in plain words |
+| `mrb-motion/` | **The real product** (currently v2.0). Frozen unless approved. | Only when the owner says so, in plain words |
 | `preview/` | A safe test area. New templates and files are imported here and viewed in the browser. | The owner drops new files in. The agent may start and test it |
 
 Everything new is built and judged in `preview/` first. Nothing reaches `mrb-motion/` until the owner approves it.
@@ -60,17 +60,16 @@ Every feature we add must pass this check. If it fails, we do not build it.
 - [ ] **Honest:** it does what the page says. Anything untested is labeled "planned".
 - [ ] **Beyond a template:** it gives something a plain template download cannot.
 
-## 6. What we have today (`mrb-motion` v1.1)
+## 6. What we have today (`mrb-motion` v2.0)
 
-- One command: `/video` or `/reel`. The AI writes `script.json`, and the scripts do the rest.
-- 3 scene types: title, bullets, call to action. One theme (warm white and terracotta).
-- Voice with word-timed captions, background music, loudness balancing, final quality check.
-- Everything installs itself on the first run. The video opens when it is done.
-- Mo the mascot, a finished brand and the website design (`website-design-final.html`).
-- Examples: `demo.json`, `hello.json`, `hindi.json`.
+- One command: `/video` or `/reel` (plus `--all-formats` for `16:9`, `9:16`, `1:1`).
+- 11 scene types on a plain `#FFFFFF` canvas: `title`, `bullets`, `cta`, `stat`, `stats`, `quote`, `steps`, `compare`, `chart`, `code`, and `phone` (both `realistic` hardware and `playstore` frameless styles).
+- Brand kits (`brand.json`, `brands/acme-studio.json`), synthesized SFX (`pop.wav`, `chime.wav`) and music (`calm-pad.mp3`, `warm-pad.mp3`), Quality Guard (`guard`), Upload Pack (`pack`), Paste-a-link (`from-link`), Batch & Multi-language (`batch`), and Studio `Gallery-*` compositions.
+- Voice (`edge-tts`) with word-timed captions, loudness balancing, and output check.
+- Mo the mascot, finished brand, and website design (`website-design-final.html`).
+- Examples: `showcase-v2.json`, `phone-reel.json`, `topics-batch.json`, `sample-article.md`, `demo.json`, `hello.json`, `hindi.json`.
 
-**Not yet:** more templates, a template preview gallery, a brand kit, batch videos, license key,
-real music library, Windows and Mac testing, and the voice test on a real machine.
+**Not yet:** license key and updates, real licensed music library, Windows and Mac testing, and end-to-end voice/MP4 render verification in `mrb-motion/`.
 
 ## 7. Next: a small template set (needs owner approval)
 
@@ -108,12 +107,8 @@ These are the features that make the product more than a template pack. All are 
 **Now**
 - [x] v1.1 starter: one command, 3 scenes, auto setup
 - [x] Brand: Mo mascot, website design
-- [ ] Owner tests v1.1 and reports what broke
-
-**Next** (after the owner approves each item)
-- [ ] Set up `preview/` and view all templates in the browser
-- [ ] Small template set (section 7)
-- [ ] First "beyond templates" feature, chosen by the owner (section 8)
+- [x] v2.0 merge into `mrb-motion/`: plain `#FFFFFF` template set (`stat`, `stats`, `quote`, `steps`, `compare`, `chart`, `code`, `phone` realistic & playstore), `Gallery-*`, `brand.json`, `16:9` + `9:16` + `1:1`, multi-language, `batch`, `from-link`, `upload-pack`, `quality-guard`
+- [ ] Owner runs full voice + MP4 render test on `mrb-motion/` v2.0 and reports any issues
 
 **Later**
 - [ ] License key and updates

@@ -1,73 +1,67 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import type { CtaScene as C } from "../types";
 import { Background } from "../components/Background";
 import { Mo } from "../components/Mo";
-import { sizes, theme } from "../theme";
 import { titleSize } from "../components/fit";
+import { hexToRgba, resolveTheme, sizes } from "../theme";
+import type { Aspect, BrandConfig, CtaScene as CtaData } from "../types";
 
-export const CtaScene: React.FC<{ scene: C; aspect: "16:9" | "9:16" }> = ({ scene, aspect }) => {
+export const CtaScene: React.FC<{ scene: CtaData; aspect: Aspect; brand?: BrandConfig }> = ({
+  scene,
+  aspect,
+  brand,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { pad, vertical } = sizes(aspect);
+  const { pad, vertical, square } = sizes(aspect);
+  const t = resolveTheme(brand);
 
   const enter = (d: number) =>
-    spring({ frame: frame - d, fps, config: { damping: 200 }, durationInFrames: 24 });
-  const pop = spring({ frame: frame - 18, fps, config: { damping: 12, stiffness: 120 } });
+    spring({ frame: frame - d, fps, config: { damping: 18, stiffness: 120 } });
+  const pop = spring({ frame: frame - 14, fps, config: { damping: 12, stiffness: 130 } });
   const fade = interpolate(frame, [scene.durationInFrames - 8, scene.durationInFrames], [1, 0], {
     extrapolateLeft: "clamp",
   });
+  const ringScale = 1 + Math.sin(frame / 12) * 0.06;
 
   return (
-    <Background>
+    <Background brand={brand}>
       <AbsoluteFill
         style={{
           justifyContent: "center",
           alignItems: "flex-start",
           padding: `0 ${pad}px`,
           opacity: fade,
-          paddingBottom: vertical ? 420 : 170,
+          paddingBottom: vertical ? 220 : square ? 90 : 100,
         }}
       >
         <div
           style={{
-            fontFamily: theme.fonts.display,
+            fontFamily: t.fonts.display,
             fontWeight: 800,
-            fontSize: titleSize(scene.title, vertical) * 0.9,
-            lineHeight: 1.08,
-            letterSpacing: "-0.03em",
+            fontSize: titleSize(scene.title, vertical) * (vertical ? 1.05 : square ? 0.86 : 1.02),
+            lineHeight: 1.04,
+            letterSpacing: "-0.035em",
+            color: t.text,
             opacity: enter(0),
             transform: `translateY(${interpolate(enter(0), [0, 1], [40, 0])}px)`,
-            maxWidth: vertical ? 900 : 1300,
+            maxWidth: vertical ? 920 : 1240,
           }}
         >
           {scene.title}
         </div>
-        {scene.subtitle ? (
-          <div
-            style={{
-              marginTop: 30,
-              fontSize: vertical ? 42 : 40,
-              lineHeight: 1.35,
-              color: theme.muted,
-              maxWidth: vertical ? 900 : 1200,
-              opacity: enter(10),
-            }}
-          >
-            {scene.subtitle}
-          </div>
-        ) : null}
         {scene.button ? (
           <div
             style={{
               marginTop: 52,
-              background: theme.clayDark,
+              background: t.clay,
               color: "#fff",
-              fontFamily: theme.fonts.display,
-              fontWeight: 700,
-              fontSize: vertical ? 46 : 42,
-              padding: "24px 46px",
-              borderRadius: 18,
+              fontFamily: t.fonts.display,
+              fontWeight: 800,
+              fontSize: vertical ? 48 : square ? 40 : 46,
+              padding: "26px 52px",
+              borderRadius: 22,
+              borderBottom: `8px solid ${t.clayDark}`,
               transform: `scale(${pop})`,
               transformOrigin: "left center",
             }}
@@ -81,11 +75,20 @@ export const CtaScene: React.FC<{ scene: C; aspect: "16:9" | "9:16" }> = ({ scen
         style={{
           position: "absolute",
           right: pad,
-          bottom: vertical ? 460 : 190,
-          opacity: fade * enter(14),
+          bottom: vertical ? 140 : square ? 80 : 120,
+          opacity: fade * enter(10),
         }}
       >
-        <Mo size={vertical ? 260 : 300} />
+        <div
+          style={{
+            position: "absolute",
+            inset: -24,
+            borderRadius: "50%",
+            border: `4px solid ${hexToRgba(t.clay, 0.22)}`,
+            transform: `scale(${ringScale})`,
+          }}
+        />
+        <Mo size={vertical ? 280 : square ? 220 : 320} />
       </div>
     </Background>
   );

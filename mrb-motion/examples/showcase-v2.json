@@ -1,0 +1,116 @@
+{
+  "aspect": "16:9",
+  "language": "en",
+  "voice": "en-IN-NeerjaNeural",
+  "captions": false,
+  "music": "assets/music/warm-pad.mp3",
+  "scenes": [
+    {
+      "type": "title",
+      "title": "One line. Every format.",
+      "narration": "Type one line and get a finished video."
+    },
+    {
+      "type": "stat",
+      "title": "Built for speed",
+      "value": "10,000+",
+      "label": "videos automated",
+      "delta": "3.4x",
+      "sfx": "assets/sfx/pop.wav",
+      "narration": "Ten thousand videos automated three point four times faster."
+    },
+    {
+      "type": "steps",
+      "title": "Three simple steps",
+      "steps": [
+        { "title": "Type one line" },
+        { "title": "Auto voice" },
+        { "title": "Export everywhere" }
+      ],
+      "narration": "Type one line, add voice, and export everywhere."
+    },
+    {
+      "type": "compare",
+      "title": "Manual vs MRB Motion",
+      "left": {
+        "label": "Manual",
+        "points": ["4 hrs per edit", "Manual resizing", "Slow captions"]
+      },
+      "right": {
+        "label": "MRB Motion",
+        "highlight": true,
+        "points": ["1 command", "All 3 formats", "Instant captions"]
+      },
+      "narration": "Switch from four hours of manual editing to one command."
+    },
+    {
+      "type": "chart",
+      "title": "Minutes per video",
+      "unit": "m",
+      "bars": [
+        { "label": "Timeline", "value": 180 },
+        { "label": "Templates", "value": 75 },
+        { "label": "MRB", "value": 4, "highlight": true }
+      ],
+      "narration": "Drop production time down to four minutes."
+    },
+    {
+      "type": "code",
+      "title": "One command",
+      "mode": "terminal",
+      "highlightLine": 1,
+      "lines": [
+        { "text": "> /video launch --all", "kind": "prompt" },
+        { "text": "16:9 + 9:16 + 1:1", "kind": "ok" },
+        { "text": "Upload pack ready", "kind": "ok" }
+      ],
+      "narration": "One command builds all three formats and the upload pack."
+    },
+    {
+      "type": "phone",
+      "title": "Realistic Phone UI",
+      "highlights": ["Reels & Shorts", "Hindi & Hinglish", "Ready to post"],
+      "phone": {
+        "frameStyle": "realistic",
+        "variant": "reel",
+        "handle": "@mrb.motion",
+        "screenTitle": "Stop editing by hand",
+        "captionLine": "One line video",
+        "ctaLabel": "Export MP4"
+      },
+      "narration": "Preview mobile reels inside the realistic phone frame."
+    },
+    {
+      "type": "phone",
+      "title": "Play Store Style",
+      "highlights": ["No phone body", "Big motion tiles", "Mo mascot"],
+      "phone": {
+        "frameStyle": "playstore",
+        "variant": "reel",
+        "screenTitle": "3 formats in 1 click",
+        "captionLine": "One line three formats",
+        "floatingTag": "NO PHONE BODY",
+        "mascotTip": "So clean!",
+        "metricValue": "100%",
+        "metricLabel": "READY",
+        "progressPct": 86,
+        "ctaLabel": "Generate Video"
+      },
+      "narration": "Or switch to frameless Play Store style cards."
+    },
+    {
+      "type": "quote",
+      "title": "Quote",
+      "quote": "Motion makes the message obvious.",
+      "by": "Mo",
+      "narration": "Motion makes the message obvious."
+    },
+    {
+      "type": "cta",
+      "title": "Ready to ship?",
+      "button": "Make a video",
+      "sfx": "assets/sfx/chime.wav",
+      "narration": "Ready to ship? Make a video today."
+    }
+  ]
+}

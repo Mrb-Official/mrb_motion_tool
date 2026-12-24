@@ -1,29 +1,94 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "MRB Motion script",
+  "title": "MRB Motion v2 script",
   "type": "object",
   "required": ["scenes"],
   "properties": {
-    "aspect": { "enum": ["16:9", "9:16"], "default": "16:9", "description": "16:9 for YouTube, 9:16 for Reels/Shorts" },
+    "aspect": { "enum": ["16:9", "9:16", "1:1"], "default": "16:9", "description": "16:9 for YouTube, 9:16 for Reels/Shorts/WhatsApp, 1:1 for LinkedIn/Feed" },
+    "language": { "enum": ["en", "hi", "hinglish"], "default": "en", "description": "Auto-picks voice preset when voice is omitted" },
     "voice": { "type": "string", "default": "en-IN-NeerjaNeural", "description": "An edge-tts voice name" },
     "rate": { "type": "string", "default": "+0%", "description": "Speaking speed, e.g. -10% or +10%" },
-    "captions": { "type": "boolean", "default": true },
+    "captions": { "type": "boolean", "default": false },
     "music": { "description": "false for no music, or a file name from assets/music" },
+    "brand": { "type": "string", "description": "Path to brand JSON (default: brand.json, e.g. brands/acme-studio.json)" },
+    "showOverlay": { "type": "boolean", "default": true, "description": "Top-left brand watermark" },
+    "showSafeZones": { "type": "boolean", "default": false, "description": "Debug safe-zone guide overlay" },
     "scenes": {
       "type": "array",
       "minItems": 1,
       "maxItems": 20,
       "items": {
         "type": "object",
-        "required": ["type", "title", "narration"],
+        "required": ["type", "title"],
         "properties": {
-          "type": { "enum": ["title", "bullets", "cta"] },
-          "title": { "type": "string", "description": "On-screen headline, short" },
-          "narration": { "type": "string", "description": "What the voice says for this scene, 1-3 sentences" },
-          "kicker": { "type": "string", "description": "title scene only: small label above the title" },
-          "subtitle": { "type": "string", "description": "title and cta scenes: one supporting line" },
-          "bullets": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string" }, "description": "bullets scene only" },
-          "button": { "type": "string", "description": "cta scene only: text on the button" }
+          "type": {
+            "enum": ["title", "bullets", "cta", "stat", "stats", "quote", "steps", "compare", "chart", "code", "phone"]
+          },
+          "title": { "type": "string", "description": "Big on-screen headline (keep short: 2-6 words)" },
+          "narration": { "type": "string", "description": "What the voice says for this scene (1-3 natural sentences)" },
+          "durationInFrames": { "type": "integer", "minimum": 30 },
+          "sfx": { "type": "string", "description": "Optional SFX: 'pop', 'chime', or path under assets/sfx" },
+          "commandBar": { "type": "string" },
+          "lowerThird": {
+            "type": "object",
+            "required": ["title"],
+            "properties": { "title": { "type": "string" }, "subtitle": { "type": "string" } }
+          },
+          "bullets": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string" } },
+          "button": { "type": "string" },
+          "value": { "type": "string", "description": "stat scene: hero number e.g. '10,000+'" },
+          "label": { "type": "string", "description": "stat scene: short supporting label" },
+          "delta": { "type": "string", "description": "stat scene: ring center badge e.g. '3.4x'" },
+          "items": {
+            "type": "array",
+            "description": "stats scene: 1-4 metric cards",
+            "items": {
+              "type": "object",
+              "required": ["value", "label"],
+              "properties": { "value": { "type": "string" }, "label": { "type": "string" } }
+            }
+          },
+          "quote": { "type": "string" },
+          "by": { "type": "string" },
+          "steps": {
+            "type": "array",
+            "description": "steps scene: 2-5 numbered steps",
+            "items": {
+              "type": "object",
+              "required": ["title"],
+              "properties": { "title": { "type": "string" }, "detail": { "type": "string" } }
+            }
+          },
+          "left": { "type": "object" },
+          "right": { "type": "object" },
+          "unit": { "type": "string" },
+          "layout": { "enum": ["vertical", "horizontal"] },
+          "bars": { "type": "array" },
+          "filename": { "type": "string" },
+          "mode": { "enum": ["terminal", "code"] },
+          "lines": { "type": "array" },
+          "highlightLine": { "type": "integer" },
+          "highlights": { "type": "array", "items": { "type": "string" } },
+          "phone": {
+            "type": "object",
+            "required": ["screenTitle"],
+            "properties": {
+              "frameStyle": { "enum": ["realistic", "playstore"], "default": "realistic" },
+              "variant": { "enum": ["reel", "chat", "app"], "default": "reel" },
+              "handle": { "type": "string" },
+              "headerTitle": { "type": "string" },
+              "screenTitle": { "type": "string" },
+              "captionLine": { "type": "string" },
+              "metricValue": { "type": "string" },
+              "metricLabel": { "type": "string" },
+              "ctaLabel": { "type": "string" },
+              "floatingTag": { "type": "string" },
+              "mascotTip": { "type": "string" },
+              "progressPct": { "type": "integer" },
+              "messages": { "type": "array" },
+              "checklist": { "type": "array", "items": { "type": "string" } }
+            }
+          }
         }
       }
     }

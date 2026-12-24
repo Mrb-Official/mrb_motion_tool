@@ -1,0 +1,24 @@
+{
+  "name": "Acme Studio",
+  "shortName": "ACME / LABS",
+  "tagline": "Ship faster with clean craft.",
+  "badge": "CLIENT",
+  "logo": "assets/brand/acme-logo.svg",
+  "watermark": true,
+  "colors": {
+    "bg": "#FFFFFF",
+    "panel": "#FFFFFF",
+    "line": "#D7E3DF",
+    "text": "#162422",
+    "muted": "#526662",
+    "clay": "#109878",
+    "clayDark": "#0B7A60",
+    "amber": "#F59E0B",
+    "violet": "#3B82F6",
+    "charcoal": "#162422"
+  },
+  "fonts": {
+    "display": "'JetBrains Mono','SF Mono',Menlo,Consolas,'Noto Sans Devanagari','Noto Sans',monospace",
+    "body": "'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Noto Sans Devanagari','Noto Sans',sans-serif"
+  }
+}

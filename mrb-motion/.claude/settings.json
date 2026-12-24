@@ -2,8 +2,14 @@
   "permissions": {
     "allow": [
       "Bash(npm run video:*)",
-      "Bash(npm install)",
-      "Bash(npm run setup)"
+      "Bash(npm run setup)",
+      "Bash(npm run check:*)",
+      "Bash(npm run guard:*)",
+      "Bash(npm run pack:*)",
+      "Bash(npm run from-link:*)",
+      "Bash(npm run batch:*)",
+      "Bash(npm run typecheck)",
+      "Bash(npm install)"
     ]
   }
 }

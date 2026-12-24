@@ -1,13 +1,18 @@
 {
   "name": "mrb-motion",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "MRB Motion v1 - one line, one video. A Remotion system your AI coding tool runs.",
+  "description": "MRB Motion v2 - one line, every format. A Remotion system your AI coding tool runs.",
   "scripts": {
     "setup": "node setup.js",
     "video": "node scripts/build.js",
     "studio": "remotion studio src/index.ts",
-    "check": "node scripts/check.js"
+    "check": "node scripts/check.js",
+    "typecheck": "tsc --noEmit",
+    "guard": "node scripts/quality-guard.js",
+    "pack": "node scripts/upload-pack.js",
+    "from-link": "node scripts/from-link.js",
+    "batch": "node scripts/batch.js"
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",

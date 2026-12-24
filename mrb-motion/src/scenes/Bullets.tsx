@@ -1,86 +1,72 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import type { BulletsScene as B } from "../types";
 import { Background } from "../components/Background";
-import { sizes, theme } from "../theme";
+import { SceneHeader } from "../components/VideoElements";
+import { resolveTheme, sizes } from "../theme";
+import type { Aspect, BrandConfig, BulletsScene as BulletsData } from "../types";
 
-export const BulletsScene: React.FC<{ scene: B; aspect: "16:9" | "9:16" }> = ({ scene, aspect }) => {
+export const BulletsScene: React.FC<{ scene: BulletsData; aspect: Aspect; brand?: BrandConfig }> = ({
+  scene,
+  aspect,
+  brand,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { pad, vertical } = sizes(aspect);
+  const { pad, vertical, square } = sizes(aspect);
+  const t = resolveTheme(brand);
 
   const n = scene.bullets.length;
-  // spread the bullets across the first ~75% of the scene
-  const span = Math.max(fps, Math.floor(scene.durationInFrames * 0.75));
+  const span = Math.max(fps, Math.floor(scene.durationInFrames * 0.72));
   const step = span / Math.max(1, n);
-
-  const head = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 22 });
   const out = interpolate(frame, [scene.durationInFrames - 8, scene.durationInFrames], [1, 0], {
     extrapolateLeft: "clamp",
   });
 
-  const itemSize = vertical ? 50 : n > 4 ? 42 : 48;
+  const itemSize = vertical ? 54 : square ? 40 : n > 4 ? 44 : 50;
 
   return (
-    <Background>
+    <Background brand={brand}>
       <AbsoluteFill
         style={{
           justifyContent: "center",
           padding: `0 ${pad}px`,
           opacity: out,
-          paddingBottom: vertical ? 340 : 150,
+          paddingBottom: vertical ? 90 : square ? 60 : 70,
         }}
       >
-        <div
-          style={{
-            fontFamily: theme.fonts.display,
-            fontWeight: 800,
-            fontSize: vertical ? 66 : 70,
-            lineHeight: 1.08,
-            letterSpacing: "-0.03em",
-            opacity: head,
-            transform: `translateY(${interpolate(head, [0, 1], [30, 0])}px)`,
-            marginBottom: vertical ? 56 : 52,
-          }}
-        >
-          {scene.title}
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: vertical ? 30 : 26 }}>
+        <SceneHeader title={scene.title} aspect={aspect} brand={brand} />
+        <div style={{ display: "flex", flexDirection: "column", gap: vertical ? 28 : 24 }}>
           {scene.bullets.map((b, i) => {
             const p = spring({
-              frame: frame - (14 + i * step),
+              frame: frame - (10 + i * step),
               fps,
-              config: { damping: 200 },
-              durationInFrames: 20,
+              config: { damping: 18, stiffness: 120 },
             });
             return (
               <div
                 key={i}
                 style={{
                   display: "flex",
-                  alignItems: "flex-start",
+                  alignItems: "center",
                   gap: 26,
                   opacity: p,
-                  transform: `translateX(${interpolate(p, [0, 1], [-40, 0])}px)`,
-                  background: theme.panel,
-                  border: `2px solid ${theme.line}`,
-                  borderRadius: 20,
-                  padding: vertical ? "26px 30px" : "22px 32px",
-                  boxShadow: "0 16px 36px -24px rgba(31,30,29,.35)",
+                  transform: `translateX(${interpolate(p, [0, 1], [-46, 0])}px)`,
+                  background: "#F7F6F1",
+                  borderRadius: 24,
+                  padding: vertical ? "30px 34px" : "24px 34px",
                 }}
               >
                 <div
                   style={{
                     flex: "0 0 auto",
-                    width: 22,
-                    height: 22,
-                    marginTop: itemSize * 0.42,
-                    background: theme.clay,
-                    transform: "rotate(45deg) scale(.85)",
-                    borderRadius: 3,
+                    width: 24,
+                    height: 24,
+                    background: i % 2 === 0 ? t.clay : t.clayDark,
+                    transform: `rotate(${45 + interpolate(p, [0, 1], [-45, 0])}deg)`,
+                    borderRadius: 5,
                   }}
                 />
-                <div style={{ fontSize: itemSize, lineHeight: 1.3, fontWeight: 500 }}>{b}</div>
+                <div style={{ fontSize: itemSize, lineHeight: 1.25, fontWeight: 700, color: t.text }}>{b}</div>
               </div>
             );
           })}

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Verifies out/video.mp4: it exists, has video + audio, right size and length.
+// Verifies out/video.mp4: exists, has video + audio, right size (16:9, 9:16, 1:1) and length.
 const fs = require("fs");
 const path = require("path");
 const { ROOT, probe } = require("./lib");
@@ -33,7 +33,12 @@ line(!!a, a ? "audio track present" : "no audio track");
 if (fs.existsSync(propsFile)) {
   const p = JSON.parse(fs.readFileSync(propsFile, "utf8"));
   const expected = p.scenes.reduce((s, x) => s + x.durationInFrames, 0) / p.fps;
-  const [w, h] = p.aspect === "16:9" ? [1920, 1080] : [1080, 1920];
+  const dims = {
+    "16:9": [1920, 1080],
+    "9:16": [1080, 1920],
+    "1:1": [1080, 1080],
+  };
+  const [w, h] = dims[p.aspect] || [1920, 1080];
   if (v) line(v.width === w && v.height === h, `size matches ${p.aspect}`);
   line(Math.abs(dur - expected) < 0.5, `length ${dur.toFixed(1)}s (expected ${expected.toFixed(1)}s)`);
 } else {

@@ -19,18 +19,32 @@ const bar = (pct, width = 20) => {
 const banner = () => {
   const lines = [
     "  ╭──────────────────────────────────────╮",
-    "  │   ▞▚▞▚▞▚▞▚   MRB MOTION              │",
-    "  │   ▌ ▐  ▌ ▐   one line, one video     │",
+    "  │   ▞▚▞▚▞▚▞▚   MRB MOTION v2           │",
+    "  │   ▌ ▐  ▌ ▐   one line, every format  │",
     "  │   ▚▞▚▞▚▞▚▞                           │",
     "  ╰──────────────────────────────────────╯",
   ];
   console.log("\n" + lines.map((l) => clay(l)).join("\n") + "\n");
 };
 
+const ICONS = {
+  title: "🎞 ",
+  bullets: "📋",
+  cta: "🚀",
+  stat: "🔢",
+  stats: "📊",
+  quote: "💬",
+  steps: "🪜",
+  compare: "⚖️ ",
+  chart: "📈",
+  code: "💻",
+  phone: "📱",
+};
+
 const storyboard = (scenes) => {
   console.log(bold("  STORYBOARD"));
   scenes.forEach((s, i) => {
-    const icon = s.type === "title" ? "🎞 " : s.type === "bullets" ? "📋" : "🚀";
+    const icon = ICONS[s.type] || "🎞 ";
     const title = s.title.length > 46 ? s.title.slice(0, 45) + "…" : s.title;
     console.log(`  ${icon} ${String(i + 1).padStart(2)}. ${s.type.padEnd(7)} ${title}`);
   });

@@ -1,7 +1,6 @@
 ---
-description: MRB Motion video system
+description: MRB Motion v2 video system
 alwaysApply: true
 ---
 
-When the user asks for a video (for example "/video <topic>"), read `AGENTS.md` in the project root and
-follow it exactly. Do everything yourself and never ask questions.
+When the user asks for a video, reel, square post, link-to-video, or batch (e.g. "/video <topic>" or "/reel <topic>"), read `AGENTS.md` in the project root and follow it exactly. Use the V2 scenes (`stat`, `stats`, `steps`, `compare`, `chart`, `code`, `phone`, `quote`, `title`, `bullets`, `cta`), `brand.json`, and `npm run video -- script.json` without asking the user questions.
