@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" shape-rendering="crispEdges">
+  <rect x="36" y="4" width="8" height="10" fill="#FFB020"/>
+  <rect x="34" y="7" width="12" height="7" fill="#FFB020"/>
+  <rect x="37" y="15" width="6" height="3" fill="#2B2926"/>
+  <rect x="26" y="7" width="5" height="3" fill="#D97757"/>
+  <rect x="49" y="7" width="5" height="3" fill="#D97757"/>
+  <g fill="#2B2926">
+    <rect x="25" y="56" width="5" height="9"/>
+    <rect x="33" y="56" width="5" height="9"/>
+    <rect x="42" y="56" width="5" height="9"/>
+    <rect x="50" y="56" width="5" height="9"/>
+  </g>
+  <g fill="#C15F3C">
+    <rect x="14" y="41" width="6" height="8"/>
+    <rect x="60" y="41" width="6" height="8"/>
+  </g>
+  <rect x="20" y="32" width="40" height="24" fill="#D97757"/>
+  <g fill="#2B2926">
+    <rect x="29" y="40" width="4" height="8"/>
+    <rect x="47" y="40" width="4" height="8"/>
+  </g>
+  <rect x="20" y="22" width="40" height="10" fill="#2B2926"/>
+  <path d="M20 31h5l5-9h-5zM30 31h5l5-9h-5zM40 31h5l5-9h-5zM50 31h5l5-9h-5z" fill="#FFFFFF"/>
+  <rect x="20" y="30" width="40" height="3" fill="#2B2926"/>
+</svg>

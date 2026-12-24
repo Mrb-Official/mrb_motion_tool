@@ -8,6 +8,7 @@ export {
   CaptionsV2,
 } from "./components/VideoElements";
 export { PhoneMockup } from "./components/PhoneMockup";
+export { AssetsScene } from "./scenes/Assets";
 export { StatScene, StatsScene } from "./scenes/Stat";
 export { QuoteScene } from "./scenes/Quote";
 export { StepsScene } from "./scenes/Steps";

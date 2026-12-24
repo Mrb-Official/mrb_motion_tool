@@ -1,9 +1,9 @@
 {
   "name": "MRB Motion",
   "shortName": "MRB / MOTION",
-  "tagline": "One line. One video.",
+  "tagline": "One line. Every format.",
   "badge": "V2",
-  "logo": "assets/brand/mo-badge.svg",
+  "logo": "assets/brand/mrb-lockup.svg",
   "watermark": true,
   "colors": {
     "bg": "#FFFFFF",

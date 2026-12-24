@@ -1,7 +1,8 @@
 import React from "react";
-import { AbsoluteFill, Sequence } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
 import { BackgroundMusic, SceneAudio } from "./components/AudioLayer";
 import { CaptionsV2, CommandPill, LowerThird, SafeZoneGuide, V2Overlay } from "./components/VideoElements";
+import { AssetsScene } from "./scenes/Assets";
 import { ChartScene } from "./scenes/Chart";
 import { CodeScene } from "./scenes/Code";
 import { CompareScene } from "./scenes/Compare";
@@ -17,6 +18,7 @@ export const PreviewVideo: React.FC<PreviewProps> = ({
   aspect,
   captions,
   music,
+  musicSegments,
   brand,
   showOverlay = true,
   showSafeZones = false,
@@ -27,7 +29,15 @@ export const PreviewVideo: React.FC<PreviewProps> = ({
 
   return (
     <AbsoluteFill style={{ backgroundColor: t.bg }}>
-      <BackgroundMusic music={music} />
+      {musicSegments?.length ? (
+        musicSegments.map((seg, idx) => (
+          <Sequence key={`m-${idx}`} from={seg.from} durationInFrames={seg.durationInFrames}>
+            <Audio src={staticFile(seg.src)} volume={0.16} loop />
+          </Sequence>
+        ))
+      ) : (
+        <BackgroundMusic music={music} />
+      )}
       {scenes.map((scene, i) => {
         const start = from;
         from += scene.durationInFrames;
@@ -44,6 +54,7 @@ export const PreviewVideo: React.FC<PreviewProps> = ({
             {scene.type === "chart" && <ChartScene scene={scene} aspect={aspect} brand={brand} />}
             {scene.type === "code" && <CodeScene scene={scene} aspect={aspect} brand={brand} />}
             {scene.type === "phone" && <PhoneScene scene={scene} aspect={aspect} brand={brand} />}
+            {scene.type === "assets" && <AssetsScene scene={scene} aspect={aspect} brand={brand} />}
 
             <SceneAudio audio={scene.audio} sfx={scene.sfx} />
             {scene.lowerThird ? <LowerThird data={scene.lowerThird} aspect={aspect} brand={brand} /> : null}

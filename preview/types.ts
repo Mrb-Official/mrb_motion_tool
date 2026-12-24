@@ -56,7 +56,7 @@ export type StatScene = Base & {
   caption?: string;
 };
 
-/** Multi-card stat grid scene (existing v2 preview scene). */
+/** Multi-card stat grid scene. */
 export type StatsScene = Base & {
   type: "stats";
   title: string;
@@ -162,6 +162,18 @@ export type PhoneScene = Base & {
   phone: PhoneUiConfig;
 };
 
+export type AssetCard = {
+  label: string;
+  image: string;
+  accent?: string;
+};
+
+export type AssetsScene = Base & {
+  type: "assets";
+  title: string;
+  items: AssetCard[];
+};
+
 export type PreviewScene =
   | PreviewBaseScene
   | StatScene
@@ -171,12 +183,20 @@ export type PreviewScene =
   | CompareScene
   | ChartScene
   | CodeScene
-  | PhoneScene;
+  | PhoneScene
+  | AssetsScene;
+
+export type MusicSegment = {
+  from: number;
+  durationInFrames: number;
+  src: string;
+};
 
 export type PreviewProps = Omit<VideoProps, "aspect" | "scenes"> & {
   aspect: Aspect;
   brand?: BrandConfig;
   showOverlay?: boolean;
   showSafeZones?: boolean;
+  musicSegments?: MusicSegment[];
   scenes: PreviewScene[];
 };

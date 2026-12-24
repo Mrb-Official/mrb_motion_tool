@@ -1,10 +1,10 @@
 import React from "react";
 import { Composition } from "remotion";
 import defaultBrand from "./brand.json";
-import acmeBrand from "./brands/acme-studio.json";
+import novaBrand from "./brands/nova-labs.json";
 import { PreviewVideo } from "./PreviewVideo";
 import { sizes } from "./theme";
-import type { BrandConfig, PreviewProps, PreviewScene } from "./types";
+import type { BrandConfig, MusicSegment, PreviewProps, PreviewScene } from "./types";
 
 const timedWords = (text: string, durationSec: number) => {
   const tokens = text.trim().split(/\s+/).filter(Boolean);
@@ -23,81 +23,69 @@ const base = (durationInFrames: number, speech = "") => ({
   durationInFrames,
 });
 
-/** Pure motion-graphics showcase: ONLY big punchy titles + minimal meaningful copy (zero small clutter). */
-const fullShowcaseScenes: PreviewScene[] = [
+/** Unified Preview Video: showcases EVERY newly created visual & audio asset in one video. */
+const allAssetsShowcaseScenes: PreviewScene[] = [
   {
     ...base(90),
     type: "title",
-    title: "One line. Every format.",
+    title: "New Assets Showcase",
+    sfx: "assets/sfx/whoosh.wav",
+  },
+  {
+    ...base(105),
+    type: "assets",
+    title: "Fresh Mo Stickers",
+    sfx: "assets/sfx/tap-pop.wav",
+    items: [
+      { label: "mo-celebrate", image: "assets/stickers/mo-celebrate.svg" },
+      { label: "mo-idea", image: "assets/stickers/mo-idea.svg" },
+      { label: "mo-rocket", image: "assets/stickers/mo-rocket.svg" },
+    ],
+  },
+  {
+    ...base(105),
+    type: "assets",
+    title: "Brand & UI Marks",
+    sfx: "assets/sfx/tap-pop.wav",
+    items: [
+      { label: "mrb-lockup", image: "assets/brand/mrb-lockup.svg" },
+      { label: "nova-brand", image: "assets/brand/nova-brand.svg" },
+      { label: "play-badge", image: "assets/stickers/play-badge.svg" },
+      { label: "waveform", image: "assets/stickers/waveform.svg" },
+    ],
   },
   {
     ...base(90),
     type: "stat",
-    title: "Built for speed",
-    value: "10,000+",
-    label: "videos automated",
-    delta: "3.4x",
-    sfx: "assets/sfx/pop.wav",
+    title: "New Asset Drop",
+    value: "12",
+    label: "fresh visual & audio assets",
+    delta: "V2",
+    sfx: "assets/sfx/tap-pop.wav",
   },
   {
     ...base(90),
     type: "steps",
-    title: "Three simple steps",
+    title: "Asset Workflow",
+    sfx: "assets/sfx/whoosh.wav",
     steps: [
-      { title: "Type one line" },
-      { title: "Auto voice" },
-      { title: "Export everywhere" },
-    ],
-  },
-  {
-    ...base(90),
-    type: "compare",
-    title: "Manual vs MRB Motion",
-    left: {
-      label: "Manual",
-      points: ["4 hrs per edit", "Manual resizing", "Slow captions"],
-    },
-    right: {
-      label: "MRB Motion",
-      highlight: true,
-      points: ["1 command", "All 3 formats", "Instant captions"],
-    },
-  },
-  {
-    ...base(90),
-    type: "chart",
-    title: "Minutes per video",
-    unit: "m",
-    bars: [
-      { label: "Timeline", value: 180 },
-      { label: "Templates", value: 75 },
-      { label: "AI Edit", value: 42 },
-      { label: "MRB", value: 4, highlight: true },
-    ],
-  },
-  {
-    ...base(90),
-    type: "code",
-    title: "One command",
-    mode: "terminal",
-    highlightLine: 1,
-    lines: [
-      { text: "> /video launch --all", kind: "prompt" },
-      { text: "16:9 + 9:16 + 1:1", kind: "ok" },
-      { text: "Upload pack ready", kind: "ok" },
+      { title: "Add SVG or audio" },
+      { title: "Pick brand kit" },
+      { title: "Render all sizes" },
     ],
   },
   {
     ...base(105),
     type: "phone",
     title: "Realistic Phone UI",
-    highlights: ["Reels & Shorts", "Hindi & Hinglish", "Ready to post"],
+    sfx: "assets/sfx/tap-pop.wav",
+    highlights: ["Reels & Shorts", "Crisp typography", "Ready to post"],
     phone: {
       frameStyle: "realistic",
       variant: "reel",
       handle: "@mrb.motion",
-      screenTitle: "Stop editing by hand",
-      captionLine: "One line video",
+      screenTitle: "New assets look sharp",
+      captionLine: "Twelve fresh assets live",
       ctaLabel: "Export MP4",
     },
   },
@@ -105,150 +93,195 @@ const fullShowcaseScenes: PreviewScene[] = [
     ...base(105),
     type: "phone",
     title: "Play Store Style",
-    highlights: ["No phone body", "Big motion tiles", "Mo mascot"],
+    sfx: "assets/sfx/tap-pop.wav",
+    highlights: ["No phone body", "Tactile 3D tiles", "Mo mascot"],
     phone: {
       frameStyle: "playstore",
       variant: "reel",
-      screenTitle: "3 formats in 1 click",
-      captionLine: "One line three formats",
-      floatingTag: "NO PHONE BODY",
-      mascotTip: "So clean!",
-      metricValue: "100%",
-      metricLabel: "READY",
-      progressPct: 86,
-      ctaLabel: "Generate Video",
+      screenTitle: "All formats in 1 click",
+      captionLine: "Plain white clean motion",
+      floatingTag: "NEW PACK",
+      mascotTip: "Brand new!",
+      metricValue: "12",
+      metricLabel: "ASSETS",
+      progressPct: 92,
+      ctaLabel: "Preview Now",
     },
   },
   {
-    ...base(90),
-    type: "quote",
-    title: "Quote",
-    quote: "Motion makes the message obvious.",
-    by: "Mo",
-  },
-  {
-    ...base(90),
-    type: "stats",
-    title: "At a glance",
+    ...base(105),
+    type: "assets",
+    title: "New Music & SFX",
+    sfx: "assets/sfx/whoosh.wav",
     items: [
-      { value: "9", label: "templates" },
-      { value: "3", label: "formats" },
-      { value: "100%", label: "on-brand" },
+      { label: "lofi-groove", image: "assets/stickers/waveform.svg" },
+      { label: "upbeat-pulse", image: "assets/stickers/play-badge.svg" },
+      { label: "3 fresh SFX", image: "assets/stickers/mo-celebrate.svg" },
     ],
   },
   {
     ...base(90),
-    type: "bullets",
-    title: "All in one box",
-    bullets: ["Brand kit", "Batch & URL mode", "Upload pack"],
+    type: "compare",
+    title: "Old vs New Assets",
+    sfx: "assets/sfx/tap-pop.wav",
+    left: {
+      label: "Before",
+      points: ["1 music pad", "2 basic SFX", "1 logo badge"],
+    },
+    right: {
+      label: "New Pack",
+      highlight: true,
+      points: ["2 music moods", "3 crisp SFX", "7 custom SVGs"],
+    },
+  },
+  {
+    ...base(90),
+    type: "chart",
+    title: "New Asset Breakdown",
+    bars: [
+      { label: "Brand SVGs", value: 2 },
+      { label: "Stickers", value: 5 },
+      { label: "Music", value: 2 },
+      { label: "SFX", value: 3, highlight: true },
+    ],
+  },
+  {
+    ...base(90),
+    type: "code",
+    title: "Asset Paths",
+    mode: "terminal",
+    highlightLine: 1,
+    lines: [
+      { text: "> ls assets/", kind: "prompt" },
+      { text: "brand/  stickers/", kind: "ok" },
+      { text: "music/  sfx/", kind: "ok" },
+    ],
   },
   {
     ...base(90),
     type: "cta",
-    title: "Ready to ship?",
+    title: "All new assets live",
     button: "Make a video",
-    sfx: "assets/sfx/chime.wav",
+    sfx: "assets/sfx/level-up.wav",
   },
+];
+
+// Play lofi-groove.mp3 on scenes 1-7 (0..689), then switch cleanly to upbeat-pulse.mp3 on scenes 8-12 (690..1154)
+const showcaseMusicSegments: MusicSegment[] = [
+  { from: 0, durationInFrames: 690, src: "assets/music/lofi-groove.mp3" },
+  { from: 690, durationInFrames: 465, src: "assets/music/upbeat-pulse.mp3" },
 ];
 
 const defaultProps: PreviewProps = {
   aspect: "16:9",
   fps: 30,
   captions: false,
-  music: "assets/music/warm-pad.mp3",
+  music: null,
+  musicSegments: showcaseMusicSegments,
   brand: defaultBrand as BrandConfig,
   showOverlay: true,
   showSafeZones: false,
-  scenes: fullShowcaseScenes,
+  scenes: allAssetsShowcaseScenes,
 };
 
 const verticalProps: PreviewProps = {
-  ...defaultProps,
   aspect: "9:16",
+  fps: 30,
   captions: false,
+  music: "assets/music/upbeat-pulse.mp3",
+  brand: defaultBrand as BrandConfig,
+  showOverlay: true,
   showSafeZones: false,
   scenes: [
-    fullShowcaseScenes[0],
-    fullShowcaseScenes[6],
-    fullShowcaseScenes[7],
-    {
-      ...base(105),
-      type: "phone",
-      title: "Chat to Video",
-      phone: {
-        frameStyle: "realistic",
-        variant: "chat",
-        headerTitle: "Mo",
-        screenTitle: "Chat to Video",
-        messages: [
-          { from: "user", text: "/reel 3 hooks" },
-          { from: "mo", text: "Done!", attachment: { title: "reel.mp4", meta: "" } },
-        ],
-      },
-    },
-    fullShowcaseScenes[11],
+    allAssetsShowcaseScenes[0],
+    allAssetsShowcaseScenes[1],
+    allAssetsShowcaseScenes[2],
+    allAssetsShowcaseScenes[5],
+    allAssetsShowcaseScenes[6],
+    allAssetsShowcaseScenes[11],
   ],
 };
 
 const squareProps: PreviewProps = {
-  ...defaultProps,
   aspect: "1:1",
+  fps: 30,
+  captions: false,
+  music: "assets/music/lofi-groove.mp3",
+  brand: defaultBrand as BrandConfig,
+  showOverlay: true,
+  showSafeZones: false,
   scenes: [
-    fullShowcaseScenes[1],
-    fullShowcaseScenes[3],
-    fullShowcaseScenes[4],
-    fullShowcaseScenes[7],
-    fullShowcaseScenes[11],
+    allAssetsShowcaseScenes[1],
+    allAssetsShowcaseScenes[2],
+    allAssetsShowcaseScenes[3],
+    allAssetsShowcaseScenes[6],
+    allAssetsShowcaseScenes[11],
   ],
 };
 
 const clientBrandProps: PreviewProps = {
-  ...defaultProps,
-  brand: acmeBrand as BrandConfig,
+  aspect: "16:9",
+  fps: 30,
+  captions: false,
+  music: "assets/music/upbeat-pulse.mp3",
+  brand: novaBrand as BrandConfig,
+  showOverlay: true,
+  showSafeZones: false,
   scenes: [
     {
       ...base(90),
       type: "stat",
-      title: "Acme Velocity",
+      title: "Nova Velocity",
       value: "420%",
-      label: "faster turnaround",
+      label: "faster client delivery",
       delta: "4x",
+      sfx: "assets/sfx/tap-pop.wav",
     },
     {
       ...base(90),
       type: "phone",
-      title: "Client Brand Sync",
-      highlights: ["1 brand.json", "Zero recoloring", "Ready to post"],
+      title: "Nova Brand Sync",
+      highlights: ["nova-labs.json", "nova-brand.svg", "Ready to post"],
       phone: {
         frameStyle: "playstore",
         variant: "app",
-        screenTitle: "Client pack passed",
-        floatingTag: "ACME KIT",
-        mascotTip: "Approved!",
+        screenTitle: "Nova pack ready",
+        floatingTag: "NOVA KIT",
+        mascotTip: "Brand synced!",
         metricValue: "100%",
         metricLabel: "SYNCED",
-        checklist: ["Colors applied", "Logo synced", "Upload pack ready"],
+        checklist: ["Indigo theme live", "Nova SVG logo", "SFX & music set"],
       },
     },
-    fullShowcaseScenes[8],
+    {
+      ...base(90),
+      type: "quote",
+      title: "Quote",
+      quote: "Motion makes the message obvious.",
+      by: "Mo",
+    },
   ],
 };
 
 const hindiProps: PreviewProps = {
-  ...defaultProps,
   aspect: "9:16",
+  fps: 30,
   captions: true,
+  music: "assets/music/lofi-groove.mp3",
+  brand: defaultBrand as BrandConfig,
+  showOverlay: true,
+  showSafeZones: false,
   scenes: [
     {
-      ...base(90, "एक लाइन पूरा वीडियो"),
+      ...base(90, "नए एसेट्स अब तैयार हैं"),
       type: "title",
-      title: "एक लाइन में पूरा वीडियो",
+      title: "नए एसेट्स तैयार हैं",
     },
     {
-      ...base(95, "तीन आसान स्टेप्स में तैयार"),
+      ...base(95, "तीन आसान स्टेप्स में देखें"),
       type: "steps",
       title: "3 आसान कदम",
-      steps: [{ title: "लिखें" }, { title: "बनाएँ" }, { title: "पोस्ट करें" }],
+      steps: [{ title: "स्टिकर्स चुनें" }, { title: "म्यूज़िक जोड़ें" }, { title: "पोस्ट करें" }],
     },
     {
       ...base(100),
@@ -261,8 +294,8 @@ const hindiProps: PreviewProps = {
         captionLine: "एक लाइन से रील",
         floatingTag: "HINDI REEL",
         mascotTip: "तैयार है!",
-        metricValue: "28k",
-        metricLabel: "VIEWS",
+        metricValue: "12",
+        metricLabel: "ASSETS",
         ctaLabel: "शेयर करें",
       },
     },
@@ -299,7 +332,7 @@ export const RemotionRoot: React.FC = () => (
       width={1920}
       height={1080}
       fps={30}
-      durationInFrames={1110}
+      durationInFrames={1155}
       defaultProps={defaultProps}
       calculateMetadata={metaFromProps}
     />
@@ -309,7 +342,7 @@ export const RemotionRoot: React.FC = () => (
       width={1080}
       height={1920}
       fps={30}
-      durationInFrames={495}
+      durationInFrames={600}
       defaultProps={verticalProps}
       calculateMetadata={metaFromProps}
     />
@@ -319,7 +352,7 @@ export const RemotionRoot: React.FC = () => (
       width={1080}
       height={1080}
       fps={30}
-      durationInFrames={465}
+      durationInFrames={495}
       defaultProps={squareProps}
       calculateMetadata={metaFromProps}
     />
@@ -345,13 +378,23 @@ export const RemotionRoot: React.FC = () => (
     />
 
     <Composition
+      id="Template-Assets"
+      component={PreviewVideo}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={105}
+      defaultProps={singleTemplateProps(allAssetsShowcaseScenes[1])}
+      calculateMetadata={metaFromProps}
+    />
+    <Composition
       id="Template-Stat"
       component={PreviewVideo}
       width={1920}
       height={1080}
       fps={30}
       durationInFrames={90}
-      defaultProps={singleTemplateProps(fullShowcaseScenes[1])}
+      defaultProps={singleTemplateProps(allAssetsShowcaseScenes[3])}
       calculateMetadata={metaFromProps}
     />
     <Composition
@@ -361,37 +404,7 @@ export const RemotionRoot: React.FC = () => (
       height={1080}
       fps={30}
       durationInFrames={90}
-      defaultProps={singleTemplateProps(fullShowcaseScenes[2])}
-      calculateMetadata={metaFromProps}
-    />
-    <Composition
-      id="Template-Compare"
-      component={PreviewVideo}
-      width={1920}
-      height={1080}
-      fps={30}
-      durationInFrames={90}
-      defaultProps={singleTemplateProps(fullShowcaseScenes[3])}
-      calculateMetadata={metaFromProps}
-    />
-    <Composition
-      id="Template-Chart"
-      component={PreviewVideo}
-      width={1920}
-      height={1080}
-      fps={30}
-      durationInFrames={90}
-      defaultProps={singleTemplateProps(fullShowcaseScenes[4])}
-      calculateMetadata={metaFromProps}
-    />
-    <Composition
-      id="Template-Code"
-      component={PreviewVideo}
-      width={1920}
-      height={1080}
-      fps={30}
-      durationInFrames={90}
-      defaultProps={singleTemplateProps(fullShowcaseScenes[5])}
+      defaultProps={singleTemplateProps(allAssetsShowcaseScenes[4])}
       calculateMetadata={metaFromProps}
     />
     <Composition
@@ -401,7 +414,7 @@ export const RemotionRoot: React.FC = () => (
       height={1080}
       fps={30}
       durationInFrames={105}
-      defaultProps={singleTemplateProps(fullShowcaseScenes[6])}
+      defaultProps={singleTemplateProps(allAssetsShowcaseScenes[5])}
       calculateMetadata={metaFromProps}
     />
     <Composition
@@ -411,27 +424,37 @@ export const RemotionRoot: React.FC = () => (
       height={1080}
       fps={30}
       durationInFrames={105}
-      defaultProps={singleTemplateProps(fullShowcaseScenes[7])}
+      defaultProps={singleTemplateProps(allAssetsShowcaseScenes[6])}
       calculateMetadata={metaFromProps}
     />
     <Composition
-      id="Template-Quote"
+      id="Template-Compare"
       component={PreviewVideo}
       width={1920}
       height={1080}
       fps={30}
       durationInFrames={90}
-      defaultProps={singleTemplateProps(fullShowcaseScenes[8])}
+      defaultProps={singleTemplateProps(allAssetsShowcaseScenes[8])}
       calculateMetadata={metaFromProps}
     />
     <Composition
-      id="Template-Stats"
+      id="Template-Chart"
       component={PreviewVideo}
       width={1920}
       height={1080}
       fps={30}
       durationInFrames={90}
-      defaultProps={singleTemplateProps(fullShowcaseScenes[9])}
+      defaultProps={singleTemplateProps(allAssetsShowcaseScenes[9])}
+      calculateMetadata={metaFromProps}
+    />
+    <Composition
+      id="Template-Code"
+      component={PreviewVideo}
+      width={1920}
+      height={1080}
+      fps={30}
+      durationInFrames={90}
+      defaultProps={singleTemplateProps(allAssetsShowcaseScenes[10])}
       calculateMetadata={metaFromProps}
     />
   </>

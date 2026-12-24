@@ -1,21 +1,21 @@
 {
-  "name": "Acme Studio",
-  "shortName": "ACME / LABS",
-  "tagline": "Ship faster with clean craft.",
+  "name": "Nova Labs",
+  "shortName": "NOVA / LABS",
+  "tagline": "Ship faster with motion.",
   "badge": "CLIENT",
-  "logo": "assets/brand/acme-logo.svg",
+  "logo": "assets/brand/nova-brand.svg",
   "watermark": true,
   "colors": {
     "bg": "#FFFFFF",
     "panel": "#FFFFFF",
-    "line": "#D7E3DF",
-    "text": "#162422",
-    "muted": "#526662",
-    "clay": "#109878",
-    "clayDark": "#0B7A60",
-    "amber": "#F59E0B",
-    "violet": "#3B82F6",
-    "charcoal": "#162422"
+    "line": "#DCE0F2",
+    "text": "#17153B",
+    "muted": "#5C5982",
+    "clay": "#4F46E5",
+    "clayDark": "#3730A3",
+    "amber": "#FFB020",
+    "violet": "#7C6CFF",
+    "charcoal": "#1E1B4B"
   },
   "fonts": {
     "display": "'JetBrains Mono','SF Mono',Menlo,Consolas,'Noto Sans Devanagari','Noto Sans',monospace",
