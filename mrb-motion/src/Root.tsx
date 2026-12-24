@@ -123,6 +123,35 @@ const galleryScenes: Record<string, Scene> = {
       { value: "100%", label: "on-brand" },
     ],
   },
+  Browser: {
+    ...base(120),
+    type: "browser",
+    title: "Desktop Viewport (1440×900)",
+    viewport: "desktop",
+    url: "https://mrb.motion",
+    motion: "whip-up",
+    highlight: "marker",
+    browserTitle: "Any website inside a {{real viewport}}",
+    browserBullets: ["1440×900 native", "Fast stop motion", "Clean white UI"],
+  },
+  Kinetic: {
+    ...base(105),
+    type: "kinetic",
+    title: "Ship {{faster}} with {{motion}}",
+    textMotion: "mask-reveal",
+    highlight: "marker",
+  },
+  Assets: {
+    ...base(105),
+    type: "assets",
+    title: "Stickers & Logos",
+    motion: "punch-scale",
+    items: [
+      { label: "mo-celebrate", image: "assets/stickers/mo-celebrate.svg" },
+      { label: "mo-idea", image: "assets/stickers/mo-idea.svg" },
+      { label: "mo-rocket", image: "assets/stickers/mo-rocket.svg" },
+    ],
+  },
 };
 
 const metaFromProps = ({ props }: { props: Record<string, unknown> }) => {

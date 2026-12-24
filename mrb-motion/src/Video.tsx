@@ -3,11 +3,14 @@ import { AbsoluteFill, Sequence } from "remotion";
 import { BackgroundMusic, SceneAudio } from "./components/AudioLayer";
 import { Captions } from "./components/Captions";
 import { BrandWatermark, CommandPill, LowerThird, SafeZoneGuide } from "./components/VideoElements";
+import { AssetsScene } from "./scenes/Assets";
+import { BrowserScene } from "./scenes/Browser";
 import { BulletsScene } from "./scenes/Bullets";
 import { ChartScene } from "./scenes/Chart";
 import { CodeScene } from "./scenes/Code";
 import { CompareScene } from "./scenes/Compare";
 import { CtaScene } from "./scenes/Cta";
+import { KineticScene } from "./scenes/Kinetic";
 import { PhoneScene } from "./scenes/Phone";
 import { QuoteScene } from "./scenes/Quote";
 import { StatScene, StatsScene } from "./scenes/Stat";
@@ -47,6 +50,9 @@ export const Video: React.FC<VideoProps> = ({
             {scene.type === "chart" && <ChartScene scene={scene} aspect={aspect} brand={brand} />}
             {scene.type === "code" && <CodeScene scene={scene} aspect={aspect} brand={brand} />}
             {scene.type === "phone" && <PhoneScene scene={scene} aspect={aspect} brand={brand} />}
+            {scene.type === "browser" && <BrowserScene scene={scene} aspect={aspect} brand={brand} />}
+            {scene.type === "kinetic" && <KineticScene scene={scene} aspect={aspect} brand={brand} />}
+            {scene.type === "assets" && <AssetsScene scene={scene} aspect={aspect} brand={brand} />}
 
             <SceneAudio audio={scene.audio} sfx={scene.sfx} />
             {scene.lowerThird ? <LowerThird data={scene.lowerThird} aspect={aspect} brand={brand} /> : null}

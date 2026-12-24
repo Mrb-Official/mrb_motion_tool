@@ -1,8 +1,11 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { Background } from "../components/Background";
+import { KineticText } from "../components/KineticText";
 import { Mo } from "../components/Mo";
+import { HighlightedText } from "../components/TextHighlighter";
 import { titleSize } from "../components/fit";
+import { snapOut } from "../motion";
 import { hexToRgba, resolveTheme, sizes } from "../theme";
 import type { Aspect, BrandConfig, TitleScene as TitleData } from "../types";
 
@@ -16,14 +19,19 @@ export const TitleScene: React.FC<{ scene: TitleData; aspect: Aspect; brand?: Br
   const { pad, vertical, square } = sizes(aspect);
   const t = resolveTheme(brand);
 
+  const hasFastMotion = Boolean(scene.motion || scene.textMotion || scene.highlight);
   const enter = (delay: number) =>
-    spring({ frame: frame - delay, fps, config: { damping: 18, stiffness: 120 } });
+    hasFastMotion
+      ? snapOut((frame - delay) / 12)
+      : spring({ frame: frame - delay, fps, config: { damping: 18, stiffness: 120 } });
   const rise = (delay: number) => interpolate(enter(delay), [0, 1], [44, 0]);
-  const line = interpolate(enter(8), [0, 1], [0, 1]);
+  const line = enter(8);
   const out = interpolate(frame, [scene.durationInFrames - 8, scene.durationInFrames], [1, 0], {
     extrapolateLeft: "clamp",
   });
   const pulse = 1 + Math.sin(frame / 14) * 0.04;
+  const computedFontSize = titleSize(scene.title.replace(/\{\{|\}\}/g, ""), vertical) * (vertical ? 1.08 : square ? 0.92 : 1.08);
+  const hasInlineHighlight = /\{\{[^}]+\}\}/.test(scene.title);
 
   return (
     <Background brand={brand}>
@@ -35,21 +43,36 @@ export const TitleScene: React.FC<{ scene: TitleData; aspect: Aspect; brand?: Br
           paddingBottom: vertical ? 150 : square ? 70 : 80,
         }}
       >
-        <div
-          style={{
-            fontFamily: t.fonts.display,
-            fontWeight: 800,
-            fontSize: titleSize(scene.title, vertical) * (vertical ? 1.08 : square ? 0.92 : 1.08),
-            lineHeight: 1.03,
-            letterSpacing: "-0.035em",
-            color: t.text,
-            maxWidth: vertical ? 920 : 1220,
-            opacity: enter(2),
-            transform: `translateY(${rise(2)}px)`,
-          }}
-        >
-          {scene.title}
-        </div>
+        {scene.textMotion && !hasInlineHighlight ? (
+          <KineticText
+            text={scene.title}
+            preset={scene.textMotion}
+            durationInFrames={scene.durationInFrames}
+            fontSize={computedFontSize}
+            brand={brand}
+            style={{ maxWidth: vertical ? 920 : 1220 }}
+          />
+        ) : (
+          <div
+            style={{
+              fontFamily: t.fonts.display,
+              fontWeight: 800,
+              fontSize: computedFontSize,
+              lineHeight: 1.03,
+              letterSpacing: "-0.035em",
+              color: t.text,
+              maxWidth: vertical ? 920 : 1220,
+              opacity: enter(2),
+              transform: `translateY(${rise(2)}px)`,
+            }}
+          >
+            {hasInlineHighlight ? (
+              <HighlightedText text={scene.title} variant={scene.highlight || "marker"} delay={10} brand={brand} />
+            ) : (
+              scene.title
+            )}
+          </div>
+        )}
 
         <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 42 }}>
           <div

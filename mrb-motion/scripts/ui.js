@@ -39,13 +39,17 @@ const ICONS = {
   chart: "📈",
   code: "💻",
   phone: "📱",
+  browser: "🌐",
+  kinetic: "⚡",
+  assets: "🎨",
 };
 
 const storyboard = (scenes) => {
   console.log(bold("  STORYBOARD"));
   scenes.forEach((s, i) => {
     const icon = ICONS[s.type] || "🎞 ";
-    const title = s.title.length > 46 ? s.title.slice(0, 45) + "…" : s.title;
+    const cleanTitle = String(s.title || "").replace(/\{\{|\}\}/g, "");
+    const title = cleanTitle.length > 46 ? cleanTitle.slice(0, 45) + "…" : cleanTitle;
     console.log(`  ${icon} ${String(i + 1).padStart(2)}. ${s.type.padEnd(7)} ${title}`);
   });
   console.log("");

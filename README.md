@@ -14,7 +14,7 @@ creators, freelancers and agencies use every week because it saves real time and
 
 | Folder | What it is | Who changes it |
 |---|---|---|
-| `mrb-motion/` | **The real product** (currently v2.0). Frozen unless approved. | Only when the owner says so, in plain words |
+| `mrb-motion/` | **The real product** (currently v2.1). Frozen unless approved. | Only when the owner says so, in plain words |
 | `preview/` | A safe test area. New templates and files are imported here and viewed in the browser. | The owner drops new files in. The agent may start and test it |
 
 Everything new is built and judged in `preview/` first. Nothing reaches `mrb-motion/` until the owner approves it.
@@ -60,11 +60,12 @@ Every feature we add must pass this check. If it fails, we do not build it.
 - [ ] **Honest:** it does what the page says. Anything untested is labeled "planned".
 - [ ] **Beyond a template:** it gives something a plain template download cannot.
 
-## 6. What we have today (`mrb-motion` v2.0)
+## 6. What we have today (`mrb-motion` v2.1)
 
-- One command: `/video` or `/reel` (plus `--all-formats` for `16:9`, `9:16`, `1:1`).
-- 11 scene types on a plain `#FFFFFF` canvas: `title`, `bullets`, `cta`, `stat`, `stats`, `quote`, `steps`, `compare`, `chart`, `code`, and `phone` (both `realistic` hardware and `playstore` frameless styles).
-- Brand kits (`brand.json`, `brands/acme-studio.json`), synthesized SFX (`pop.wav`, `chime.wav`) and music (`calm-pad.mp3`, `warm-pad.mp3`), Quality Guard (`guard`), Upload Pack (`pack`), Paste-a-link (`from-link`), Batch & Multi-language (`batch`), and Studio `Gallery-*` compositions.
+- One command: `/video`, `/reel`, or `npm run quick -- --topic "..." --style <product|reel|website|tutorial|promo> --build` (plus `--all-formats` for `16:9`, `9:16`, `1:1`).
+- 14 scene types on a plain `#FFFFFF` canvas: `title`, `bullets`, `cta`, `stat`, `stats`, `quote`, `steps`, `compare`, `chart`, `code`, `phone` (`realistic` + `playstore`), `browser` (real running `1440×900` / `1280×720` / `1920×1080` / `390×844` viewports), `kinetic`, and `assets`.
+- General motion primitives: `SnapBox` fast-in/direct-stop motion (`whip-up`, `drop-slam`, `whip-left`, `whip-right`, `punch-scale`, `shutter-wipe`), `TextHighlighter` (`marker`, `underline`, `pill`, `box`, `strike`, `bracket` + `{{inline}}`), `KineticText` (`mask-reveal`, `snap-up`, `word-pop`, `typewriter`, `split-slide`, `flip-drop`), and `BrowserWindow`.
+- Brand kits (`brand.json`, `brands/nova-labs.json`, `brands/acme-studio.json`), stickers & brand SVGs, synthesized SFX (`whoosh`, `tap-pop`, `level-up`, `pop`, `chime`) and music (`lofi-groove`, `upbeat-pulse`, `calm-pad`, `warm-pad`), Quality Guard (`guard`), Upload Pack (`pack`), Paste-a-link (`from-link`), Batch & Multi-language (`batch`), and Studio `Gallery-*` compositions.
 - Voice (`edge-tts`) with word-timed captions, loudness balancing, and output check.
 - Mo the mascot, finished brand, and website design (`website-design-final.html`).
 - Examples: `showcase-v2.json`, `phone-reel.json`, `topics-batch.json`, `sample-article.md`, `demo.json`, `hello.json`, `hindi.json`.

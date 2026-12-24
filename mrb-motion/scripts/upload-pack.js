@@ -37,8 +37,9 @@ function generateUploadPack(script, opts = {}) {
   const clayDark = colors.clayDark || "#C15F3C";
   const charcoal = colors.charcoal || "#2B2926";
 
+  const stripBraces = (s) => String(s || "").replace(/\{\{|\}\}/g, "");
   const first = script.scenes[0] || {};
-  const mainTitle = first.title || brand.name || "MRB Motion Video";
+  const mainTitle = stripBraces(first.title || brand.name || "MRB Motion Video");
   const kicker = first.kicker || brand.shortName || "MRB MOTION";
   const slug = slugify(opts.slug || mainTitle);
   const outDir = path.join(ROOT, "out", "upload-pack", slug);
@@ -53,7 +54,7 @@ function generateUploadPack(script, opts = {}) {
 
   let cursor = 0;
   const chapters = script.scenes.map((sc) => {
-    const lineOut = `${fmtTimestamp(cursor)} ${sc.title}`;
+    const lineOut = `${fmtTimestamp(cursor)} ${stripBraces(sc.title)}`;
     cursor += estimateDurationSec(sc);
     return lineOut;
   });

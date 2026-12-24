@@ -2,19 +2,16 @@
 /**
  * Quality Guard: checks script/props JSON for text fit, safe zones, timing,
  * asset paths, and optional rendered media streams/loudness.
- *
- * Usage:
- *   node scripts/quality-guard.js examples/showcase-v2.json
- *   node scripts/quality-guard.js public/generated/props.json --media out/video.mp4
  */
 const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
-const { ROOT, loadJson, validateScript } = require("./schema");
+const { ROOT, loadJson, resolveImageRef, validateScript } = require("./schema");
 
 function resolveSfxPath(sfx) {
   if (!sfx || typeof sfx !== "string") return null;
-  if (sfx === "pop" || sfx === "chime") return path.join(ROOT, "assets", "sfx", `${sfx}.wav`);
+  const short = path.join(ROOT, "assets", "sfx", sfx.endsWith(".wav") ? sfx : `${sfx}.wav`);
+  if (fs.existsSync(short)) return short;
   if (fs.existsSync(path.join(ROOT, "public", sfx))) return path.join(ROOT, "public", sfx);
   if (fs.existsSync(path.resolve(ROOT, sfx))) return path.resolve(ROOT, sfx);
   return null;
@@ -65,8 +62,9 @@ function runQualityGuard(doc, opts = {}) {
     if (!rel || typeof rel !== "string") return;
     const inPublic = path.join(ROOT, "public", rel);
     const inRoot = path.resolve(ROOT, rel);
-    const inMusic = path.join(ROOT, "assets", "music", rel);
-    if (!fs.existsSync(inPublic) && !fs.existsSync(inRoot) && !fs.existsSync(inMusic)) {
+    const inMusic = path.join(ROOT, "assets", "music", rel.endsWith(".mp3") ? rel : `${rel}.mp3`);
+    const inMusicRaw = path.join(ROOT, "assets", "music", rel);
+    if (!fs.existsSync(inPublic) && !fs.existsSync(inRoot) && !fs.existsSync(inMusic) && !fs.existsSync(inMusicRaw)) {
       errors.push(`Missing asset for ${label}: ${rel}`);
     }
   };
@@ -84,9 +82,19 @@ function runQualityGuard(doc, opts = {}) {
     if (s.sfx && !resolveSfxPath(s.sfx)) {
       errors.push(`Missing SFX asset for ${at}.sfx: ${s.sfx}`);
     }
+    if (s.type === "browser" && s.screenshot && !resolveImageRef(s.screenshot)) {
+      errors.push(`Missing screenshot for ${at}: ${s.screenshot}`);
+    }
+    if (s.type === "assets" && Array.isArray(s.items)) {
+      s.items.forEach((it, idx) => {
+        if (!resolveImageRef(it.image)) {
+          errors.push(`Missing asset image for ${at}.items[${idx}]: ${it.image}`);
+        }
+      });
+    }
 
-    if (s.title && s.title.length > 64) {
-      warnings.push(`${at}: title is ${s.title.length} chars (keep <= 64 to avoid wrapping)`);
+    if (s.title && s.title.replace(/\{\{|\}\}/g, "").length > 64) {
+      warnings.push(`${at}: title exceeds 64 chars (keep short & punchy)`);
     }
     if (s.type === "bullets" && aspect === "9:16" && captions && (s.bullets || []).length > 4) {
       warnings.push(`${at}: >4 bullets in 9:16 with captions enabled risks bottom overlap`);

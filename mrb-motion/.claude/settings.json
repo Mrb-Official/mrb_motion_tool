@@ -1,6 +1,7 @@
 {
   "permissions": {
     "allow": [
+      "Bash(npm run quick:*)",
       "Bash(npm run video:*)",
       "Bash(npm run setup)",
       "Bash(npm run check:*)",

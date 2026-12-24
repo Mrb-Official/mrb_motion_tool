@@ -1,6 +1,6 @@
 ---
-description: MRB Motion v2 video system
+description: MRB Motion v2.1 video system
 alwaysApply: true
 ---
 
-When the user asks for a video, reel, square post, link-to-video, or batch (e.g. "/video <topic>" or "/reel <topic>"), read `AGENTS.md` in the project root and follow it exactly. Use the V2 scenes (`stat`, `stats`, `steps`, `compare`, `chart`, `code`, `phone`, `quote`, `title`, `bullets`, `cta`), `brand.json`, and `npm run video -- script.json` without asking the user questions.
+When the user asks for a video, reel, website demo, square post, link-to-video, or batch (e.g. "/video <topic>" or "/reel <topic>"), read `AGENTS.md` in the project root and follow it exactly. Use `npm run quick` for 1-command generation or write `script.json` with the 14 V2.1 scenes (`browser`, `kinetic`, `assets`, `phone`, `stat`, `steps`, `compare`, `chart`, `code`, `quote`, `title`, `bullets`, `cta`), `motion` fast-stop presets, and `{{highlight}}` without asking the user questions.

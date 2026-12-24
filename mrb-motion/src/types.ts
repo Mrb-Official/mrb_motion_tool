@@ -1,6 +1,20 @@
+import type { SnapPreset } from "./motion";
+
 export type Aspect = "16:9" | "9:16" | "1:1";
 
 export type Word = { text: string; start: number; end: number };
+
+export type HighlightStyle = "marker" | "underline" | "box" | "pill" | "strike" | "bracket";
+
+export type KineticTextPreset =
+  | "mask-reveal"
+  | "snap-up"
+  | "word-pop"
+  | "typewriter"
+  | "split-slide"
+  | "flip-drop";
+
+export type BrowserViewportPreset = "desktop" | "laptop" | "fullhd" | "mobile";
 
 export type BrandColors = {
   bg?: string;
@@ -42,6 +56,12 @@ type Base = {
   durationInFrames: number;
   /** optional path inside /public for transition/accent SFX */
   sfx?: string | null;
+  /** optional fast-in/direct-stop motion preset */
+  motion?: SnapPreset;
+  /** optional inline highlight style for {{phrase}} markers */
+  highlight?: HighlightStyle;
+  /** optional kinetic text preset for title */
+  textMotion?: KineticTextPreset;
   badge?: string;
   commandBar?: string;
   lowerThird?: LowerThirdConfig;
@@ -181,6 +201,38 @@ export type PhoneScene = Base & {
   phone: PhoneUiConfig;
 };
 
+export type BrowserScene = Base & {
+  type: "browser";
+  title: string;
+  viewport?: BrowserViewportPreset;
+  mode?: "single" | "compare-viewports";
+  url?: string;
+  liveUrl?: string;
+  screenshot?: string | null;
+  chrome?: "standard" | "minimal" | "viewport-only";
+  browserTitle?: string;
+  browserBullets?: string[];
+  browserCta?: string;
+};
+
+export type KineticScene = Base & {
+  type: "kinetic";
+  title: string;
+  subtitle?: string;
+};
+
+export type AssetCard = {
+  label: string;
+  image: string;
+  accent?: string;
+};
+
+export type AssetsScene = Base & {
+  type: "assets";
+  title: string;
+  items: AssetCard[];
+};
+
 export type Scene =
   | TitleScene
   | BulletsScene
@@ -192,7 +244,10 @@ export type Scene =
   | CompareScene
   | ChartScene
   | CodeScene
-  | PhoneScene;
+  | PhoneScene
+  | BrowserScene
+  | KineticScene
+  | AssetsScene;
 
 export type VideoProps = {
   aspect: Aspect;

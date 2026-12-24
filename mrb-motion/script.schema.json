@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "MRB Motion v2 script",
+  "title": "MRB Motion v2.1 script",
   "type": "object",
   "required": ["scenes"],
   "properties": {
@@ -9,8 +9,8 @@
     "voice": { "type": "string", "default": "en-IN-NeerjaNeural", "description": "An edge-tts voice name" },
     "rate": { "type": "string", "default": "+0%", "description": "Speaking speed, e.g. -10% or +10%" },
     "captions": { "type": "boolean", "default": false },
-    "music": { "description": "false for no music, or a file name from assets/music" },
-    "brand": { "type": "string", "description": "Path to brand JSON (default: brand.json, e.g. brands/acme-studio.json)" },
+    "music": { "description": "false for no music, shorthand ('lofi-groove', 'upbeat-pulse', 'calm-pad', 'warm-pad'), or filename in assets/music" },
+    "brand": { "type": "string", "description": "Path to brand JSON (default: brand.json, e.g. brands/nova-labs.json)" },
     "showOverlay": { "type": "boolean", "default": true, "description": "Top-left brand watermark" },
     "showSafeZones": { "type": "boolean", "default": false, "description": "Debug safe-zone guide overlay" },
     "scenes": {
@@ -22,12 +22,18 @@
         "required": ["type", "title"],
         "properties": {
           "type": {
-            "enum": ["title", "bullets", "cta", "stat", "stats", "quote", "steps", "compare", "chart", "code", "phone"]
+            "enum": [
+              "title", "bullets", "cta", "stat", "stats", "quote", "steps",
+              "compare", "chart", "code", "phone", "browser", "kinetic", "assets"
+            ]
           },
-          "title": { "type": "string", "description": "Big on-screen headline (keep short: 2-6 words)" },
+          "title": { "type": "string", "description": "Big on-screen headline; wrap words in {{...}} to apply highlight" },
           "narration": { "type": "string", "description": "What the voice says for this scene (1-3 natural sentences)" },
           "durationInFrames": { "type": "integer", "minimum": 30 },
-          "sfx": { "type": "string", "description": "Optional SFX: 'pop', 'chime', or path under assets/sfx" },
+          "sfx": { "type": "string", "description": "SFX shorthand ('whoosh', 'tap-pop', 'level-up', 'pop', 'chime') or path" },
+          "motion": { "enum": ["whip-up", "drop-slam", "whip-left", "whip-right", "punch-scale", "shutter-wipe"] },
+          "highlight": { "enum": ["marker", "underline", "pill", "box", "strike", "bracket"] },
+          "textMotion": { "enum": ["mask-reveal", "snap-up", "word-pop", "typewriter", "split-slide", "flip-drop"] },
           "commandBar": { "type": "string" },
           "lowerThird": {
             "type": "object",
@@ -36,36 +42,20 @@
           },
           "bullets": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string" } },
           "button": { "type": "string" },
-          "value": { "type": "string", "description": "stat scene: hero number e.g. '10,000+'" },
-          "label": { "type": "string", "description": "stat scene: short supporting label" },
-          "delta": { "type": "string", "description": "stat scene: ring center badge e.g. '3.4x'" },
-          "items": {
-            "type": "array",
-            "description": "stats scene: 1-4 metric cards",
-            "items": {
-              "type": "object",
-              "required": ["value", "label"],
-              "properties": { "value": { "type": "string" }, "label": { "type": "string" } }
-            }
-          },
+          "value": { "type": "string" },
+          "label": { "type": "string" },
+          "delta": { "type": "string" },
+          "items": { "type": "array" },
           "quote": { "type": "string" },
           "by": { "type": "string" },
-          "steps": {
-            "type": "array",
-            "description": "steps scene: 2-5 numbered steps",
-            "items": {
-              "type": "object",
-              "required": ["title"],
-              "properties": { "title": { "type": "string" }, "detail": { "type": "string" } }
-            }
-          },
+          "steps": { "type": "array" },
           "left": { "type": "object" },
           "right": { "type": "object" },
           "unit": { "type": "string" },
           "layout": { "enum": ["vertical", "horizontal"] },
           "bars": { "type": "array" },
           "filename": { "type": "string" },
-          "mode": { "enum": ["terminal", "code"] },
+          "mode": { "enum": ["terminal", "code", "single", "compare-viewports"] },
           "lines": { "type": "array" },
           "highlightLine": { "type": "integer" },
           "highlights": { "type": "array", "items": { "type": "string" } },
@@ -74,21 +64,17 @@
             "required": ["screenTitle"],
             "properties": {
               "frameStyle": { "enum": ["realistic", "playstore"], "default": "realistic" },
-              "variant": { "enum": ["reel", "chat", "app"], "default": "reel" },
-              "handle": { "type": "string" },
-              "headerTitle": { "type": "string" },
-              "screenTitle": { "type": "string" },
-              "captionLine": { "type": "string" },
-              "metricValue": { "type": "string" },
-              "metricLabel": { "type": "string" },
-              "ctaLabel": { "type": "string" },
-              "floatingTag": { "type": "string" },
-              "mascotTip": { "type": "string" },
-              "progressPct": { "type": "integer" },
-              "messages": { "type": "array" },
-              "checklist": { "type": "array", "items": { "type": "string" } }
+              "variant": { "enum": ["reel", "chat", "app"], "default": "reel" }
             }
-          }
+          },
+          "viewport": { "enum": ["desktop", "laptop", "fullhd", "mobile"], "default": "desktop" },
+          "url": { "type": "string" },
+          "liveUrl": { "type": "string" },
+          "screenshot": { "type": "string" },
+          "chrome": { "enum": ["standard", "minimal", "viewport-only"] },
+          "browserTitle": { "type": "string" },
+          "browserBullets": { "type": "array", "items": { "type": "string" } },
+          "browserCta": { "type": "string" }
         }
       }
     }

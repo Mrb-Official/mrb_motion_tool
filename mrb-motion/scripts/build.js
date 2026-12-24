@@ -3,20 +3,12 @@
  * MRB Motion v2 build pipeline
  *   script.json -> (auto setup) -> Quality Guard -> voice + word timings -> props
  *               -> render (16:9 / 9:16 / 1:1) -> loudness -> checks -> upload pack -> open
- *
- *   npm run video -- script.json
- *   npm run video -- script.json --all-formats
- *   npm run video -- script.json --brand brands/acme-studio.json
- *   npm run video -- script.json --no-voice    silent test, works offline
- *   npm run video -- script.json --no-render   only prepare audio + props + upload pack
- *   npm run video -- script.json --no-open     do not open the video at the end
- *   npm run video -- script.json --no-pack     skip upload-pack generation
  */
 const fs = require("fs");
 const path = require("path");
 const { spawn, spawnSync } = require("child_process");
 const { ROOT, isWin, q, run, ffmpeg, audioDuration, ensureDeps } = require("./lib");
-const { ASPECTS, LANG_PRESETS, loadBrand, slugify, validateScript } = require("./schema");
+const { ASPECTS, LANG_PRESETS, loadBrand, resolveImageRef, slugify, validateScript } = require("./schema");
 const { runQualityGuard, resolveSfxPath } = require("./quality-guard");
 const { generateUploadPack } = require("./upload-pack");
 const ui = require("./ui");
@@ -94,26 +86,22 @@ const elapsed = () => `${Math.round((Date.now() - t0) / 1000)}s`;
   if (deps.error) fail(deps.error);
   const python = deps.python;
 
-  // ---------- 3. voice + timings + sfx + brand assets ----------
+  // ---------- 3. voice + timings + sfx + brand + scene assets ----------
   const gen = path.join(ROOT, "public", "generated");
   fs.rmSync(gen, { recursive: true, force: true });
   fs.mkdirSync(gen, { recursive: true });
   fs.mkdirSync(path.join(ROOT, "out"), { recursive: true });
 
+  const copyIntoGen = (srcAbs, outName) => {
+    const rel = `generated/${outName}${path.extname(srcAbs)}`;
+    fs.copyFileSync(srcAbs, path.join(ROOT, "public", rel));
+    return rel;
+  };
+
   const resolvedBrand = { ...brand };
   if (resolvedBrand.logo) {
-    const logoCandidates = [
-      path.resolve(ROOT, resolvedBrand.logo),
-      path.join(ROOT, "public", resolvedBrand.logo),
-    ];
-    const srcLogo = logoCandidates.find((p) => fs.existsSync(p));
-    if (srcLogo) {
-      const logoRel = `generated/brand-logo${path.extname(srcLogo)}`;
-      fs.copyFileSync(srcLogo, path.join(ROOT, "public", logoRel));
-      resolvedBrand.logo = logoRel;
-    } else {
-      resolvedBrand.logo = null;
-    }
+    const srcLogo = resolveImageRef(resolvedBrand.logo);
+    resolvedBrand.logo = srcLogo ? copyIntoGen(srcLogo, "brand-logo") : null;
   }
 
   const estimateWords = (text, duration) => {
@@ -135,7 +123,7 @@ const elapsed = () => `${Math.round((Date.now() - t0) / 1000)}s`;
   script.scenes.forEach((s, i) => {
     const audioRel = `generated/scene-${i}.mp3`;
     const audioAbs = path.join(ROOT, "public", audioRel);
-    const spoken = (s.narration || s.title || "").trim();
+    const spoken = (s.narration || s.title || "").replace(/\{\{|\}\}/g, "").trim();
     let words = [];
     let duration;
 
@@ -177,10 +165,7 @@ const elapsed = () => `${Math.round((Date.now() - t0) / 1000)}s`;
     let sfxRel = null;
     if (s.sfx) {
       const sfxSrc = resolveSfxPath(s.sfx);
-      if (sfxSrc) {
-        sfxRel = `generated/sfx-${i}${path.extname(sfxSrc)}`;
-        fs.copyFileSync(sfxSrc, path.join(ROOT, "public", sfxRel));
-      }
+      if (sfxSrc) sfxRel = copyIntoGen(sfxSrc, `sfx-${i}`);
     }
 
     const durationInFrames =
@@ -188,6 +173,18 @@ const elapsed = () => `${Math.round((Date.now() - t0) / 1000)}s`;
         ? s.durationInFrames
         : Math.max(fps * 2, Math.ceil((duration + 0.6) * fps));
     const { narration, ...visible } = s;
+
+    if (visible.type === "browser" && visible.screenshot) {
+      const shotSrc = resolveImageRef(visible.screenshot);
+      if (shotSrc) visible.screenshot = copyIntoGen(shotSrc, `browser-shot-${i}`);
+    }
+    if (visible.type === "assets" && Array.isArray(visible.items)) {
+      visible.items = visible.items.map((item, idx) => {
+        const imgSrc = resolveImageRef(item.image);
+        return imgSrc ? { ...item, image: copyIntoGen(imgSrc, `asset-${i}-${idx}`) } : item;
+      });
+    }
+
     scenes.push({ ...visible, sfx: sfxRel, audio: audioRel, words, durationInFrames });
     ui.note(`🎙  scene ${i + 1}/${script.scenes.length} ${ui.green("✔")} ${duration.toFixed(1)}s`);
   });
@@ -198,7 +195,8 @@ const elapsed = () => `${Math.round((Date.now() - t0) / 1000)}s`;
     const dir = path.join(ROOT, "assets", "music");
     const tracks = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.(mp3|wav|m4a)$/i.test(f)) : [];
     if (tracks.length) {
-      const wanted = typeof script.music === "string" ? path.basename(script.music) : null;
+      let wanted = typeof script.music === "string" ? path.basename(script.music) : null;
+      if (wanted && !tracks.includes(wanted) && tracks.includes(`${wanted}.mp3`)) wanted = `${wanted}.mp3`;
       const pick = wanted && tracks.includes(wanted) ? wanted : tracks[Math.floor(Math.random() * tracks.length)];
       const ext = path.extname(pick);
       fs.copyFileSync(path.join(dir, pick), path.join(gen, `music${ext}`));

@@ -5,6 +5,10 @@ const ROOT = path.resolve(__dirname, "..");
 const DEFAULT_BRAND_PATH = path.join(ROOT, "brand.json");
 
 const ASPECTS = ["16:9", "9:16", "1:1"];
+const MOTION_PRESETS = ["whip-up", "drop-slam", "whip-left", "whip-right", "punch-scale", "shutter-wipe"];
+const HIGHLIGHT_STYLES = ["marker", "underline", "pill", "box", "strike", "bracket"];
+const TEXT_MOTION_PRESETS = ["mask-reveal", "snap-up", "word-pop", "typewriter", "split-slide", "flip-drop"];
+const BROWSER_VIEWPORTS = ["desktop", "laptop", "fullhd", "mobile"];
 const SCENE_TYPES = [
   "title",
   "bullets",
@@ -17,7 +21,22 @@ const SCENE_TYPES = [
   "chart",
   "code",
   "phone",
+  "browser",
+  "kinetic",
+  "assets",
 ];
+
+const SHORTHAND_IMAGES = {
+  "mo-celebrate": "assets/stickers/mo-celebrate.svg",
+  "mo-idea": "assets/stickers/mo-idea.svg",
+  "mo-rocket": "assets/stickers/mo-rocket.svg",
+  "play-badge": "assets/stickers/play-badge.svg",
+  waveform: "assets/stickers/waveform.svg",
+  "mrb-lockup": "assets/brand/mrb-lockup.svg",
+  "nova-brand": "assets/brand/nova-brand.svg",
+  "mo-badge": "assets/brand/mo-badge.svg",
+  "acme-logo": "assets/brand/acme-logo.svg",
+};
 
 const LANG_PRESETS = {
   en: { voice: "en-IN-NeerjaNeural", label: "English (India)" },
@@ -36,6 +55,13 @@ function loadBrand(brandArg) {
     throw new Error(`Brand file not found: ${target}`);
   }
   return loadJson(target);
+}
+
+function resolveImageRef(ref) {
+  if (!ref || typeof ref !== "string") return null;
+  const mapped = SHORTHAND_IMAGES[ref] || ref;
+  const candidates = [path.join(ROOT, "public", mapped), path.resolve(ROOT, mapped)];
+  return candidates.find((p) => fs.existsSync(p)) || null;
 }
 
 function slugify(text) {
@@ -105,6 +131,15 @@ function validateScript(script) {
     if (!s.narration && !s.durationInFrames) {
       errors.push(`${at}.narration (or durationInFrames) is required`);
     }
+    if (s.motion && !MOTION_PRESETS.includes(s.motion)) {
+      errors.push(`${at}.motion must be one of ${MOTION_PRESETS.join(", ")}`);
+    }
+    if (s.highlight && !HIGHLIGHT_STYLES.includes(s.highlight)) {
+      errors.push(`${at}.highlight must be one of ${HIGHLIGHT_STYLES.join(", ")}`);
+    }
+    if (s.textMotion && !TEXT_MOTION_PRESETS.includes(s.textMotion)) {
+      errors.push(`${at}.textMotion must be one of ${TEXT_MOTION_PRESETS.join(", ")}`);
+    }
     if (s.type === "bullets" && (!Array.isArray(s.bullets) || s.bullets.length < 2 || s.bullets.length > 6)) {
       errors.push(`${at}.bullets must have 2 to 6 items`);
     }
@@ -142,6 +177,12 @@ function validateScript(script) {
         errors.push(`${at}.phone.frameStyle must be "realistic" or "playstore"`);
       }
     }
+    if (s.type === "browser" && s.viewport && !BROWSER_VIEWPORTS.includes(s.viewport)) {
+      errors.push(`${at}.viewport must be one of ${BROWSER_VIEWPORTS.join(", ")}`);
+    }
+    if (s.type === "assets" && (!Array.isArray(s.items) || !s.items.length)) {
+      errors.push(`${at}.items must be a non-empty array of { label, image }`);
+    }
   });
 
   return { errors, warnings };
@@ -151,10 +192,16 @@ module.exports = {
   ROOT,
   DEFAULT_BRAND_PATH,
   ASPECTS,
+  MOTION_PRESETS,
+  HIGHLIGHT_STYLES,
+  TEXT_MOTION_PRESETS,
+  BROWSER_VIEWPORTS,
   SCENE_TYPES,
+  SHORTHAND_IMAGES,
   LANG_PRESETS,
   loadJson,
   loadBrand,
+  resolveImageRef,
   slugify,
   estimateWords,
   estimateDurationSec,
