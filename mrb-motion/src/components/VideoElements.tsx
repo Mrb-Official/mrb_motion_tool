@@ -1,11 +1,13 @@
 import React from "react";
-import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { snapOut } from "../motion";
 import { hexToRgba, resolveTheme, sizes } from "../theme";
 import type { Aspect, BrandConfig, LowerThirdConfig } from "../types";
+import { HighlightedText } from "./TextHighlighter";
 
 export { Background as ThemedBackground } from "./Background";
 
-/** Big-title-first animated scene header (no small unreadable kicker/subtitle clutter). */
+/** Big-title-first animated scene header with inline {{highlight}} support and crisp snap timing. */
 export const SceneHeader: React.FC<{
   title: string;
   aspect: Aspect;
@@ -13,35 +15,36 @@ export const SceneHeader: React.FC<{
   marginBottom?: number;
 }> = ({ title, aspect, brand, marginBottom }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const { vertical, square } = sizes(aspect);
   const t = resolveTheme(brand);
 
-  const head = spring({ frame, fps, config: { damping: 200 }, durationInFrames: 20 });
-  const bar = spring({ frame: frame - 6, fps, config: { damping: 18, stiffness: 120 } });
+  const head = snapOut(frame / 10);
+  const bar = snapOut((frame - 4) / 10);
+  const hasHighlight = /\{\{[^}]+\}\}/.test(title);
 
   return (
-    <div style={{ marginBottom: marginBottom ?? (vertical ? 42 : square ? 34 : 40) }}>
+    <div style={{ marginBottom: marginBottom ?? (vertical ? 40 : square ? 32 : 38) }}>
       <div
         style={{
           fontFamily: t.fonts.display,
-          fontWeight: 800,
-          fontSize: vertical ? 78 : square ? 58 : 72,
-          lineHeight: 1.05,
-          letterSpacing: "-0.03em",
+          fontWeight: 700,
+          fontSize: vertical ? 72 : square ? 54 : 66,
+          lineHeight: 1.12,
+          letterSpacing: "-0.025em",
           color: t.text,
+          whiteSpace: "pre-line",
           opacity: head,
-          transform: `translateY(${interpolate(head, [0, 1], [26, 0])}px)`,
+          transform: `translateY(${interpolate(head, [0, 1], [18, 0])}px)`,
         }}
       >
-        {title}
+        {hasHighlight ? <HighlightedText text={title} variant="accent" delay={6} brand={brand} /> : title}
       </div>
       <div
         style={{
-          marginTop: vertical ? 20 : 18,
-          width: (vertical ? 140 : 160) * bar,
-          height: 8,
-          borderRadius: 4,
+          marginTop: vertical ? 18 : 16,
+          width: (vertical ? 120 : 140) * bar,
+          height: 4,
+          borderRadius: 2,
           background: t.clay,
         }}
       />
@@ -113,10 +116,9 @@ export const CommandPill: React.FC<{ command: string; aspect: Aspect; brand?: Br
   brand,
 }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const { pad, vertical, square } = sizes(aspect);
   const t = resolveTheme(brand);
-  const enter = spring({ frame: frame - 8, fps, config: { damping: 200 }, durationInFrames: 20 });
+  const enter = snapOut((frame - 6) / 10);
 
   return (
     <div
@@ -128,6 +130,7 @@ export const CommandPill: React.FC<{ command: string; aspect: Aspect; brand?: Br
         alignItems: "center",
         gap: 12,
         background: t.charcoal,
+        border: `2.5px solid ${t.charcoal}`,
         color: "#FFFFFF",
         fontFamily: t.fonts.display,
         fontWeight: 700,
@@ -151,10 +154,9 @@ export const LowerThird: React.FC<{
   brand?: BrandConfig;
 }> = ({ data, aspect, brand }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const { pad, vertical } = sizes(aspect);
   const t = resolveTheme(brand);
-  const enter = spring({ frame: frame - 10, fps, config: { damping: 200 }, durationInFrames: 22 });
+  const enter = snapOut((frame - 8) / 10);
 
   return (
     <div
@@ -165,16 +167,17 @@ export const LowerThird: React.FC<{
         display: "flex",
         alignItems: "center",
         gap: 16,
-        background: "#F7F6F1",
+        background: "#FFFFFF",
+        border: `2.5px solid ${t.line}`,
         borderRadius: 16,
-        padding: "16px 24px",
+        padding: "14px 22px",
         opacity: enter,
-        transform: `translateX(${interpolate(enter, [0, 1], [-24, 0])}px)`,
+        transform: `translateX(${interpolate(enter, [0, 1], [-22, 0])}px)`,
         pointerEvents: "none",
       }}
     >
-      <div style={{ width: 7, height: 34, borderRadius: 4, background: t.clayDark }} />
-      <div style={{ fontFamily: t.fonts.display, fontWeight: 800, fontSize: vertical ? 28 : 24, color: t.text }}>
+      <div style={{ width: 5, height: 30, borderRadius: 3, background: t.clay }} />
+      <div style={{ fontFamily: t.fonts.display, fontWeight: 700, fontSize: vertical ? 28 : 24, color: t.text }}>
         {data.title}
       </div>
     </div>

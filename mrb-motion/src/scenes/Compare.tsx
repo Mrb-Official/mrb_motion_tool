@@ -1,99 +1,128 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Background } from "../components/Background";
 import { SceneHeader } from "../components/VideoElements";
+import { snapOut } from "../motion";
 import { resolveTheme, sizes } from "../theme";
-import type { Aspect, BrandConfig, CompareColumn, CompareScene as CompareSceneData } from "../types";
+import type { Aspect, BrandConfig, CompareColumn, CompareScene as CompareData } from "../types";
 
-export const CompareScene: React.FC<{
-  scene: CompareSceneData;
-  aspect: Aspect;
-  brand?: BrandConfig;
-}> = ({ scene, aspect, brand }) => {
+export const CompareScene: React.FC<{ scene: CompareData; aspect: Aspect; brand?: BrandConfig }> = ({
+  scene,
+  aspect,
+  brand,
+}) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const { pad, vertical, square } = sizes(aspect);
   const t = resolveTheme(brand);
-  const vsPop = spring({ frame: frame - 12, fps, config: { damping: 14, stiffness: 140 } });
+  const showVs = !vertical && Boolean(scene.right.highlight || scene.left.highlight);
+  const vsPop = snapOut((frame - 10) / 10);
 
-  const renderColumn = (col: CompareColumn, sideIndex: number) => {
-    const enter = spring({
-      frame: frame - (6 + sideIndex * 10),
-      fps,
-      config: { damping: 18, stiffness: 120 },
-    });
+  const renderCard = (col: CompareColumn, side: "left" | "right") => {
+    const enter = snapOut((frame - (side === "left" ? 3 : 8)) / 10);
     const highlight = Boolean(col.highlight);
 
     return (
       <div
         style={{
+          flex: 1,
           opacity: enter,
-          transform: `translateY(${interpolate(enter, [0, 1], [32, 0])}px)`,
-          background: highlight ? "#FFFFFF" : "#F5F4EE",
-          border: highlight ? `3px solid ${t.clay}` : "none",
-          borderBottom: highlight ? `9px solid ${t.clayDark}` : "none",
-          borderRadius: 30,
-          padding: vertical ? "36px 32px" : square ? "30px 28px" : "42px 38px",
+          transform: `translateY(${interpolate(enter, [0, 1], [18, 0])}px)`,
+          background: "#FFFFFF",
+          border: `2.5px solid ${highlight ? t.clay : t.line}`,
+          borderRadius: 24,
+          overflow: "hidden",
           display: "flex",
           flexDirection: "column",
-          gap: vertical ? 20 : 22,
-          boxShadow: highlight ? "0 24px 50px -28px rgba(31,30,29,.22)" : undefined,
         }}
       >
         <div
           style={{
-            fontFamily: t.fonts.display,
-            fontWeight: 800,
-            fontSize: vertical ? 44 : square ? 34 : 42,
-            color: highlight ? t.clayDark : t.muted,
+            background: highlight ? "#FDF3EE" : "#F4F2EA",
+            borderBottom: `2px solid ${highlight ? t.clay : t.line}`,
+            padding: vertical ? "18px 26px" : square ? "16px 22px" : "20px 28px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 12,
           }}
         >
-          {col.label}
+          <div
+            style={{
+              fontFamily: t.fonts.display,
+              fontWeight: 800,
+              fontSize: vertical ? 32 : square ? 26 : 32,
+              letterSpacing: "-0.02em",
+              color: highlight ? t.clayDark : t.text,
+            }}
+          >
+            {col.label}
+          </div>
+          {col.badge ? (
+            <div
+              style={{
+                background: highlight ? t.clay : t.charcoal,
+                color: "#FFFFFF",
+                fontFamily: t.fonts.display,
+                fontWeight: 700,
+                fontSize: vertical ? 18 : 16,
+                padding: "5px 12px",
+                borderRadius: 8,
+                letterSpacing: "0.04em",
+                textTransform: "uppercase",
+              }}
+            >
+              {col.badge}
+            </div>
+          ) : null}
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: vertical ? 18 : 18 }}>
-          {col.points.slice(0, 3).map((pt, idx) => {
-            const rp = spring({
-              frame: frame - (14 + sideIndex * 8 + idx * 6),
-              fps,
-              config: { damping: 200 },
-              durationInFrames: 18,
-            });
+        <div
+          style={{
+            padding: vertical ? "24px 26px 28px" : square ? "22px 22px" : "28px 28px 32px",
+            display: "flex",
+            flexDirection: "column",
+            gap: vertical ? 18 : square ? 14 : 20,
+          }}
+        >
+          {col.points.slice(0, 4).map((pt, i) => {
+            const p = snapOut((frame - (10 + i * 4)) / 10);
             return (
               <div
-                key={idx}
+                key={i}
                 style={{
                   display: "flex",
-                  alignItems: "center",
-                  gap: 18,
-                  opacity: rp,
-                  transform: `translateX(${interpolate(rp, [0, 1], [-18, 0])}px)`,
+                  alignItems: "flex-start",
+                  gap: 14,
+                  opacity: p,
+                  transform: `translateX(${interpolate(p, [0, 1], [-12, 0])}px)`,
                 }}
               >
-                <div
+                <span
                   style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: 10,
-                    flexShrink: 0,
-                    background: highlight ? t.clay : "#DFDCD2",
+                    flex: "0 0 auto",
+                    width: 28,
+                    height: 28,
+                    borderRadius: 8,
+                    background: highlight ? t.clay : "#F4F2EA",
                     color: highlight ? "#FFFFFF" : t.muted,
                     fontFamily: t.fonts.display,
                     fontWeight: 800,
-                    fontSize: 20,
+                    fontSize: 16,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    marginTop: 4,
                   }}
                 >
-                  {highlight ? "✓" : "✕"}
-                </div>
+                  {highlight ? "✓" : "—"}
+                </span>
                 <div
                   style={{
-                    fontSize: vertical ? 36 : square ? 27 : 34,
-                    lineHeight: 1.25,
+                    fontFamily: t.fonts.display,
+                    fontWeight: highlight ? 700 : 600,
+                    fontSize: vertical ? 28 : square ? 22 : 26,
+                    lineHeight: 1.32,
                     color: highlight ? t.text : t.muted,
-                    fontWeight: highlight ? 700 : 500,
                   }}
                 >
                   {pt}
@@ -112,41 +141,42 @@ export const CompareScene: React.FC<{
         style={{
           justifyContent: "center",
           padding: `0 ${pad}px`,
-          paddingBottom: vertical ? 90 : 70,
+          paddingBottom: vertical ? 70 : 40,
         }}
       >
         <SceneHeader title={scene.title} aspect={aspect} brand={brand} />
 
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: vertical ? "1fr" : "1fr 1fr",
-            gap: vertical ? 30 : square ? 24 : 40,
             position: "relative",
+            display: "flex",
+            flexDirection: vertical ? "column" : "row",
+            gap: vertical ? 22 : 28,
+            alignItems: "stretch",
           }}
         >
-          {renderColumn(scene.left, 0)}
-          {renderColumn(scene.right, 1)}
+          {renderCard(scene.left, "left")}
+          {renderCard(scene.right, "right")}
 
-          {!vertical ? (
+          {showVs ? (
             <div
               style={{
                 position: "absolute",
                 left: "50%",
                 top: "50%",
                 transform: `translate(-50%, -50%) scale(${vsPop})`,
-                width: 66,
-                height: 66,
+                width: 56,
+                height: 56,
                 borderRadius: "50%",
-                background: t.charcoal,
-                color: "#FFFFFF",
+                background: "#FFFFFF",
+                border: `2.5px solid ${t.line}`,
+                color: t.charcoal,
                 fontFamily: t.fonts.display,
                 fontWeight: 800,
-                fontSize: 24,
+                fontSize: 19,
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                boxShadow: "0 14px 28px -12px rgba(31,30,29,.4)",
               }}
             >
               VS

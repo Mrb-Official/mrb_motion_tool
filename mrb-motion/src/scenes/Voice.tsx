@@ -27,8 +27,9 @@ export const VoiceScene: React.FC<{
           <div
             style={{
               width: "100%",
-              background: "#F7F6F1",
-              borderRadius: 32,
+              background: "#FFFFFF",
+              border: `2.5px solid ${t.line}`,
+              borderRadius: 24,
               padding: vertical ? "44px 28px" : "50px 44px",
               display: "flex",
               flexDirection: "column",
@@ -66,13 +67,12 @@ export const VoiceScene: React.FC<{
                   style={{
                     background: "#FFFFFF",
                     border: `2.5px solid ${t.line}`,
-                    borderBottom: "6px solid #D3CEC0",
-                    borderRadius: 20,
-                    padding: "20px 18px",
+                    borderRadius: 18,
+                    padding: "18px 18px",
                     textAlign: "center",
                     fontFamily: t.fonts.display,
-                    fontWeight: 800,
-                    fontSize: vertical ? 26 : 28,
+                    fontWeight: 700,
+                    fontSize: vertical ? 26 : 26,
                     color: t.text,
                   }}
                 >

@@ -44,8 +44,9 @@ export const AssetsScene: React.FC<{
               exitFrames={9}
               durationInFrames={scene.durationInFrames}
               style={{
-                background: "#F7F6F1",
-                borderRadius: 28,
+                background: "#FFFFFF",
+                border: `2.5px solid ${t.line}`,
+                borderRadius: 24,
                 padding: vertical ? "28px 24px" : square ? "24px 22px" : "30px 28px",
                 display: "flex",
                 flexDirection: "column",
@@ -58,8 +59,9 @@ export const AssetsScene: React.FC<{
                 style={{
                   width: vertical ? 132 : square ? 112 : 140,
                   height: vertical ? 132 : square ? 112 : 140,
-                  borderRadius: 26,
-                  background: "#FFFFFF",
+                  borderRadius: 22,
+                  background: "#F4F2EA",
+                  border: `2px solid ${t.line}`,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",

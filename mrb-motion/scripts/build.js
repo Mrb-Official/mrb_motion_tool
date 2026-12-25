@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const { spawn, spawnSync } = require("child_process");
 const { ROOT, isWin, q, run, ffmpeg, audioDuration, ensureDeps } = require("./lib");
-const { ASPECTS, LANG_PRESETS, loadBrand, resolveImageRef, slugify, validateScript } = require("./schema");
+const { ASPECTS, FLOW_OVERLAP, LANG_PRESETS, computeTotalFrames, loadBrand, resolveImageRef, slugify, validateScript } = require("./schema");
 const { runQualityGuard, resolveSfxPath } = require("./quality-guard");
 const { generateUploadPack } = require("./upload-pack");
 const ui = require("./ui");
@@ -82,8 +82,9 @@ const elapsed = () => `${Math.round((Date.now() - t0) / 1000)}s`;
 
   // ---------- 2. auto setup ----------
   ui.say(ui.pick(ui.phrases.deps));
-  const deps = ensureDeps((m) => ui.note(m), { needPython: !NO_VOICE });
+  const deps = ensureDeps((m) => ui.note(m), { needVoice: !NO_VOICE });
   if (deps.error) fail(deps.error);
+  const voiceMode = deps.voiceMode;
   const python = deps.python;
 
   // ---------- 3. voice + timings + sfx + brand + scene assets ----------
@@ -138,20 +139,31 @@ const elapsed = () => `${Math.round((Date.now() - t0) / 1000)}s`;
     } else {
       const txt = path.join(gen, `scene-${i}.txt`);
       const wjson = path.join(gen, `scene-${i}.words.json`);
+      const rawAudioAbs = path.join(gen, `scene-${i}.raw.mp3`);
       fs.writeFileSync(txt, spoken, "utf8");
-      const r = run(python, [
-        path.join(__dirname, "voice.py"),
+      const ttsArgs = [
+        path.join(__dirname, voiceMode === "node" ? "voice.js" : "voice.py"),
         "--text-file", txt,
         "--voice", voice,
         "--rate", rate,
-        "--out-audio", audioAbs,
+        "--out-audio", rawAudioAbs,
         "--out-words", wjson,
-      ]);
+      ];
+      const r = run(voiceMode === "node" ? process.execPath : python, ttsArgs);
       if (r.status !== 0)
         fail(
           `The voice failed on scene ${i + 1}.\n${(r.stderr || "").trim()}\n` +
             "The voice needs an internet connection. Check it and the voice name, then run again."
         );
+      const norm = ffmpeg([
+        "-y", "-v", "error", "-i", rawAudioAbs,
+        "-af", "loudnorm=I=-14:TP=-1.5:LRA=8",
+        "-c:a", "libmp3lame", "-q:a", "2", audioAbs,
+      ]);
+      if (norm.status !== 0 || !fs.existsSync(audioAbs)) {
+        fs.copyFileSync(rawAudioAbs, audioAbs);
+      }
+      fs.rmSync(rawAudioAbs, { force: true });
       duration = audioDuration(audioAbs);
       if (!duration) fail(`Could not read the audio length of scene ${i + 1}.`);
       try {
@@ -217,6 +229,8 @@ const elapsed = () => `${Math.round((Date.now() - t0) / 1000)}s`;
   }
 
   // ---------- 6. props per format ----------
+  const continuousFlow = script.continuousFlow !== false;
+  const flowOverlap = Number.isFinite(script.flowOverlap) ? script.flowOverlap : FLOW_OVERLAP;
   const propsByAspect = {};
   formats.forEach((aspect) => {
     const props = {
@@ -227,6 +241,8 @@ const elapsed = () => `${Math.round((Date.now() - t0) / 1000)}s`;
       brand: resolvedBrand,
       showOverlay: script.showOverlay !== false,
       showSafeZones: SAFE_ZONES || Boolean(script.showSafeZones),
+      continuousFlow,
+      flowOverlap,
       scenes,
     };
     const file = path.join(gen, `props-${aspect.replace(":", "x")}.json`);
@@ -236,7 +252,7 @@ const elapsed = () => `${Math.round((Date.now() - t0) / 1000)}s`;
 
   const primaryPropsPath = path.join(gen, "props.json");
   fs.copyFileSync(propsByAspect[primaryAspect] || propsByAspect[formats[0]], primaryPropsPath);
-  const totalFrames = scenes.reduce((a, s) => a + s.durationInFrames, 0);
+  const totalFrames = computeTotalFrames(scenes, continuousFlow, flowOverlap);
   const totalSec = totalFrames / fps;
 
   if (NO_RENDER) {

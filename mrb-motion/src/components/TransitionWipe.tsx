@@ -1,10 +1,10 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { snapIn, snapOut } from "../motion";
+import { expoInOut, snapIn, snapOut } from "../motion";
 import { resolveTheme } from "../theme";
 import type { BrandConfig } from "../types";
 
-export type TransitionWipeVariant = "slash" | "shutters" | "iris" | "whip";
+export type TransitionWipeVariant = "slash" | "shutters" | "iris" | "whip" | "curtain";
 
 export type TransitionWipeProps = {
   variant?: TransitionWipeVariant;
@@ -16,7 +16,7 @@ export type TransitionWipeProps = {
   brand?: BrandConfig;
 };
 
-/** 3. Fast scene-to-scene geometric transition overlay (`slash`, `shutters`, `iris`, `whip`). */
+/** Fast geometric scene transition overlay (`curtain`, `slash`, `shutters`, `iris`, `whip`). */
 export const TransitionWipe: React.FC<TransitionWipeProps> = ({
   variant = "slash",
   inFrames = 14,
@@ -36,10 +36,29 @@ export const TransitionWipe: React.FC<TransitionWipeProps> = ({
   if (!isOpening && !isClosing) return null;
 
   const p = isOpening
-    ? 1 - snapOut(frame / Math.max(1, inFrames)) // 1 -> 0 (uncover)
-    : snapIn((frame - outStart) / Math.max(1, outFrames)); // 0 -> 1 (cover)
+    ? 1 - snapOut(frame / Math.max(1, inFrames))
+    : snapIn((frame - outStart) / Math.max(1, outFrames));
 
   if (p <= 0.001) return null;
+
+  if (variant === "curtain") {
+    const prog = isOpening
+      ? expoInOut(frame / Math.max(1, inFrames))
+      : expoInOut((frame - outStart) / Math.max(1, outFrames));
+    const xPct = isOpening ? interpolate(prog, [0, 1], [0, -102]) : interpolate(prog, [0, 1], [102, 0]);
+    return (
+      <AbsoluteFill style={{ pointerEvents: "none", zIndex: 40, overflow: "hidden" }}>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: fill,
+            transform: `translate3d(${xPct}%, 0, 0)`,
+          }}
+        />
+      </AbsoluteFill>
+    );
+  }
 
   if (variant === "shutters") {
     const h = p * 52;

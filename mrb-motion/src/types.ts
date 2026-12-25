@@ -3,15 +3,16 @@ import type { RoadmapMilestone } from "./components/RoadmapTrack";
 import type { SpeechBubbleItem } from "./components/SpeechBubbles";
 import type { ToastItem } from "./components/ToastStack";
 import type { TransitionWipeVariant } from "./components/TransitionWipe";
-import type { SnapPreset } from "./motion";
+import type { MoMode } from "./components/Mo";
+import type { FlowStyle, SnapPreset } from "./motion";
 
-export type { CalloutPointerVariant, RoadmapMilestone, SpeechBubbleItem, ToastItem, TransitionWipeVariant };
+export type { CalloutPointerVariant, FlowStyle, MoMode, RoadmapMilestone, SpeechBubbleItem, ToastItem, TransitionWipeVariant };
 
 export type Aspect = "16:9" | "9:16" | "1:1";
 
 export type Word = { text: string; start: number; end: number };
 
-export type HighlightStyle = "marker" | "underline" | "box" | "pill" | "strike" | "bracket";
+export type HighlightStyle = "marker" | "underline" | "box" | "pill" | "strike" | "bracket" | "accent";
 
 export type KineticTextPreset =
   | "mask-reveal"
@@ -65,6 +66,8 @@ type Base = {
   sfx?: string | null;
   /** optional fast-in/direct-stop motion preset */
   motion?: SnapPreset;
+  /** continuous cross-scene camera transition */
+  flow?: FlowStyle;
   /** optional geometric scene transition wipe */
   transition?: TransitionWipeVariant;
   /** optional inline highlight style for {{phrase}} markers */
@@ -81,12 +84,15 @@ export type TitleScene = Base & {
   kicker?: string;
   title: string;
   subtitle?: string;
+  moMode?: MoMode;
+  horizon?: boolean;
 };
 
 export type BulletsScene = Base & {
   type: "bullets";
   title: string;
   bullets: string[];
+  variant?: "check" | "card";
 };
 
 export type CtaScene = Base & {
@@ -94,6 +100,7 @@ export type CtaScene = Base & {
   title: string;
   subtitle?: string;
   button?: string;
+  horizon?: boolean;
 };
 
 export type StatScene = Base & {
@@ -170,6 +177,7 @@ export type CodeScene = Base & {
   mode?: "terminal" | "code";
   lines: CodeLine[];
   highlightLine?: number;
+  progress?: boolean;
   output?: string;
 };
 
@@ -214,7 +222,7 @@ export type BrowserScene = Base & {
   type: "browser";
   title: string;
   viewport?: BrowserViewportPreset;
-  mode?: "single" | "compare-viewports";
+  mode?: "single" | "compare-viewports" | "trio";
   url?: string;
   liveUrl?: string;
   screenshot?: string | null;
@@ -345,5 +353,7 @@ export type VideoProps = {
   brand?: BrandConfig;
   showOverlay?: boolean;
   showSafeZones?: boolean;
+  continuousFlow?: boolean;
+  flowOverlap?: number;
   scenes: Scene[];
 };

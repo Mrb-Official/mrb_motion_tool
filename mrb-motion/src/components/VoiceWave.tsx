@@ -23,7 +23,7 @@ export const VoiceWave: React.FC<VoiceWaveProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const t = resolveTheme(brand);
-  const colors = [t.clay, t.clayDark, t.charcoal, t.amber, t.violet];
+  const colors = [t.clay, t.clayDark, t.charcoal, "#9E978B"];
 
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap, height }}>

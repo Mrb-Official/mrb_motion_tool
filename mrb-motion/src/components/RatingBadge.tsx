@@ -33,8 +33,7 @@ export const RatingBadge: React.FC<RatingBadgeProps> = ({
         transform: `scale(${0.9 + 0.1 * cardP})`,
         background: "#FFFFFF",
         border: `2.5px solid ${t.line}`,
-        borderBottom: `8px solid #D3CEC0`,
-        borderRadius: 28,
+        borderRadius: 24,
         padding: compact ? "22px 26px" : "26px 34px",
         display: "inline-flex",
         flexDirection: "column",
@@ -50,7 +49,7 @@ export const RatingBadge: React.FC<RatingBadgeProps> = ({
               width={compact ? 36 : 44}
               height={compact ? 36 : 44}
               viewBox="0 0 24 24"
-              fill={t.amber}
+              fill={t.clay}
               style={{ transform: `scale(${sp})`, opacity: sp }}
             >
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />

@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import defaultBrand from "../brand.json";
 import { Video } from "./Video";
+import { FLOW_OVERLAP, computeFlowTimeline } from "./motion";
 import { sizes } from "./theme";
 import type { Aspect, BrandConfig, MusicSegment, Scene, VideoProps } from "./types";
 
@@ -19,6 +20,7 @@ const defaultProps: VideoProps = {
   brand: defaultBrand as BrandConfig,
   showOverlay: true,
   showSafeZones: false,
+  continuousFlow: true,
   scenes: [
     {
       ...base(120),
@@ -26,6 +28,86 @@ const defaultProps: VideoProps = {
       title: "Type one line. Get a video.",
     },
   ],
+};
+
+/** Exact Ideal Reel (9:16 Hindi Female SwaraNeural + non-repeating Scene 4 multi-format trio). */
+const idealReelHindiScenes: Scene[] = [
+  {
+    words: [],
+    audio: "assets/voice/ideal-reel/scene-0.mp3",
+    durationInFrames: 119,
+    type: "title",
+    title: "Editing one video\n{{takes hours.}}",
+    highlight: "strike",
+    moMode: "run",
+    flow: "curtain",
+    sfx: "assets/sfx/whoosh.wav",
+  },
+  {
+    words: [],
+    audio: "assets/voice/ideal-reel/scene-1.mp3",
+    durationInFrames: 111,
+    type: "title",
+    title: "What if {{one line}}\ndid it all?",
+    highlight: "accent",
+    moMode: "hop",
+    flow: "curtain",
+    sfx: "assets/sfx/tap-pop.wav",
+  },
+  {
+    words: [],
+    audio: "assets/voice/ideal-reel/scene-2.mp3",
+    durationInFrames: 277,
+    type: "code",
+    title: "One line in.\n{{Video out.}}",
+    highlight: "accent",
+    mode: "terminal",
+    filename: "mrb-motion",
+    progress: true,
+    output: "Saved to out/video.mp4",
+    lines: [
+      { text: "> /video why Remotion beats screen recording", kind: "prompt" },
+      { text: "Writing script   7 scenes", kind: "ok" },
+      { text: "Recording voice  Hindi, 42 s", kind: "ok" },
+      { text: "Timing captions to the voice", kind: "ok" },
+      { text: "Rendering  1920x1080", kind: "ok" },
+    ],
+    flow: "curtain",
+    sfx: "assets/sfx/key-burst.wav",
+  },
+  {
+    words: [],
+    audio: "assets/voice/ideal-reel/scene-3.mp3",
+    durationInFrames: 221,
+    type: "browser",
+    title: "One script.\n{{Every format.}}",
+    mode: "trio",
+    highlight: "accent",
+    flow: "curtain",
+    sfx: "assets/sfx/ping.wav",
+  },
+  {
+    words: [],
+    audio: "assets/voice/ideal-reel/scene-4.mp3",
+    durationInFrames: 226,
+    type: "cta",
+    title: "Type one line.\nGet a finished video.",
+    subtitle: "Link in bio",
+    button: "Join the waitlist",
+    sfx: "assets/sfx/level-up.wav",
+  },
+];
+
+const idealReelProps: VideoProps = {
+  aspect: "9:16",
+  fps: 30,
+  captions: false,
+  music: "assets/music/chiptune-arcade.mp3",
+  brand: { ...(defaultBrand as BrandConfig), watermark: false },
+  showOverlay: false,
+  showSafeZones: false,
+  continuousFlow: true,
+  scenes: idealReelHindiScenes,
 };
 
 const v3ShowcaseScenes: Scene[] = [
@@ -39,17 +121,18 @@ const v3ShowcaseScenes: Scene[] = [
     browserBullets: ["16:9 YouTube", "9:16 Reels", "1:1 Feed"],
     browserCta: "Generate Video",
     highlight: "marker",
+    flow: "whip-left",
     sfx: "assets/sfx/tap-pop.wav",
   },
   {
     ...base(120),
     type: "prompt",
     title: "Search Input & Before/After Wipe",
-    transition: "slash",
     query: "/video launch product demo",
     buttonLabel: "Create",
     before: { title: "BEFORE: Raw Text", subtitle: "Plain script with zero motion" },
     after: { title: "AFTER: Finished Video", subtitle: "Voice + Captions + MP4" },
+    flow: "crane-up",
     sfx: "assets/sfx/key-tap.wav",
   },
   {
@@ -65,22 +148,23 @@ const v3ShowcaseScenes: Scene[] = [
       { speaker: "user", side: "right", text: "Need 3 reels today!" },
       { speaker: "mo", side: "left", text: "All 3 formats ready!" },
     ],
+    flow: "zoom-morph",
     sfx: "assets/sfx/ping.wav",
   },
   {
     ...base(110),
     type: "offer",
     title: "Flip Counter, Stars & Stamps",
-    steps: ["₹4,999", "₹1,999", "₹999"],
-    stamps: ["SAVE 80%", "APPROVED"],
+    steps: ["₹4,999", "₹999", "₹299"],
+    stamps: ["LIFETIME ACCESS", "1-TIME PAY"],
     rating: { score: "4.9", label: "Verified Creators", stars: 5 },
+    flow: "curtain",
     sfx: "assets/sfx/thud.wav",
   },
   {
     ...base(115),
     type: "roadmap",
     title: "Milestone Line & Callout Arrows",
-    transition: "shutters",
     milestones: [
       { tag: "Q1", title: "Core V1" },
       { tag: "Q2", title: "Templates" },
@@ -89,13 +173,13 @@ const v3ShowcaseScenes: Scene[] = [
     ],
     callout: "curved-arrow",
     calloutLabel: "Next Launch!",
+    flow: "whip-right",
     sfx: "assets/sfx/whoosh.wav",
   },
   {
     ...base(115),
     type: "voice",
     title: "Voice Wave & New SFX Pack",
-    transition: "iris",
     badgeLabel: "LIVE AUDIO PACK",
     tags: ["key-tap", "shutter", "thud", "ping"],
     sfx: "assets/sfx/shutter.wav",
@@ -103,8 +187,8 @@ const v3ShowcaseScenes: Scene[] = [
 ];
 
 const v3MusicSegments: MusicSegment[] = [
-  { from: 0, durationInFrames: 350, src: "assets/music/ambient-tech.mp3" },
-  { from: 350, durationInFrames: 340, src: "assets/music/hype-bass.mp3" },
+  { from: 0, durationInFrames: 330, src: "assets/music/promo-beat.mp3" },
+  { from: 330, durationInFrames: 330, src: "assets/music/chiptune-arcade.mp3" },
 ];
 
 const galleryScenes: Record<string, Scene> = {
@@ -141,18 +225,8 @@ const galleryScenes: Record<string, Scene> = {
       { label: "MRB", value: 4, highlight: true },
     ],
   },
-  Code: {
-    ...base(90),
-    type: "code",
-    title: "One command",
-    mode: "terminal",
-    highlightLine: 1,
-    lines: [
-      { text: "> /video launch --all", kind: "prompt" },
-      { text: "16:9 + 9:16 + 1:1", kind: "ok" },
-      { text: "Upload pack ready", kind: "ok" },
-    ],
-  },
+  Code: idealReelHindiScenes[2],
+  "Format-Trio": idealReelHindiScenes[3],
   "Phone-Realistic": {
     ...base(105),
     type: "phone",
@@ -242,12 +316,12 @@ const galleryScenes: Record<string, Scene> = {
 const metaFromProps = ({ props }: { props: Record<string, unknown> }) => {
   const p = props as unknown as VideoProps;
   const s = sizes(p.aspect);
-  const total = p.scenes.reduce((a, sc) => a + sc.durationInFrames, 0);
+  const { totalFrames } = computeFlowTimeline(p.scenes, p.continuousFlow !== false, p.flowOverlap ?? FLOW_OVERLAP);
   return {
     width: s.width,
     height: s.height,
     fps: p.fps,
-    durationInFrames: Math.max(30, total),
+    durationInFrames: totalFrames,
   };
 };
 
@@ -259,6 +333,7 @@ const singleProps = (scene: Scene): VideoProps => ({
   brand: defaultBrand as BrandConfig,
   showOverlay: true,
   showSafeZones: false,
+  continuousFlow: false,
   scenes: [scene],
 });
 
@@ -271,6 +346,7 @@ const showcaseProps = (aspect: Aspect): VideoProps => ({
   brand: defaultBrand as BrandConfig,
   showOverlay: true,
   showSafeZones: false,
+  continuousFlow: true,
   scenes: v3ShowcaseScenes,
 });
 
@@ -287,12 +363,22 @@ export const RemotionRoot: React.FC = () => (
       calculateMetadata={metaFromProps}
     />
     <Composition
+      id="IdealReel-Hindi-Female"
+      component={Video}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={computeFlowTimeline(idealReelHindiScenes, true).totalFrames}
+      defaultProps={idealReelProps}
+      calculateMetadata={metaFromProps}
+    />
+    <Composition
       id="Showcase-V3"
       component={Video}
       width={1920}
       height={1080}
       fps={30}
-      durationInFrames={690}
+      durationInFrames={computeFlowTimeline(v3ShowcaseScenes, true).totalFrames}
       defaultProps={showcaseProps("16:9")}
       calculateMetadata={metaFromProps}
     />
@@ -302,7 +388,7 @@ export const RemotionRoot: React.FC = () => (
       width={1080}
       height={1920}
       fps={30}
-      durationInFrames={690}
+      durationInFrames={computeFlowTimeline(v3ShowcaseScenes, true).totalFrames}
       defaultProps={showcaseProps("9:16")}
       calculateMetadata={metaFromProps}
     />
@@ -312,7 +398,7 @@ export const RemotionRoot: React.FC = () => (
       width={1080}
       height={1080}
       fps={30}
-      durationInFrames={690}
+      durationInFrames={computeFlowTimeline(v3ShowcaseScenes, true).totalFrames}
       defaultProps={showcaseProps("1:1")}
       calculateMetadata={metaFromProps}
     />

@@ -45,7 +45,7 @@ export const PromptScene: React.FC<{
                 style={{
                   width: "100%",
                   height: "100%",
-                  background: "#F5F4EE",
+                  background: "#F4F2EA",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "center",
@@ -57,7 +57,9 @@ export const PromptScene: React.FC<{
                   {scene.before?.title || "BEFORE"}
                 </div>
                 {scene.before?.subtitle ? (
-                  <div style={{ fontSize: vertical ? 26 : 32, color: t.muted }}>{scene.before.subtitle}</div>
+                  <div style={{ fontFamily: t.fonts.display, fontWeight: 600, fontSize: vertical ? 24 : 30, color: t.muted }}>
+                    {scene.before.subtitle}
+                  </div>
                 ) : null}
               </div>
             }
@@ -78,7 +80,9 @@ export const PromptScene: React.FC<{
                     {scene.after?.title || "AFTER"}
                   </div>
                   {scene.after?.subtitle ? (
-                    <div style={{ fontSize: vertical ? 26 : 34, fontWeight: 700, color: t.text }}>{scene.after.subtitle}</div>
+                    <div style={{ fontFamily: t.fonts.display, fontSize: vertical ? 24 : 32, fontWeight: 700, color: t.text }}>
+                      {scene.after.subtitle}
+                    </div>
                   ) : null}
                 </div>
                 {!vertical ? <Img src={staticFile("assets/stickers/mo-rocket.svg")} style={{ width: 150, height: 150 }} /> : null}

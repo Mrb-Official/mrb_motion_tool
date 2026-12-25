@@ -4,9 +4,8 @@ import { Background } from "../components/Background";
 import { KineticText } from "../components/KineticText";
 import { Mo } from "../components/Mo";
 import { HighlightedText } from "../components/TextHighlighter";
-import { titleSize } from "../components/fit";
-import { snapOut } from "../motion";
-import { hexToRgba, resolveTheme, sizes } from "../theme";
+import { expoOut, snapOut } from "../motion";
+import { resolveTheme, sizes } from "../theme";
 import type { Aspect, BrandConfig, TitleScene as TitleData } from "../types";
 
 export const TitleScene: React.FC<{ scene: TitleData; aspect: Aspect; brand?: BrandConfig }> = ({
@@ -16,31 +15,44 @@ export const TitleScene: React.FC<{ scene: TitleData; aspect: Aspect; brand?: Br
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { pad, vertical, square } = sizes(aspect);
+  const { width, pad, vertical, square } = sizes(aspect);
   const t = resolveTheme(brand);
 
   const hasFastMotion = Boolean(scene.motion || scene.textMotion || scene.highlight);
   const enter = (delay: number) =>
     hasFastMotion
-      ? snapOut((frame - delay) / 12)
+      ? snapOut((frame - delay) / 10)
       : spring({ frame: frame - delay, fps, config: { damping: 18, stiffness: 120 } });
-  const rise = (delay: number) => interpolate(enter(delay), [0, 1], [44, 0]);
-  const line = enter(8);
-  const out = interpolate(frame, [scene.durationInFrames - 8, scene.durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-  });
-  const pulse = 1 + Math.sin(frame / 14) * 0.04;
-  const computedFontSize = titleSize(scene.title.replace(/\{\{|\}\}/g, ""), vertical) * (vertical ? 1.08 : square ? 0.92 : 1.08);
+  const rise = (delay: number) => interpolate(enter(delay), [0, 1], [28, 0]);
+  const cleanTitle = scene.title.replace(/\{\{|\}\}/g, "");
+  const fontSize = vertical
+    ? cleanTitle.length > 36
+      ? 60
+      : 68
+    : square
+      ? 54
+      : 68;
   const hasInlineHighlight = /\{\{[^}]+\}\}/.test(scene.title);
+
+  // Horizon line sits at ~56% from top in 9:16 (bottom 840px) matching the ideal MRB Motion reel
+  const moMode = scene.moMode || (scene.highlight === "strike" ? "run" : "hop");
+  const showHorizon = scene.horizon !== false;
+  const horizonBottom = vertical ? 840 : square ? 210 : 220;
+  const moSize = vertical ? 270 : square ? 185 : 210;
+
+  const runProgress = Math.min(1, frame / Math.max(45, scene.durationInFrames - 6));
+  const runX = interpolate(runProgress, [0, 1], [-moSize, width + 40]);
+  const hopEntry = expoOut((frame - 2) / 14);
+  const hopOffset = (1 - hopEntry) * -70;
 
   return (
     <Background brand={brand}>
       <AbsoluteFill
         style={{
-          justifyContent: "center",
+          justifyContent: "flex-end",
+          alignItems: "center",
           padding: `0 ${pad}px`,
-          opacity: out,
-          paddingBottom: vertical ? 150 : square ? 70 : 80,
+          paddingBottom: horizonBottom + (vertical ? 340 : square ? 170 : 190),
         }}
       >
         {scene.textMotion && !hasInlineHighlight ? (
@@ -48,81 +60,66 @@ export const TitleScene: React.FC<{ scene: TitleData; aspect: Aspect; brand?: Br
             text={scene.title}
             preset={scene.textMotion}
             durationInFrames={scene.durationInFrames}
-            fontSize={computedFontSize}
+            fontSize={fontSize}
             brand={brand}
-            style={{ maxWidth: vertical ? 920 : 1220 }}
+            style={{ maxWidth: vertical ? 940 : 1280, textAlign: "center", whiteSpace: "pre-line" }}
           />
         ) : (
           <div
             style={{
               fontFamily: t.fonts.display,
-              fontWeight: 800,
-              fontSize: computedFontSize,
-              lineHeight: 1.03,
-              letterSpacing: "-0.035em",
+              fontWeight: 700,
+              fontSize,
+              lineHeight: 1.32,
+              letterSpacing: "-0.025em",
               color: t.text,
-              maxWidth: vertical ? 920 : 1220,
-              opacity: enter(2),
-              transform: `translateY(${rise(2)}px)`,
+              maxWidth: vertical ? 940 : 1280,
+              textAlign: "center",
+              whiteSpace: "pre-line",
+              opacity: enter(0),
+              transform: `translateY(${rise(0)}px)`,
             }}
           >
             {hasInlineHighlight ? (
-              <HighlightedText text={scene.title} variant={scene.highlight || "marker"} delay={10} brand={brand} />
+              <HighlightedText
+                text={scene.title}
+                variant={scene.highlight || "accent"}
+                delay={Math.max(12, Math.floor(scene.durationInFrames * 0.45))}
+                brand={brand}
+              />
             ) : (
               scene.title
             )}
           </div>
         )}
-
-        <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 42 }}>
-          <div
-            style={{
-              height: 12,
-              width: (vertical ? 240 : 280) * line,
-              background: t.clay,
-              borderRadius: 6,
-            }}
-          />
-          <div
-            style={{
-              width: 18,
-              height: 18,
-              borderRadius: 4,
-              background: t.amber,
-              transform: `scale(${enter(12)}) rotate(45deg)`,
-            }}
-          />
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: "50%",
-              background: t.violet,
-              transform: `scale(${enter(15)})`,
-            }}
-          />
-        </div>
       </AbsoluteFill>
+
+      {showHorizon ? (
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: horizonBottom,
+            height: 2,
+            background: t.line,
+          }}
+        />
+      ) : null}
 
       <div
         style={{
           position: "absolute",
-          right: vertical ? pad : pad + 20,
-          bottom: vertical ? 140 : square ? 90 : 120,
-          opacity: out * enter(10),
-          transform: `scale(${enter(10)})`,
+          bottom: horizonBottom - 8,
+          left: moMode === "run" ? 0 : "50%",
+          transform:
+            moMode === "run"
+              ? `translate3d(${runX}px, 0, 0)`
+              : `translate3d(-50%, ${hopOffset}px, 0)`,
+          opacity: moMode === "run" ? 1 : enter(2),
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            inset: -28,
-            borderRadius: "50%",
-            border: `4px dashed ${hexToRgba(t.clay, 0.32)}`,
-            transform: `scale(${pulse}) rotate(${frame}deg)`,
-          }}
-        />
-        <Mo size={vertical ? 240 : square ? 200 : 280} />
+        <Mo size={moSize} mode={moMode} showGroundShadow={false} />
       </div>
     </Background>
   );

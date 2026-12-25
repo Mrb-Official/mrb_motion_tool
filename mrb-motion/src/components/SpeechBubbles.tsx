@@ -52,16 +52,16 @@ export const SpeechBubbles: React.FC<SpeechBubblesProps> = ({
             {!isRight && item.speaker === "mo" ? <Mo size={compact ? 56 : 70} /> : null}
             <div
               style={{
-                background: isRight ? t.charcoal : "#F7F6F1",
+                background: isRight ? t.charcoal : "#FFFFFF",
                 color: isRight ? "#FFFFFF" : t.text,
-                borderBottom: `6px solid ${isRight ? "#141312" : "#D3CEC0"}`,
-                borderRadius: 24,
-                borderBottomLeftRadius: isRight ? 24 : 6,
-                borderBottomRightRadius: isRight ? 6 : 24,
+                border: `2.5px solid ${isRight ? t.charcoal : t.line}`,
+                borderRadius: 22,
+                borderBottomLeftRadius: isRight ? 22 : 6,
+                borderBottomRightRadius: isRight ? 6 : 22,
                 padding: compact ? "16px 22px" : "20px 28px",
-                fontFamily: isRight ? t.fonts.display : t.fonts.body,
+                fontFamily: t.fonts.display,
                 fontWeight: 700,
-                fontSize: compact ? 26 : 32,
+                fontSize: compact ? 26 : 30,
                 lineHeight: 1.25,
                 maxWidth: "82%",
               }}

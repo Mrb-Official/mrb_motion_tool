@@ -2,6 +2,8 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { Background } from "../components/Background";
 import { BrowserWindow } from "../components/BrowserWindow";
+import { Mo } from "../components/Mo";
+import { SnapBox } from "../components/SnapBox";
 import { HighlightedText } from "../components/TextHighlighter";
 import { SceneHeader } from "../components/VideoElements";
 import { resolveTheme, sizes } from "../theme";
@@ -65,7 +67,13 @@ export const BrowserMockContent: React.FC<{
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: compact ? "1fr" : `repeat(${Math.min(3, bullets.length)}, 1fr)`, gap: compact ? 14 : 24 }}>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: compact ? "1fr" : `repeat(${Math.min(3, bullets.length)}, 1fr)`,
+          gap: compact ? 14 : 24,
+        }}
+      >
         {bullets.slice(0, 3).map((item, idx) => (
           <div
             key={idx}
@@ -87,11 +95,123 @@ export const BrowserMockContent: React.FC<{
   );
 };
 
+const TrioFormatsView: React.FC<{ scene: BrowserSceneData; aspect: Aspect; brand?: BrandConfig }> = ({
+  scene,
+  aspect,
+  brand,
+}) => {
+  const { pad, vertical, square } = sizes(aspect);
+  const t = resolveTheme(brand);
+  const horizonBottom = vertical ? 440 : 140;
+  const hasHighlight = /\{\{[^}]+\}\}/.test(scene.title);
+
+  const cards = [
+    { ratio: "16:9", name: "YouTube", w: vertical ? 280 : 340, h: vertical ? 175 : 210, hi: false },
+    { ratio: "9:16", name: "Reels", w: vertical ? 240 : 230, h: vertical ? 390 : 340, hi: true },
+    { ratio: "1:1", name: "LinkedIn", w: vertical ? 230 : 250, h: vertical ? 230 : 250, hi: false },
+  ];
+
+  return (
+    <Background brand={brand}>
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+          padding: `0 ${pad}px`,
+          paddingBottom: vertical ? 310 : 120,
+          gap: vertical ? 54 : 44,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: t.fonts.display,
+            fontWeight: 700,
+            fontSize: vertical ? 64 : square ? 52 : 64,
+            lineHeight: 1.2,
+            letterSpacing: "-0.025em",
+            color: t.text,
+            textAlign: "center",
+            whiteSpace: "pre-line",
+          }}
+        >
+          {hasHighlight ? (
+            <HighlightedText text={scene.title} variant={scene.highlight || "accent"} delay={8} brand={brand} />
+          ) : (
+            scene.title
+          )}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: vertical ? 24 : 38,
+            flexWrap: "nowrap",
+          }}
+        >
+          {cards.map((c, idx) => (
+            <SnapBox
+              key={c.ratio}
+              preset="punch-scale"
+              delay={8 + idx * 8}
+              durationInFrames={scene.durationInFrames}
+              style={{
+                width: c.w,
+                height: c.h,
+                background: c.hi ? t.clay : "#FFFFFF",
+                border: `2.5px solid ${c.hi ? t.clayDark : t.line}`,
+                borderRadius: 24,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 10,
+                padding: 16,
+              }}
+            >
+              <div
+                style={{
+                  fontFamily: t.fonts.display,
+                  fontWeight: 800,
+                  fontSize: vertical ? 44 : 42,
+                  color: c.hi ? "#FFFFFF" : t.clayDark,
+                }}
+              >
+                {c.ratio}
+              </div>
+              <div
+                style={{
+                  fontFamily: t.fonts.display,
+                  fontWeight: 700,
+                  fontSize: vertical ? 26 : 24,
+                  color: c.hi ? "#FFFFFF" : t.text,
+                }}
+              >
+                {c.name}
+              </div>
+            </SnapBox>
+          ))}
+        </div>
+      </AbsoluteFill>
+
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: horizonBottom, height: 2, background: t.line }} />
+      <div style={{ position: "absolute", left: "50%", bottom: horizonBottom - 8, transform: "translateX(-50%)" }}>
+        <Mo size={vertical ? 235 : 165} mode="hop" showGroundShadow={false} />
+      </div>
+    </Background>
+  );
+};
+
 export const BrowserScene: React.FC<{
   scene: BrowserSceneData;
   aspect: Aspect;
   brand?: BrandConfig;
 }> = ({ scene, aspect, brand }) => {
+  if (scene.mode === "trio") {
+    return <TrioFormatsView scene={scene} aspect={aspect} brand={brand} />;
+  }
+
   const { pad, vertical, square } = sizes(aspect);
   const compareMode = scene.mode === "compare-viewports";
   const viewport = scene.viewport || (vertical ? "mobile" : "desktop");
@@ -138,7 +258,7 @@ export const BrowserScene: React.FC<{
               displayWidth={vertical ? 920 : square ? 540 : 1080}
               url={scene.url || "https://mrb.motion"}
               liveUrl={scene.liveUrl}
-              chrome={scene.chrome || "standard"}
+              chrome={scene.chrome || "minimal"}
               motion={scene.motion || "whip-right"}
               durationInFrames={scene.durationInFrames}
               brand={brand}
@@ -181,7 +301,7 @@ export const BrowserScene: React.FC<{
               displayWidth={vertical ? (viewport === "mobile" ? 420 : 920) : square ? 820 : viewport === "mobile" ? 420 : 1120}
               url={scene.url || "https://mrb.motion"}
               liveUrl={scene.liveUrl}
-              chrome={scene.chrome || "standard"}
+              chrome={scene.chrome || "minimal"}
               motion={scene.motion || "whip-up"}
               durationInFrames={scene.durationInFrames}
               brand={brand}

@@ -15,7 +15,7 @@ export type TextHighlighterProps = {
 };
 
 /**
- * Reusable inline text highlighter asset (`marker`, `underline`, `box`, `pill`, `strike`, `bracket`).
+ * Reusable inline text highlighter (`marker`, `underline`, `box`, `pill`, `strike`, `bracket`, `accent`).
  * Animates fast and stops cleanly using `snapOut`.
  */
 export const TextHighlighter: React.FC<TextHighlighterProps> = ({
@@ -31,6 +31,14 @@ export const TextHighlighter: React.FC<TextHighlighterProps> = ({
   const t = resolveTheme(brand);
   const accent = color || (variant === "marker" ? t.amber : t.clay);
   const p = snapOut((frame - delay) / Math.max(1, durationInFrames));
+
+  if (variant === "accent") {
+    return (
+      <span style={{ color: color || t.clay, fontWeight: 800, ...style }}>
+        {children}
+      </span>
+    );
+  }
 
   if (variant === "marker") {
     return (
@@ -73,29 +81,20 @@ export const TextHighlighter: React.FC<TextHighlighterProps> = ({
   }
 
   if (variant === "pill") {
-    const active = p > 0.45;
     return (
       <span
         style={{
-          position: "relative",
           display: "inline-block",
-          padding: "2px 18px",
-          borderRadius: 14,
-          color: active ? "#FFFFFF" : t.text,
+          background: accent,
+          color: "#FFFFFF",
+          borderRadius: 999,
+          padding: "2px 20px",
+          transform: `scale(${0.86 + 0.14 * p})`,
+          opacity: Math.min(1, p * 2.5),
           ...style,
         }}
       >
-        <span
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: `${p * 100}%`,
-            background: accent,
-            borderRadius: 14,
-            zIndex: 0,
-          }}
-        />
-        <span style={{ position: "relative", zIndex: 1 }}>{children}</span>
+        {children}
       </span>
     );
   }
@@ -104,78 +103,71 @@ export const TextHighlighter: React.FC<TextHighlighterProps> = ({
     return (
       <span
         style={{
-          position: "relative",
           display: "inline-block",
-          padding: "4px 16px",
+          border: `4px solid ${accent}`,
+          borderRadius: 14,
+          padding: "0 14px",
+          background: hexToRgba(accent, 0.08),
+          transform: `scale(${0.9 + 0.1 * p})`,
           ...style,
         }}
       >
-        <span
-          style={{
-            position: "absolute",
-            inset: 0,
-            border: `4px solid ${accent}`,
-            borderRadius: 10,
-            clipPath: `inset(0 ${(1 - p) * 100}% 0 0)`,
-            pointerEvents: "none",
-          }}
-        />
-        <span>{children}</span>
+        {children}
       </span>
     );
   }
 
   if (variant === "strike") {
     return (
-      <span
-        style={{
-          position: "relative",
-          display: "inline-block",
-          color: p > 0.5 ? t.muted : t.text,
-          ...style,
-        }}
-      >
+      <span style={{ position: "relative", display: "inline-block", color: t.clay, ...style }}>
         <span>{children}</span>
         <span
           style={{
             position: "absolute",
-            left: -4,
+            left: "-2%",
             top: "52%",
             height: 7,
-            width: `calc(${p * 100}% + 8px)`,
-            background: accent,
+            width: `${p * 104}%`,
+            background: t.text,
             borderRadius: 4,
-            transform: "rotate(-2deg)",
           }}
         />
       </span>
     );
   }
 
-  const offset = (1 - p) * 24;
+  // bracket
+  const shift = (1 - p) * 18;
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 6, ...style }}>
-      <span style={{ color: accent, fontWeight: 800, opacity: p, transform: `translateX(${-offset}px)` }}>[</span>
+      <span style={{ color: accent, fontWeight: 900, transform: `translateX(${-shift}px)`, opacity: p }}>[</span>
       <span>{children}</span>
-      <span style={{ color: accent, fontWeight: 800, opacity: p, transform: `translateX(${offset}px)` }}>]</span>
+      <span style={{ color: accent, fontWeight: 900, transform: `translateX(${shift}px)`, opacity: p }}>]</span>
     </span>
   );
 };
 
-/** Parse inline `{{phrase}}` segments and apply TextHighlighter automatically for script.json strings. */
+/** Helper: parses inline `{{highlight}}` segments cleanly inside any headline string. */
 export const HighlightedText: React.FC<{
   text: string;
   variant?: HighlightStyle;
   delay?: number;
+  color?: string;
   brand?: BrandConfig;
-}> = ({ text, variant = "marker", delay = 10, brand }) => {
+}> = ({ text, variant = "marker", delay = 8, color, brand }) => {
   const parts = text.split(/(\{\{[^}]+\}\})/g);
   return (
     <>
       {parts.map((part, idx) => {
         if (part.startsWith("{{") && part.endsWith("}}")) {
           return (
-            <TextHighlighter key={idx} variant={variant} delay={delay + idx * 3} brand={brand}>
+            <TextHighlighter
+              key={idx}
+              variant={variant}
+              delay={delay + idx * 3}
+              color={color}
+              brand={brand}
+            >
               {part.slice(2, -2)}
             </TextHighlighter>
           );

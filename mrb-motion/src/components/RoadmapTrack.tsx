@@ -95,7 +95,7 @@ export const RoadmapTrack: React.FC<RoadmapTrackProps> = ({
                   height: 82,
                   borderRadius: "50%",
                   background: isHighlight ? t.clay : t.charcoal,
-                  border: "6px solid #FFFFFF",
+                  border: "4px solid #FFFFFF",
                   color: "#FFFFFF",
                   fontFamily: t.fonts.display,
                   fontWeight: 800,
@@ -103,7 +103,6 @@ export const RoadmapTrack: React.FC<RoadmapTrackProps> = ({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  boxShadow: "0 12px 24px -14px rgba(31,30,29,.35)",
                 }}
               >
                 {m.tag}

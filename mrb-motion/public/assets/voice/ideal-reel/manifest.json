@@ -1,0 +1,351 @@
+{
+  "voice": "hi-IN-SwaraNeural",
+  "rate": "+8%",
+  "scenes": [
+    {
+      "index": 0,
+      "audio": "generated/ideal-reel-hindi-vo/scene-0.mp3",
+      "duration": 3.6,
+      "durationInFrames": 119,
+      "words": [
+        {
+          "text": "एक",
+          "start": 0.1,
+          "end": 0.389
+        },
+        {
+          "text": "वीडियो",
+          "start": 0.401,
+          "end": 0.829
+        },
+        {
+          "text": "एडिट",
+          "start": 0.841,
+          "end": 1.153
+        },
+        {
+          "text": "करने",
+          "start": 1.165,
+          "end": 1.454
+        },
+        {
+          "text": "में",
+          "start": 1.466,
+          "end": 1.57
+        },
+        {
+          "text": "घंटे",
+          "start": 1.581,
+          "end": 1.987
+        },
+        {
+          "text": "लग",
+          "start": 1.998,
+          "end": 2.172
+        },
+        {
+          "text": "जाते",
+          "start": 2.183,
+          "end": 2.484
+        },
+        {
+          "text": "हैं",
+          "start": 2.496,
+          "end": 2.774
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "audio": "generated/ideal-reel-hindi-vo/scene-1.mp3",
+      "duration": 3.336,
+      "durationInFrames": 111,
+      "words": [
+        {
+          "text": "अगर",
+          "start": 0.1,
+          "end": 0.459
+        },
+        {
+          "text": "बस",
+          "start": 0.47,
+          "end": 0.725
+        },
+        {
+          "text": "एक",
+          "start": 0.737,
+          "end": 0.956
+        },
+        {
+          "text": "ही",
+          "start": 0.968,
+          "end": 1.095
+        },
+        {
+          "text": "लाइन",
+          "start": 1.107,
+          "end": 1.396
+        },
+        {
+          "text": "सब",
+          "start": 1.408,
+          "end": 1.628
+        },
+        {
+          "text": "कुछ",
+          "start": 1.639,
+          "end": 1.859
+        },
+        {
+          "text": "कर",
+          "start": 1.871,
+          "end": 2.021
+        },
+        {
+          "text": "दे",
+          "start": 2.033,
+          "end": 2.195
+        },
+        {
+          "text": "तो",
+          "start": 2.207,
+          "end": 2.507
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "audio": "generated/ideal-reel-hindi-vo/scene-2.mp3",
+      "duration": 8.856,
+      "durationInFrames": 277,
+      "words": [
+        {
+          "text": "बस",
+          "start": 0.1,
+          "end": 0.424
+        },
+        {
+          "text": "स्लैश",
+          "start": 0.436,
+          "end": 0.829
+        },
+        {
+          "text": "वीडियो",
+          "start": 0.841,
+          "end": 1.176
+        },
+        {
+          "text": "लिखिए",
+          "start": 1.188,
+          "end": 1.651
+        },
+        {
+          "text": "और",
+          "start": 1.663,
+          "end": 1.929
+        },
+        {
+          "text": "टॉपिक",
+          "start": 1.94,
+          "end": 2.334
+        },
+        {
+          "text": "दीजिए",
+          "start": 2.345,
+          "end": 2.878
+        },
+        {
+          "text": "स्क्रिप्ट",
+          "start": 3.673,
+          "end": 4.379
+        },
+        {
+          "text": "वॉइसओवर",
+          "start": 4.529,
+          "end": 5.316
+        },
+        {
+          "text": "कैप्शन",
+          "start": 5.478,
+          "end": 5.999
+        },
+        {
+          "text": "और",
+          "start": 6.011,
+          "end": 6.184
+        },
+        {
+          "text": "रेंडर",
+          "start": 6.196,
+          "end": 6.74
+        },
+        {
+          "text": "सब",
+          "start": 6.879,
+          "end": 7.226
+        },
+        {
+          "text": "अपने",
+          "start": 7.237,
+          "end": 7.608
+        },
+        {
+          "text": "आप",
+          "start": 7.619,
+          "end": 8.025
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "audio": "generated/ideal-reel-hindi-vo/scene-3.mp3",
+      "duration": 7.008,
+      "durationInFrames": 221,
+      "words": [
+        {
+          "text": "यूट्यूब",
+          "start": 0.1,
+          "end": 0.91
+        },
+        {
+          "text": "इंस्टाग्राम",
+          "start": 1.026,
+          "end": 1.743
+        },
+        {
+          "text": "रील्स",
+          "start": 1.755,
+          "end": 2.137
+        },
+        {
+          "text": "और",
+          "start": 2.149,
+          "end": 2.299
+        },
+        {
+          "text": "लिंक्डइन",
+          "start": 2.311,
+          "end": 2.982
+        },
+        {
+          "text": "तीनों",
+          "start": 3.179,
+          "end": 3.619
+        },
+        {
+          "text": "साइज",
+          "start": 3.63,
+          "end": 4.024
+        },
+        {
+          "text": "एक",
+          "start": 4.035,
+          "end": 4.243
+        },
+        {
+          "text": "ही",
+          "start": 4.255,
+          "end": 4.406
+        },
+        {
+          "text": "कमांड",
+          "start": 4.417,
+          "end": 4.788
+        },
+        {
+          "text": "में",
+          "start": 4.799,
+          "end": 5.054
+        },
+        {
+          "text": "तैयार",
+          "start": 5.065,
+          "end": 5.505
+        },
+        {
+          "text": "मिलते",
+          "start": 5.517,
+          "end": 5.864
+        },
+        {
+          "text": "हैं",
+          "start": 5.875,
+          "end": 6.176
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "audio": "generated/ideal-reel-hindi-vo/scene-4.mp3",
+      "duration": 7.176,
+      "durationInFrames": 226,
+      "words": [
+        {
+          "text": "एम",
+          "start": 0.1,
+          "end": 0.412
+        },
+        {
+          "text": "आर",
+          "start": 0.424,
+          "end": 0.656
+        },
+        {
+          "text": "बी",
+          "start": 0.667,
+          "end": 0.829
+        },
+        {
+          "text": "मोशन",
+          "start": 0.841,
+          "end": 1.396
+        },
+        {
+          "text": "एक",
+          "start": 2.191,
+          "end": 2.515
+        },
+        {
+          "text": "लाइन",
+          "start": 2.527,
+          "end": 2.828
+        },
+        {
+          "text": "लिखिए",
+          "start": 2.839,
+          "end": 3.325
+        },
+        {
+          "text": "वीडियो",
+          "start": 3.511,
+          "end": 3.985
+        },
+        {
+          "text": "पाइए",
+          "start": 3.997,
+          "end": 4.483
+        },
+        {
+          "text": "लिंक",
+          "start": 5.282,
+          "end": 5.594
+        },
+        {
+          "text": "बायो",
+          "start": 5.606,
+          "end": 5.941
+        },
+        {
+          "text": "में",
+          "start": 5.953,
+          "end": 6.057
+        },
+        {
+          "text": "है",
+          "start": 6.069,
+          "end": 6.323
+        }
+      ]
+    }
+  ]
+}

@@ -1,13 +1,14 @@
 {
   "name": "mrb-motion",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
-  "description": "MRB Motion v3.0 - one line, every format. Self-contained Remotion video system for AI agents.",
+  "description": "MRB Motion v3.1 - one line, continuous motion, every format. Self-contained Remotion video system for AI agents.",
   "scripts": {
     "setup": "node setup.js",
     "quick": "node scripts/quick.js",
     "video": "node scripts/build.js",
     "showcase": "node scripts/build.js examples/showcase-v3.json",
+    "ideal": "node scripts/build.js examples/ideal-reel-hindi.json",
     "studio": "remotion studio src/index.ts",
     "check": "node scripts/check.js",
     "typecheck": "tsc --noEmit",
@@ -18,6 +19,7 @@
   },
   "dependencies": {
     "@remotion/cli": "4.0.550",
+    "msedge-tts": "^2.1.1",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "remotion": "4.0.550"

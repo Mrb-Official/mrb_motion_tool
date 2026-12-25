@@ -36,8 +36,8 @@ export const StampSeal: React.FC<StampSealProps> = ({
     <div
       style={{
         display: "inline-block",
-        border: `5px solid ${c}`,
-        borderRadius: 16,
+        border: `4px solid ${c}`,
+        borderRadius: 14,
         padding: "10px 26px",
         color: c,
         background: "#FFFFFF",
@@ -47,7 +47,6 @@ export const StampSeal: React.FC<StampSealProps> = ({
         letterSpacing: "0.08em",
         opacity,
         transform: `rotate(${rotate}deg) scale(${scale})`,
-        boxShadow: "0 14px 28px -18px rgba(31,30,29,.25)",
       }}
     >
       {label.toUpperCase()}

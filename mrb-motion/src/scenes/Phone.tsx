@@ -1,8 +1,9 @@
 import React from "react";
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Background } from "../components/Background";
 import { PhoneMockup } from "../components/PhoneMockup";
 import { SceneHeader } from "../components/VideoElements";
+import { snapOut } from "../motion";
 import { resolveTheme, sizes } from "../theme";
 import type { Aspect, BrandConfig, PhoneScene as PhoneSceneData } from "../types";
 
@@ -12,7 +13,6 @@ export const PhoneScene: React.FC<{
   brand?: BrandConfig;
 }> = ({ scene, aspect, brand }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
   const { pad, vertical, square } = sizes(aspect);
   const t = resolveTheme(brand);
   const isPlayStore = scene.phone.frameStyle === "playstore";
@@ -66,19 +66,15 @@ export const PhoneScene: React.FC<{
               {hasHighlights ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
                   {scene.highlights!.slice(0, 3).map((item, i) => {
-                    const p = spring({
-                      frame: frame - (10 + i * 8),
-                      fps,
-                      config: { damping: 18, stiffness: 120 },
-                    });
+                    const p = snapOut((frame - (6 + i * 5)) / 10);
                     return (
                       <div
                         key={i}
                         style={{
                           opacity: p,
-                          transform: `translateX(${interpolate(p, [0, 1], [-26, 0])}px)`,
-                          background: "#F7F6F1",
-                          borderBottom: isPlayStore ? `5px solid #D3CEC0` : undefined,
+                          transform: `translateX(${interpolate(p, [0, 1], [-20, 0])}px)`,
+                          background: "#FFFFFF",
+                          border: `2.5px solid ${t.line}`,
                           borderRadius: 20,
                           padding: square ? "18px 22px" : "22px 26px",
                           display: "flex",
@@ -88,8 +84,8 @@ export const PhoneScene: React.FC<{
                       >
                         <div
                           style={{
-                            width: 18,
-                            height: 18,
+                            width: 16,
+                            height: 16,
                             borderRadius: 4,
                             background: t.clay,
                             transform: "rotate(45deg)",
@@ -98,10 +94,11 @@ export const PhoneScene: React.FC<{
                         />
                         <div
                           style={{
-                            fontSize: square ? 26 : 34,
+                            fontFamily: t.fonts.display,
+                            fontSize: square ? 24 : 30,
                             fontWeight: 700,
                             color: t.text,
-                            lineHeight: 1.2,
+                            lineHeight: 1.25,
                           }}
                         >
                           {item}

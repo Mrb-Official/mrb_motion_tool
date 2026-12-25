@@ -48,16 +48,19 @@ function probe(file) {
   }
 }
 
-// ---------- Python (a private .venv is created automatically) ----------
+// ---------- Voice engine: Node.js msedge-tts primary (zero venv issues), Python optional ----------
 const venvDir = path.join(ROOT, ".venv");
 const venvPy = isWin ? path.join(venvDir, "Scripts", "python.exe") : path.join(venvDir, "bin", "python");
 const pyCandidates = isWin ? ["python", "py", "python3"] : ["python3", "python"];
+
+function hasNodeEdgeTts() {
+  return fs.existsSync(path.join(ROOT, "node_modules", "msedge-tts"));
+}
 
 function canImportEdgeTts(py) {
   return run(py, ["-c", "import edge_tts"]).status === 0;
 }
 
-/** A python that already has edge-tts, or null. */
 function pythonWithEdgeTts() {
   if (fs.existsSync(venvPy) && canImportEdgeTts(venvPy)) return venvPy;
   for (const c of pyCandidates) {
@@ -66,7 +69,6 @@ function pythonWithEdgeTts() {
   return null;
 }
 
-/** Any working Python 3, or null. */
 function basePython() {
   for (const c of pyCandidates) {
     const v = run(c, ["--version"]);
@@ -76,13 +78,16 @@ function basePython() {
 }
 
 /**
- * Make sure npm packages and a Python with edge-tts exist, installing them if needed.
- * `say(msg)` receives short progress messages. Returns { python } (python may be null).
+ * Make sure npm packages (Remotion + Node msedge-tts) exist, installing automatically if needed.
+ * Uses Node `msedge-tts` by default so Linux/Mac/Windows work with zero Python venv issues.
  */
 function ensureDeps(say, opts = {}) {
-  const needPython = opts.needPython !== false;
-  if (!fs.existsSync(path.join(ROOT, "node_modules", "remotion"))) {
-    say("Installing the video engine (first run only, 1-3 minutes)...");
+  const needVoice = opts.needPython !== false && opts.needVoice !== false;
+  if (
+    !fs.existsSync(path.join(ROOT, "node_modules", "remotion")) ||
+    (needVoice && !hasNodeEdgeTts())
+  ) {
+    say("Installing video & voice engines (first run only, 1-3 minutes)...");
     const r = spawnSync("npm", ["install", "--no-audit", "--no-fund", "--loglevel=error"], {
       cwd: ROOT,
       stdio: "inherit",
@@ -91,13 +96,15 @@ function ensureDeps(say, opts = {}) {
     if (r.status !== 0) return { error: "npm install failed. Check your internet connection and run: npm install" };
   }
 
-  if (!needPython) return { python: null };
+  if (!needVoice) return { voiceMode: "none", python: null };
+  if (hasNodeEdgeTts()) return { voiceMode: "node", python: null };
 
+  // Fallback to Python edge-tts only if node msedge-tts wasn't installed
   let py = pythonWithEdgeTts();
   if (!py) {
     const base = basePython();
-    if (!base) return { error: "Python 3 is not installed. Install Python 3.10+ from python.org, then run again." };
-    say("Setting up the voice engine (first run only)...");
+    if (!base) return { error: "Could not load msedge-tts or Python 3. Run: npm install" };
+    say("Setting up Python fallback voice engine...");
     const req = path.join(ROOT, "requirements.txt");
     run(base, ["-m", "venv", venvDir], { stdio: "inherit" });
     if (fs.existsSync(venvPy)) {
@@ -105,19 +112,30 @@ function ensureDeps(say, opts = {}) {
     }
     py = pythonWithEdgeTts();
     if (!py) {
-      // venv not available (some Linux installs): fall back to a user install
       for (const extra of [["--user"], ["--user", "--break-system-packages"]]) {
         run(base, ["-m", "pip", "install", "-q", ...extra, "-r", req], { stdio: "inherit" });
         py = pythonWithEdgeTts();
         if (py) break;
       }
     }
-    if (!py) return { error: "Could not install the voice engine. Run: pip install -r requirements.txt" };
+    if (!py) return { error: "Could not install the voice engine. Run: npm install" };
   }
-  return { python: py };
+  return { voiceMode: "python", python: py };
 }
 
 module.exports = {
-  ROOT, isWin, q, run, runNpx, ffmpeg, ffprobe, audioDuration, probe,
-  ensureDeps, pythonWithEdgeTts, basePython, hasSystemFfmpeg,
+  ROOT,
+  isWin,
+  q,
+  run,
+  runNpx,
+  ffmpeg,
+  ffprobe,
+  audioDuration,
+  probe,
+  ensureDeps,
+  hasNodeEdgeTts,
+  pythonWithEdgeTts,
+  basePython,
+  hasSystemFfmpeg,
 };

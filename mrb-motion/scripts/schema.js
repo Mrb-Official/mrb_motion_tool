@@ -6,13 +6,35 @@ const DEFAULT_BRAND_PATH = path.join(ROOT, "brand.json");
 
 const ASPECTS = ["16:9", "9:16", "1:1"];
 const MOTION_PRESETS = ["whip-up", "drop-slam", "whip-left", "whip-right", "punch-scale", "shutter-wipe"];
-const TRANSITION_PRESETS = ["slash", "shutters", "iris", "whip"];
-const HIGHLIGHT_STYLES = ["marker", "underline", "pill", "box", "strike", "bracket"];
+const TRANSITION_PRESETS = ["curtain", "slash", "shutters", "iris", "whip"];
+const FLOW_STYLES = ["auto", "curtain", "whip-left", "whip-right", "crane-up", "zoom-morph", "none"];
+const FLOW_OVERLAP = 14;
+const HIGHLIGHT_STYLES = ["marker", "underline", "pill", "box", "strike", "bracket", "accent"];
 const TEXT_MOTION_PRESETS = ["mask-reveal", "snap-up", "word-pop", "typewriter", "split-slide", "flip-drop"];
 const CALLOUT_PRESETS = ["curved-arrow", "loop-circle", "underline-swoosh", "straight-arrow"];
 const BROWSER_VIEWPORTS = ["desktop", "laptop", "fullhd", "mobile"];
-const SFX_SHORTHANDS = ["whoosh", "tap-pop", "level-up", "pop", "chime", "key-tap", "shutter", "thud", "ping"];
-const MUSIC_SHORTHANDS = ["lofi-groove", "upbeat-pulse", "calm-pad", "warm-pad", "ambient-tech", "hype-bass"];
+const SFX_SHORTHANDS = [
+  "whoosh",
+  "tap-pop",
+  "level-up",
+  "pop",
+  "chime",
+  "key-tap",
+  "key-burst",
+  "shutter",
+  "thud",
+  "ping",
+];
+const MUSIC_SHORTHANDS = [
+  "chiptune-arcade",
+  "promo-beat",
+  "lofi-groove",
+  "upbeat-pulse",
+  "calm-pad",
+  "warm-pad",
+  "ambient-tech",
+  "hype-bass",
+];
 
 const SCENE_TYPES = [
   "title",
@@ -50,10 +72,29 @@ const SHORTHAND_IMAGES = {
 };
 
 const LANG_PRESETS = {
-  en: { voice: "en-IN-NeerjaNeural", label: "English (India)" },
-  hi: { voice: "hi-IN-SwaraNeural", label: "Hindi" },
-  hinglish: { voice: "en-IN-NeerjaNeural", label: "Hinglish" },
+  en: { voice: "en-IN-NeerjaExpressiveNeural", label: "English (India)" },
+  hi: { voice: "hi-IN-SwaraNeural", label: "Hindi (Female)" },
+  hinglish: { voice: "en-IN-NeerjaExpressiveNeural", label: "Hinglish" },
 };
+
+function computeTotalFrames(scenes, continuousFlow = true, defaultOverlap = FLOW_OVERLAP) {
+  if (!Array.isArray(scenes) || !scenes.length) return 30;
+  const overlapBetween = (idx) => {
+    if (!continuousFlow || idx >= scenes.length - 1) return 0;
+    if (scenes[idx].flow === "none" || scenes[idx + 1].flow === "none") return 0;
+    const minLen = Math.min(scenes[idx].durationInFrames || 90, scenes[idx + 1].durationInFrames || 90);
+    return Math.min(defaultOverlap, Math.floor(minLen * 0.22));
+  };
+  let cursor = 0;
+  let endMax = 0;
+  for (let i = 0; i < scenes.length; i++) {
+    const overlapIn = i > 0 ? overlapBetween(i - 1) : 0;
+    const start = Math.max(0, cursor - overlapIn);
+    cursor = start + (scenes[i].durationInFrames || 90);
+    endMax = Math.max(endMax, cursor);
+  }
+  return Math.max(30, endMax);
+}
 
 function loadJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -145,6 +186,9 @@ function validateScript(script) {
     if (s.motion && !MOTION_PRESETS.includes(s.motion)) {
       errors.push(`${at}.motion must be one of ${MOTION_PRESETS.join(", ")}`);
     }
+    if (s.flow && !FLOW_STYLES.includes(s.flow)) {
+      errors.push(`${at}.flow must be one of ${FLOW_STYLES.join(", ")}`);
+    }
     if (s.transition && !TRANSITION_PRESETS.includes(s.transition)) {
       errors.push(`${at}.transition must be one of ${TRANSITION_PRESETS.join(", ")}`);
     }
@@ -229,6 +273,8 @@ module.exports = {
   ASPECTS,
   MOTION_PRESETS,
   TRANSITION_PRESETS,
+  FLOW_STYLES,
+  FLOW_OVERLAP,
   HIGHLIGHT_STYLES,
   TEXT_MOTION_PRESETS,
   CALLOUT_PRESETS,
@@ -238,6 +284,7 @@ module.exports = {
   SCENE_TYPES,
   SHORTHAND_IMAGES,
   LANG_PRESETS,
+  computeTotalFrames,
   loadJson,
   loadBrand,
   resolveImageRef,

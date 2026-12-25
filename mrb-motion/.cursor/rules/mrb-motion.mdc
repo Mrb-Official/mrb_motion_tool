@@ -1,6 +1,6 @@
 ---
-description: MRB Motion v3.0 video system
+description: MRB Motion v3.1 continuous-flow video system
 alwaysApply: true
 ---
 
-When the user asks for a video, AI demo, launch video, offer reel, website demo, link-to-video, or batch (e.g. "/video <topic>" or "/reel <topic>"), read `AGENTS.md` in the project root and follow it exactly. Run `npm run quick -- --topic "..." --style <product|reel|website|tutorial|promo|ai|offer|launch|v3> --build` or write `script.json` directly using the 20 v3.0 scene types (`spotlight`, `prompt`, `alerts`, `offer`, `roadmap`, `voice`, `browser`, `kinetic`, `assets`, `phone`, `stat`, `steps`, `compare`, `chart`, `code`, `quote`, `title`, `bullets`, `cta`) with `transition`, `motion`, and `{{highlight}}` without asking questions.
+When the user asks for a video, AI demo, launch reel, offer, website demo, link-to-video, or batch (e.g. "/video <topic>" or "/reel <topic>"), read `AGENTS.md` in the project root and follow it exactly. Use `npm run quick -- --topic "..." --style <product|reel|website|tutorial|promo|ai|offer|launch|v3> --build` or write `script.json` using continuous `flow` transitions (`curtain`, `whip-left`, `crane-up`, `zoom-morph`), live typing `code` terminal, `trio` multi-format `browser`, horizon `Mo`, and all 20 scenes without asking questions.

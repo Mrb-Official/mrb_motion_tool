@@ -43,8 +43,7 @@ export const ToastStack: React.FC<ToastStackProps> = ({
         const p = snapOut((frame - (delay + idx * stagger)) / 12);
         const x = interpolate(p, [0, 1], [90, 0]);
         const kind = item.kind || "success";
-        const bgIcon =
-          kind === "money" ? t.amber : kind === "info" ? t.violet : kind === "alert" ? t.charcoal : t.clay;
+        const bgIcon = kind === "alert" || kind === "info" ? t.charcoal : t.clay;
         const symbol = item.icon || ICON_BY_KIND[kind];
 
         return (
@@ -55,8 +54,7 @@ export const ToastStack: React.FC<ToastStackProps> = ({
               transform: `translate3d(${x}px, 0, 0)`,
               background: "#FFFFFF",
               border: `2.5px solid ${t.line}`,
-              borderBottom: `6px solid #D3CEC0`,
-              borderRadius: 22,
+              borderRadius: 20,
               padding: compact ? "18px 22px" : "22px 28px",
               display: "flex",
               alignItems: "center",
@@ -69,9 +67,9 @@ export const ToastStack: React.FC<ToastStackProps> = ({
                 style={{
                   width: compact ? 44 : 52,
                   height: compact ? 44 : 52,
-                  borderRadius: 15,
+                  borderRadius: 14,
                   background: bgIcon,
-                  color: kind === "money" ? t.charcoal : "#FFFFFF",
+                  color: "#FFFFFF",
                   fontFamily: t.fonts.display,
                   fontWeight: 800,
                   fontSize: compact ? 24 : 28,

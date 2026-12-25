@@ -1,0 +1,66 @@
+{
+  "aspect": "9:16",
+  "language": "hi",
+  "voice": "hi-IN-SwaraNeural",
+  "rate": "+8%",
+  "captions": false,
+  "continuousFlow": true,
+  "music": "chiptune-arcade",
+  "showOverlay": false,
+  "scenes": [
+    {
+      "type": "title",
+      "title": "Editing one video\n{{takes hours.}}",
+      "highlight": "strike",
+      "moMode": "run",
+      "flow": "curtain",
+      "sfx": "whoosh",
+      "narration": "एक वीडियो एडिट करने में घंटे लग जाते हैं।"
+    },
+    {
+      "type": "title",
+      "title": "What if {{one line}}\ndid it all?",
+      "highlight": "accent",
+      "moMode": "hop",
+      "flow": "curtain",
+      "sfx": "tap-pop",
+      "narration": "अगर बस एक ही लाइन सब कुछ कर दे तो?"
+    },
+    {
+      "type": "code",
+      "title": "One line in.\n{{Video out.}}",
+      "highlight": "accent",
+      "mode": "terminal",
+      "filename": "mrb-motion",
+      "progress": true,
+      "output": "Saved to out/video.mp4",
+      "lines": [
+        { "text": "> /video why Remotion beats screen recording", "kind": "prompt" },
+        { "text": "Writing script   7 scenes", "kind": "ok" },
+        { "text": "Recording voice  Hindi, 42 s", "kind": "ok" },
+        { "text": "Timing captions to the voice", "kind": "ok" },
+        { "text": "Rendering  1920x1080", "kind": "ok" }
+      ],
+      "flow": "curtain",
+      "sfx": "key-burst",
+      "narration": "बस स्लैश वीडियो लिखिए और टॉपिक दीजिए। स्क्रिप्ट, वॉइसओवर, कैप्शन और रेंडर, सब अपने आप।"
+    },
+    {
+      "type": "browser",
+      "title": "One script.\n{{Every format.}}",
+      "mode": "trio",
+      "highlight": "accent",
+      "flow": "curtain",
+      "sfx": "ping",
+      "narration": "यूट्यूब, इंस्टाग्राम रील्स और लिंक्डइन, तीनों साइज एक ही कमांड में तैयार मिलते हैं।"
+    },
+    {
+      "type": "cta",
+      "title": "Type one line.\nGet a finished video.",
+      "subtitle": "Link in bio",
+      "button": "Join the waitlist",
+      "sfx": "level-up",
+      "narration": "एम आर बी मोशन। एक लाइन लिखिए, वीडियो पाइए। लिंक बायो में है।"
+    }
+  ]
+}

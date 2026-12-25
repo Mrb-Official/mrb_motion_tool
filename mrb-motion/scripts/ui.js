@@ -54,7 +54,7 @@ const storyboard = (scenes) => {
   console.log(bold("  STORYBOARD"));
   scenes.forEach((s, i) => {
     const icon = ICONS[s.type] || "🎞 ";
-    const cleanTitle = String(s.title || "").replace(/\{\{|\}\}/g, "");
+    const cleanTitle = String(s.title || "").replace(/\{\{|\}\}/g, "").replace(/\s+/g, " ").trim();
     const title = cleanTitle.length > 46 ? cleanTitle.slice(0, 45) + "…" : cleanTitle;
     console.log(`  ${icon} ${String(i + 1).padStart(2)}. ${s.type.padEnd(9)} ${title}`);
   });

@@ -73,7 +73,6 @@ export const BrowserWindow: React.FC<BrowserWindowProps> = ({
           border: `2.5px solid ${t.line}`,
           borderRadius: 20,
           overflow: "hidden",
-          boxShadow: "0 22px 48px -24px rgba(31,30,29,.22)",
           display: "flex",
           flexDirection: "column",
         }}
@@ -82,7 +81,7 @@ export const BrowserWindow: React.FC<BrowserWindowProps> = ({
           <div
             style={{
               height: barHeight,
-              background: "#F7F6F1",
+              background: "#F4F2EA",
               borderBottom: `2px solid ${t.line}`,
               padding: "0 18px",
               display: "flex",
@@ -94,9 +93,9 @@ export const BrowserWindow: React.FC<BrowserWindowProps> = ({
           >
             {chrome === "standard" ? (
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span style={{ width: 12, height: 12, borderRadius: "50%", background: t.clay }} />
-                <span style={{ width: 12, height: 12, borderRadius: "50%", background: t.amber }} />
-                <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#CFCAC0" }} />
+                <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#D5D0C3" }} />
+                <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#D5D0C3" }} />
+                <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#D5D0C3" }} />
               </div>
             ) : null}
 

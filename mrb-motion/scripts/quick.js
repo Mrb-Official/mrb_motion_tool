@@ -19,6 +19,7 @@ const {
   ASPECTS,
   BROWSER_VIEWPORTS,
   CALLOUT_PRESETS,
+  FLOW_STYLES,
   HIGHLIGHT_STYLES,
   LANG_PRESETS,
   MOTION_PRESETS,
@@ -47,6 +48,9 @@ function printInventory() {
 
   Fast-Stop Motion Presets (scene.motion):
     ${MOTION_PRESETS.join(", ")}
+
+  Continuous Flow Transitions (scene.flow / continuousFlow: true):
+    ${FLOW_STYLES.join(", ")}
 
   Scene Transition Wipes (scene.transition):
     ${TRANSITION_PRESETS.join(", ")}
@@ -93,16 +97,19 @@ function makeQuickScript(opts) {
   const lang = LANG_PRESETS[opts.lang] ? opts.lang : "en";
   const preset = LANG_PRESETS[lang];
   const motion = MOTION_PRESETS.includes(opts.motion) ? opts.motion : "whip-up";
+  const flow = FLOW_STYLES.includes(opts.flow) ? opts.flow : "auto";
   const transition = TRANSITION_PRESETS.includes(opts.transition) ? opts.transition : undefined;
   const highlight = HIGHLIGHT_STYLES.includes(opts.highlight) ? opts.highlight : "marker";
   const viewport = BROWSER_VIEWPORTS.includes(opts.viewport) ? opts.viewport : "desktop";
   const music = MUSIC_SHORTHANDS.includes(opts.music)
     ? opts.music
-    : style === "reel" || style === "promo" || style === "offer"
-      ? "hype-bass"
-      : style === "ai" || style === "v3"
-        ? "ambient-tech"
-        : "lofi-groove";
+    : style === "reel"
+      ? "chiptune-arcade"
+      : style === "promo" || style === "offer"
+        ? "promo-beat"
+        : style === "ai" || style === "v3"
+          ? "ambient-tech"
+          : "lofi-groove";
 
   let scenes;
 
@@ -358,50 +365,55 @@ function makeQuickScript(opts) {
   } else if (style === "reel") {
     scenes = [
       {
-        type: "kinetic",
-        title: `{{${topic}}}`,
-        textMotion: "word-pop",
-        highlight,
+        type: "title",
+        title: "Editing one video\n{{takes hours.}}",
+        highlight: "strike",
+        moMode: "run",
+        flow: "curtain",
         sfx: "whoosh",
-        narration: `${topic}. Let's break it down in under thirty seconds.`,
+        narration: `Still editing ${topic} manually? Watch how fast one line works.`,
       },
       {
-        type: "stat",
-        title: "Why it matters",
-        value: "3x",
-        label: "faster results",
-        delta: "3x",
-        sfx: "tap-pop",
-        narration: "Get up to three times faster results with a clean workflow.",
+        type: "code",
+        title: "One line in.\n{{Video out.}}",
+        highlight: "accent",
+        mode: "terminal",
+        filename: "mrb-motion",
+        progress: true,
+        output: "Saved to out/video.mp4",
+        lines: [
+          { text: `> /video ${topic.toLowerCase()}`, kind: "prompt" },
+          { text: "Writing script   5 scenes", kind: "ok" },
+          { text: `Recording voice  ${preset.label}`, kind: "ok" },
+          { text: "Syncing motion + captions", kind: "ok" },
+        ],
+        flow: "curtain",
+        sfx: "key-burst",
+        narration: "Type one command and watch script, voice, and captions build automatically.",
       },
       {
-        type: "steps",
-        title: "3 quick steps",
-        steps: [{ title: "Pick one idea" }, { title: "Run one line" }, { title: "Post everywhere" }],
-        sfx: "tap-pop",
-        narration: "Pick one idea, run one line, and post everywhere.",
-      },
-      {
-        type: "phone",
-        title: "Reel ready",
-        phone: {
-          frameStyle: "playstore",
-          variant: "reel",
-          screenTitle: topic,
-          captionLine: topic,
-          floatingTag: "REEL READY",
-          mascotTip: "Fast & clean!",
-          metricValue: "100%",
-          metricLabel: "READY",
-          ctaLabel: "Save Reel",
-        },
+        type: "browser",
+        title: "One script.\n{{Every format.}}",
+        mode: "trio",
+        highlight: "accent",
+        flow: "curtain",
         sfx: "ping",
-        narration: "Formatted cleanly for Instagram Reels, Shorts, and WhatsApp.",
+        narration: "Render YouTube, Instagram Reels, and LinkedIn together.",
+      },
+      {
+        type: "offer",
+        title: `${topic} Offer`,
+        steps: ["₹4,999", "₹999", "₹299"],
+        stamps: ["LIFETIME"],
+        flow: "whip-left",
+        sfx: "thud",
+        narration: "Get started today in seconds.",
       },
       {
         type: "cta",
-        title: "Start now",
-        button: "Make a video",
+        title: "Type one line.\nGet a finished video.",
+        subtitle: "Link in bio",
+        button: "Get MRB Motion",
         sfx: "level-up",
         narration: "Start now with one command.",
       },
@@ -555,6 +567,7 @@ function makeQuickScript(opts) {
     language: lang,
     voice: preset.voice,
     captions: false,
+    continuousFlow: flow !== "none",
     music,
     brand: opts.brand || undefined,
     scenes,
@@ -577,6 +590,7 @@ if (require.main === module) {
     "--viewport",
     "--brand",
     "--motion",
+    "--flow",
     "--transition",
     "--highlight",
     "--music",
@@ -607,6 +621,7 @@ if (require.main === module) {
     viewport: getFlag("--viewport"),
     brand: getFlag("--brand"),
     motion: getFlag("--motion"),
+    flow: getFlag("--flow"),
     transition: getFlag("--transition"),
     highlight: getFlag("--highlight"),
     music: getFlag("--music"),
